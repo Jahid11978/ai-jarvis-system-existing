@@ -1,0 +1,33 @@
+name: Fleet check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify fleet, generated page and registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate registry, counts, page drift and CI agreement
+        run: python scripts/validate_fleet.py
+
+      - name: Check live backend (read-only, no deploy)
+        run: |
+          curl --fail --silent --show-error \
+            -A "jahid-fleet-ci/1.0" \
+            -H "Accept: application/json" \
+            https://jahids-jarvis-api.mdjahid11978.workers.dev/status \
+            | python -c "import json,sys; d=json.load(sys.stdin); print('agents reported:', len(d.get('agents', [])))"
+
+      - name: Note
+        run: echo "No deploy job, no write tokens, no secrets in this workflow."
