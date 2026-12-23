@@ -6,6 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = path.join(root, 'web');
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const useShell = process.platform === 'win32';
 
 const depsReady = () => {
   const bin = path.join(web, 'node_modules', '.bin');
@@ -19,7 +20,7 @@ if (action === 'install' || !depsReady()) {
   const install = spawnSync(
     npm,
     ['--prefix', 'web', 'ci', '--no-audit', '--no-fund'],
-    { stdio: 'inherit' },
+    { stdio: 'inherit', shell: useShell },
   );
   if (install.error) {
     console.error(install.error.message);
@@ -29,7 +30,10 @@ if (action === 'install' || !depsReady()) {
   if (action === 'install') process.exit(0);
 }
 
-const run = spawnSync(npm, ['--prefix', 'web', 'run', action], { stdio: 'inherit' });
+const run = spawnSync(npm, ['--prefix', 'web', 'run', action], {
+  stdio: 'inherit',
+  shell: useShell,
+});
 if (run.error) {
   console.error(run.error.message);
   process.exit(1);
