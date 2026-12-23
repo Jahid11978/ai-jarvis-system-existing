@@ -1,5 +1,11 @@
 # Changelog — jahid11978 PC System
 
+## v3.3.0 — 2026-12-23
+- Added system/: deterministic planner (recon/act/verify), fail-closed engine, read-only executors (registry counts, backend status), hash-changed audit, CLI and loopback API
+- System tests cover planning, dry runs, YES gating, blocked consequential actions, audit hash chain and the API; CI runs a real system execution
+- Validator and release policy now require the system files and SYSTEM.md/STRUCTURE.md
+- README/STATUS/CHANGELOG/registry bumped to v3.3.0; runtime state/ is gitignored
+
 ## v3.2.0 — 2026-12-23
 - Added registry/aom-source.json: the 55-record source (27 skills + 28 tools, all ready); validator now cross-checks its counts and ids against fleet.json
 - Added registry/proposed.json: 120 proposed skills across 12 categories, explicitly not live; the source catalog is not itemized, so no names were invented

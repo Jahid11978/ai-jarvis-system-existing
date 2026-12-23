@@ -1,21 +1,16 @@
-# Status v3.2 — 2026-12-23
+# Status v3.3 — 2026-12-23
 
 - PC jahid: online, Windows 11, connection healthy
 - Backend from PC: health OK, 7 of 7 agents active (Voice idle)
-- Frontend: web/ Vite+React+TS build passes; browser shows 20 agents / 27 skills / 28 tools, search filters, backend reports 7
-- Fleet: registry/fleet.json is the single source — 20 agents, 27 skills, 28 tools
-- AOM source: registry/aom-source.json — 55 records (27 skills + 28 tools, all ready), ids match the fleet; validator cross-checks counts and ids
-- Proposed: registry/proposed.json — 120 skills / 12 categories, marked not live; the source defines the catalog but does not itemize names, so none were invented
-- MCP: jahid-fleet smoke 8/8 JSON-RPC behaviours, backend 200, stderr clean; mcp/README.md has the client config
-- Release: scripts/release_policy.py (version/changelog, secrets, forbidden files, counts, wiring, manual deploy gate) + tests
-- Docs: DEPLOYMENT_CHECKLIST.md, manual .github/workflows/deploy.yml (no deploy command bundled; requires owner approval)
-- Cleanup: removed tracked .lnk shortcuts and PowerShell/Intelligent-Terminal shell-integration files; no junk tracked
-- CI: validator + MCP smoke + release gate + unit tests + read-only backend; no deploy
-- Skills: 27 ready · Tools: 28 ready
-- Teams: running
-- OneDrive / SkyDrive Jahid: running and syncing; backup copy blocked by Muse sandbox
-- ShadowBot/Automa: running, left alone
-- Cue / Manus / DotVista: no process seen
-- Overdue/blocked: clean; only Custom domain task open, Jahid decision
+- System: `python -m system` plans recon/act/verify, enforces read-only vs consequential, executes only registered read-only executors, and writes a hash-changed audit log
+- Executors: `registry.counts` (local) and `backend.status` (read-only HTTP); there is no consequential executor by design
+- Policy: dry run never executes; consequential steps need `--yes`; with YES but no executor the run is blocked (exit 3), without YES it needs approval (exit 2)
+- Audit: `state/audit.jsonl` (gitignored), SHA-256 hash chain; `system.audit.verify()` checks it
+- API: loopback `127.0.0.1:8765` — `/status`, `/plan`, `/run`, `/audit`; `/run` returns 403 when gated/blocked
+- MCP: read-only `jahid-fleet` smoke 8/8; it does not execute plans
+- Tests: planner, engine, audit hash chain, API gating and repo structure; `npm run verify` runs a real read-only CLI execution
+- CI: validator + MCP smoke + release gate + unit tests + system smoke + read-only backend; no deploy
+- Docs: SYSTEM.md (architecture/policy/API/limits), system/README.md, STRUCTURE.md, DEPLOYMENT_CHECKLIST.md
+- Cleanup: no junk tracked; no secrets; no deploy performed
 
-Build by Jahid · jahid11978 · v3.2.0
+Build by Jahid · jahid11978 · v3.3.0

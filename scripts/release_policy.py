@@ -98,6 +98,10 @@ def check_release(root: Path = ROOT) -> list[str]:
         "mcp/fleet_server.py": root / "mcp" / "fleet_server.py",
         "web/package.json": root / "web" / "package.json",
         ".github/workflows/deploy.yml": root / ".github" / "workflows" / "deploy.yml",
+        "system/cli.py": root / "system" / "cli.py",
+        "system/engine.py": root / "system" / "engine.py",
+        "SYSTEM.md": root / "SYSTEM.md",
+        "STRUCTURE.md": root / "STRUCTURE.md",
     }
     for label, path in paths.items():
         if not path.exists():

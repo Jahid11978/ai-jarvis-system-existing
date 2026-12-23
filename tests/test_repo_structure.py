@@ -24,6 +24,10 @@ class RepoStructureTests(unittest.TestCase):
             "web/src/App.tsx",
             ".github/workflows/ci.yml",
             ".github/workflows/deploy.yml",
+            "system/cli.py",
+            "system/engine.py",
+            "SYSTEM.md",
+            "STRUCTURE.md",
         ]
         missing = [name for name in required if not (ROOT / name).exists()]
         self.assertEqual(missing, [])

@@ -12,3 +12,4 @@ coverage/
 .tesseract/
 playwright-report/
 test-results/
+state/

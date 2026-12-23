@@ -8,6 +8,8 @@ Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 - scripts/smoke_mcp.py, scripts/release_policy.py, tests/ — MCP smoke, release gate, structural tests
 - DEPLOYMENT_CHECKLIST.md + manual deploy workflow — approval-gated, no deploy bundled
 - mcp/README.md — MCP usage and client config
+- system/ — planner, fail-closed engine, read-only executors, hash-changed audit, CLI/API (SYSTEM.md)
+- tests/ include planner/engine/API/audit tests; npm run verify executes a real read-only plan
 - web/ — Vite + React + TypeScript frontend (build: npm run verify, or npm run build from project root)
 - agents/ — README only; the data lives in fleet.json
 - skills-tools/ — 27 live skills, 28 tools, 120 proposed separate

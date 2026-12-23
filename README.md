@@ -1,4 +1,4 @@
-# jahid11978 PC System v3.2.0
+# jahid11978 PC System v3.3.0
 
 My own PC system. Founder: Jahid. Build by Jahid. Email hidden.
 Free forever · No payment · No card
@@ -10,7 +10,8 @@ Source: registry/aom-source.json — the 55-record AOM (27 skills + 28 tools, al
 Proposed: registry/proposed.json — 120 skills across 12 categories, explicitly not live and not itemized
 Frontend: web/ — Vite + React + TypeScript (npm run build, or npm run build from project root)
 MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status (read-only); see mcp/README.md
-Checks: npm run verify (validate + MCP smoke + release gate + unit tests + build)
+System: python -m system ... — planner, read-only executors, hash-changed audit, CLI/API (SYSTEM.md)
+Checks: npm run verify (validate + MCP smoke + release gate + unit/system tests + build)
 CI: .github/workflows/ci.yml (validator, MCP smoke, release gate, tests, read-only backend; no deploy)
 Deploy: .github/workflows/deploy.yml (manual, DEPLOY confirmation) + DEPLOYMENT_CHECKLIST.md
 All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md

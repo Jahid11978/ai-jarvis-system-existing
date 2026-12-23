@@ -149,6 +149,9 @@ def main():
         "scripts/smoke_mcp.py",
         "DEPLOYMENT_CHECKLIST.md",
         ".github/workflows/deploy.yml",
+        "system/cli.py",
+        "system/engine.py",
+        "SYSTEM.md",
     ):
         check((ROOT / required).exists(), f"{required} is missing")
 

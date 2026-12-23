@@ -1,0 +1,190 @@
+"""Execute plans with a fail-closed policy and a hash-changed audit log."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+from . import audit, executors
+
+
+@dataclass
+class StepResult:
+    step_id: str
+    phase: str
+    action: str
+    status: str
+    detail: str
+
+    def as_dict(self) -> dict:
+        return {
+            "step_id": self.step_id,
+            "phase": self.phase,
+            "action": self.action,
+            "status": self.status,
+            "detail": self.detail,
+        }
+
+
+def _plan_hash(plan: dict) -> str:
+    raw = json.dumps(plan, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def _run_executor(name: str, fleet: dict):
+    executor = executors.EXECUTORS.get(name)
+    if executor is None:
+        return None, f"no executor registered for {name}"
+    try:
+        if name == "registry.counts":
+            return executor(fleet), None
+        return executor(), None
+    except Exception as exc:  # noqa: BLE001 - a failed executor is a blocked step
+        return None, f"executor failed: {exc}"
+
+
+def execute_plan(
+    fleet: dict,
+    plan: dict,
+    *,
+    execute: bool = False,
+    approve: bool = False,
+    audit_path: Optional[Path | str] = None,
+) -> tuple[list[StepResult], str]:
+    """Return (results, run_status).
+
+    run_status is one of: dry_run, executed, needs_yes, blocked.
+    Nothing is executed unless execute=True, and a consequential step needs
+    approve=True. Even then it only runs if an executor exists.
+    """
+    results: list[StepResult] = []
+
+    if not execute:
+        for step in plan["steps"]:
+            results.append(
+                StepResult(step["id"], step["phase"], step["action"], "planned", "dry run: not executed")
+            )
+        audit.append(
+            {
+                "run_id": plan["run_id"],
+                "goal": plan["goal"],
+                "mode": "dry_run",
+                "risk": plan["risk"],
+                "plan_hash": _plan_hash(plan),
+                "steps": len(plan["steps"]),
+            },
+            audit_path,
+        )
+        return results, "dry_run"
+
+    for step in plan["steps"]:
+        if step["action"] == "consequential" and not approve:
+            results.append(
+                StepResult(
+                    step["id"],
+                    step["phase"],
+                    step["action"],
+                    "requires_yes",
+                    "explicit YES required before this step",
+                )
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "requires_yes",
+                    "step": step["id"],
+                    "phase": step["phase"],
+                    "action": step["action"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "needs_yes"
+
+        if not step.get("executor"):
+            results.append(
+                StepResult(
+                    step["id"],
+                    step["phase"],
+                    step["action"],
+                    "blocked",
+                    "no executor registered for this step",
+                )
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "blocked",
+                    "reason": "no_executor",
+                    "step": step["id"],
+                    "phase": step["phase"],
+                    "action": step["action"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "blocked"
+
+        payload, error = _run_executor(step["executor"], fleet)
+        if error:
+            results.append(
+                StepResult(step["id"], step["phase"], step["action"], "blocked", error)
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "blocked",
+                    "reason": "executor_failed",
+                    "step": step["id"],
+                    "executor": step["executor"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "blocked"
+
+        results.append(
+            StepResult(
+                step["id"],
+                step["phase"],
+                step["action"],
+                "executed",
+                json.dumps(payload, sort_keys=True)[:300],
+            )
+        )
+        audit.append(
+            {
+                "run_id": plan["run_id"],
+                "goal": plan["goal"],
+                "mode": "execute",
+                "status": "executed",
+                "step": step["id"],
+                "phase": step["phase"],
+                "action": step["action"],
+                "executor": step["executor"],
+                "plan_hash": _plan_hash(plan),
+            },
+            audit_path,
+        )
+
+    audit.append(
+        {
+            "run_id": plan["run_id"],
+            "goal": plan["goal"],
+            "mode": "execute",
+            "status": "executed",
+            "steps": len(results),
+            "plan_hash": _plan_hash(plan),
+        },
+        audit_path,
+    )
+    return results, "executed"
