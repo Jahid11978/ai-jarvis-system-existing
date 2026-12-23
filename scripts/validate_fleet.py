@@ -114,6 +114,24 @@ def main():
         for tool in fleet.get("mcp", {}).get("tools", []):
             check(tool in mcp_text, f"mcp/fleet_server.py does not expose {tool}")
 
+    web_dir = ROOT / "web"
+    check((ROOT / "scripts" / "sync_fleet.mjs").exists(), "scripts/sync_fleet.mjs is missing")
+    if (web_dir / "package.json").exists():
+        web_pkg = json.loads((web_dir / "package.json").read_text(encoding="utf-8"))
+        build_script = web_pkg.get("scripts", {}).get("build", "")
+        check("build" in web_pkg.get("scripts", {}), "web/package.json has no build script")
+        check("vite build" in build_script, "web build does not run vite build")
+        check((web_dir / "tsconfig.json").exists(), "web/tsconfig.json is missing")
+        check((web_dir / ".gitignore").exists(), "web/.gitignore is missing")
+        synced = web_dir / "src" / "fleet.json"
+        if synced.exists():
+            check(
+                synced.read_text(encoding="utf-8") == FLEET.read_text(encoding="utf-8"),
+                "web/src/fleet.json is stale (run scripts/sync_fleet.py)",
+            )
+    else:
+        errors.append("web/ (frontend) is missing")
+
     if errors:
         print("FAIL")
         for error in errors:

@@ -3,6 +3,7 @@
 Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 
 - registry/fleet.json — one source: 20 agents (7 live / 13 planned), 27 skills, 28 tools
+- web/ — Vite + React + TypeScript frontend (build: cd web && npm run build)
 - agents/ — README only; the data lives in fleet.json
 - skills-tools/ — 27 live skills, 28 tools, 120 proposed separate
 - protocols/ — A2A, 48 items (catalog count)

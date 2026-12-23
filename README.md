@@ -1,4 +1,4 @@
-# jahid11978 PC System v3.0.0
+# jahid11978 PC System v3.1.0
 
 My own PC system. Founder: Jahid. Build by Jahid. Email hidden.
 Free forever · No payment · No card
@@ -6,6 +6,7 @@ Free forever · No payment · No card
 Start: Desktop\jahid11978-START-HERE.md
 Open: index.html (generated from registry/fleet.json — search, live backend check)
 Registry: registry/fleet.json — 20 agents (7 live / 13 planned), 27 skills, 28 tools
+Frontend: web/ — Vite + React + TypeScript (npm run build in web/)
 MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status (read-only)
 Check: python scripts/validate_fleet.py · CI: .github/workflows/ci.yml (no deploy)
 All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md

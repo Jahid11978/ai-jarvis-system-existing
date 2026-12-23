@@ -1,5 +1,11 @@
 # Changelog — jahid11978 PC System
 
+## v3.1.0 — 2026-12-23
+- Added web/ frontend: Vite + React + TypeScript, strict mode, read-only fleet UI with search, tabs and live backend check
+- Production build passes (tsc + vite); browser-verified 20 agent rows, 27 skill rows, 28 tool rows, 6 stats, 3 MCP chips, 7 backend agents
+- Added scripts/sync_fleet.mjs so the build copies registry/fleet.json into web/src/fleet.json
+- Validator now checks the frontend and its synced JSON; CI gains a frontend build job
+
 ## v3.0.0 — 2026-12-23
 - Consolidated agents, skills and tools into registry/fleet.json: one source of truth (20 agents, 27 skills, 28 tools)
 - Added mcp/fleet_server.py: read-only fleet.list, fleet.get, backend.status; verified a full JSON-RPC session (8/8 responses, backend 200, clean stderr)
