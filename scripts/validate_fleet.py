@@ -124,6 +124,7 @@ def main():
         check((web_dir / "tsconfig.json").exists(), "web/tsconfig.json is missing")
         check((web_dir / ".gitignore").exists(), "web/.gitignore is missing")
         synced = web_dir / "src" / "fleet.json"
+        check(synced.exists(), "web/src/fleet.json is missing (run scripts/sync_fleet.mjs or npm run build)")
         if synced.exists():
             check(
                 synced.read_text(encoding="utf-8") == FLEET.read_text(encoding="utf-8"),

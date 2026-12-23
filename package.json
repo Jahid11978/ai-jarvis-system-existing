@@ -1,0 +1,12 @@
+{
+  "name": "jahid11978-pc-system",
+  "private": true,
+  "version": "3.1.0",
+  "description": "Consolidated agent fleet registry, MCP server, generated dashboard and frontend",
+  "scripts": {
+    "build": "npm --prefix web run build",
+    "dev": "npm --prefix web run dev",
+    "preview": "npm --prefix web run preview",
+    "validate": "python scripts/validate_fleet.py"
+  }
+}

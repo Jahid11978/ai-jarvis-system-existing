@@ -1,0 +1,18 @@
+* text=auto
+
+# Keep generated and checked-in text stable so the drift check cannot fail
+# because of Windows line-ending conversion.
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+
+# Windows shell scripts keep their native line endings.
+*.ps1 text eol=crlf
