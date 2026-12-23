@@ -1,13 +1,16 @@
 {
   "name": "jahid11978-pc-system",
   "private": true,
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Consolidated agent fleet registry, MCP server, generated dashboard and frontend",
   "scripts": {
     "setup": "node scripts/web.mjs install",
     "build": "node scripts/web.mjs build",
     "dev": "node scripts/web.mjs dev",
     "preview": "node scripts/web.mjs preview",
-    "validate": "python scripts/validate_fleet.py"
+    "validate": "python scripts/validate_fleet.py",
+    "release": "python scripts/release_policy.py",
+    "test": "python -m unittest discover -s tests -v",
+    "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && node scripts/web.mjs build"
   }
 }

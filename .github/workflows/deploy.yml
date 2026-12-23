@@ -1,0 +1,41 @@
+name: Deploy (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DEPLOY to run the release gate
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Release gate
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Require explicit confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "DEPLOY" ]; then
+            echo "Refusing to continue: type DEPLOY in the confirm input."
+            exit 1
+          fi
+
+      - name: Release gate
+        run: python scripts/release_policy.py
+
+      - name: Print deployment checklist
+        run: |
+          echo "No deploy command is bundled. Deployment requires owner approval and configured secrets."
+          cat DEPLOYMENT_CHECKLIST.md

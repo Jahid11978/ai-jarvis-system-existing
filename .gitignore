@@ -7,3 +7,8 @@ __pycache__/
 !.env.example
 preview.log
 .tmpcheck_preview.log
+dist/
+coverage/
+.tesseract/
+playwright-report/
+test-results/

@@ -17,6 +17,8 @@ INDEX = ROOT / "index.html"
 REGISTRY = ROOT / "registry.json"
 CI = ROOT / ".github" / "workflows" / "ci.yml"
 MCP = ROOT / "mcp" / "fleet_server.py"
+AOM = ROOT / "registry" / "aom-source.json"
+PROPOSED = ROOT / "registry" / "proposed.json"
 
 EXPECTED = {
     "agents_total": 20,
@@ -106,6 +108,9 @@ def main():
     if CI.exists():
         ci_text = CI.read_text(encoding="utf-8")
         check("scripts/validate_fleet.py" in ci_text, "CI does not run scripts/validate_fleet.py")
+        check("scripts/smoke_mcp.py" in ci_text, "CI does not run scripts/smoke_mcp.py")
+        check("scripts/release_policy.py" in ci_text, "CI does not run scripts/release_policy.py")
+        check("unittest" in ci_text, "CI does not run the unit tests")
         check("deploy" in ci_text.lower(), "CI has no deploy guard note")
 
     check(MCP.exists(), "mcp/fleet_server.py is missing")
@@ -113,6 +118,39 @@ def main():
         mcp_text = MCP.read_text(encoding="utf-8")
         for tool in fleet.get("mcp", {}).get("tools", []):
             check(tool in mcp_text, f"mcp/fleet_server.py does not expose {tool}")
+
+    check(AOM.exists(), "registry/aom-source.json is missing (the 55-record source registry)")
+    if AOM.exists():
+        aom = load(AOM)
+        check(
+            aom.get("counts") == {"live_skills": 27, "live_tools": 28, "total_live_records": 55},
+            "aom counts are not 27 skills / 28 tools / 55 records",
+        )
+        records = aom.get("records", [])
+        check(len(records) == 55, f"aom records = {len(records)}, expected 55")
+        aom_skills = {r.get("id") for r in records if r.get("kind") == "skill"}
+        aom_tools = {r.get("id") for r in records if r.get("kind") == "tool"}
+        check(aom_skills == {s.get("id") for s in skills}, "aom skills do not match registry/fleet.json skills")
+        check(aom_tools == {t.get("id") for t in tools}, "aom tools do not match registry/fleet.json tools")
+        catalog = aom.get("proposed_catalog", {})
+        check(catalog.get("total_proposed_skills") == 120, "aom proposed catalog is not 120 skills")
+        check(catalog.get("categories") == 12, "aom proposed catalog is not 12 categories")
+        check("not live" in str(catalog.get("status", "")).lower(), "aom proposed catalog must be marked not live")
+
+    check(PROPOSED.exists(), "registry/proposed.json is missing")
+    if PROPOSED.exists():
+        proposed = load(PROPOSED)
+        check(proposed.get("total_proposed_skills") == 120, "proposed.json must list 120 proposed skills")
+        check(proposed.get("categories") == 12, "proposed.json must list 12 categories")
+        check("not live" in str(proposed.get("status", "")).lower(), "proposed.json must be marked not live")
+
+    for required in (
+        "scripts/release_policy.py",
+        "scripts/smoke_mcp.py",
+        "DEPLOYMENT_CHECKLIST.md",
+        ".github/workflows/deploy.yml",
+    ):
+        check((ROOT / required).exists(), f"{required} is missing")
 
     web_dir = ROOT / "web"
     check((ROOT / "scripts" / "sync_fleet.mjs").exists(), "scripts/sync_fleet.mjs is missing")

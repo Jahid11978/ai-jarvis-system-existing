@@ -1,5 +1,15 @@
 # Changelog — jahid11978 PC System
 
+## v3.2.0 — 2026-12-23
+- Added registry/aom-source.json: the 55-record source (27 skills + 28 tools, all ready); validator now cross-checks its counts and ids against fleet.json
+- Added registry/proposed.json: 120 proposed skills across 12 categories, explicitly not live; the source catalog is not itemized, so no names were invented
+- Added scripts/smoke_mcp.py: 8/8 JSON-RPC behaviours (initialize, tools/list, fleet.list, fleet.get found/missing, unknown tool, unknown method, backend.status)
+- Added scripts/release_policy.py and tests/: version/changelog, secret, forbidden-file, counts, MCP/web wiring and manual-deploy-gate checks; CI runs them
+- Added DEPLOYMENT_CHECKLIST.md and a manual, DEPLOY-confirmed .github/workflows/deploy.yml (no deploy command bundled)
+- Added mcp/README.md with the client config and read-only guarantees
+- Removed tracked .lnk shortcuts and PowerShell/Intelligent-Terminal shell-integration junk
+- CI now runs MCP smoke, release gate and unit tests; registry.json bumped to v3.2.0
+
 ## v3.1.0 — 2026-12-23
 - Added web/ frontend: Vite + React + TypeScript, strict mode, read-only fleet UI with search, tabs and live backend check
 - Production build passes (tsc + vite); browser-verified 20 agent rows, 27 skill rows, 28 tool rows, 6 stats, 3 MCP chips, 7 backend agents

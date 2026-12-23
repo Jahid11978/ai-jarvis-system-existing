@@ -3,7 +3,12 @@
 Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 
 - registry/fleet.json — one source: 20 agents (7 live / 13 planned), 27 skills, 28 tools
-- web/ — Vite + React + TypeScript frontend (build: cd web && npm run build)
+- registry/aom-source.json — the 55-record source (27 skills + 28 tools, all ready), cross-checked by the validator
+- registry/proposed.json — 120 proposed skills / 12 categories, explicitly not live and not itemized
+- scripts/smoke_mcp.py, scripts/release_policy.py, tests/ — MCP smoke, release gate, structural tests
+- DEPLOYMENT_CHECKLIST.md + manual deploy workflow — approval-gated, no deploy bundled
+- mcp/README.md — MCP usage and client config
+- web/ — Vite + React + TypeScript frontend (build: npm run verify, or npm run build from project root)
 - agents/ — README only; the data lives in fleet.json
 - skills-tools/ — 27 live skills, 28 tools, 120 proposed separate
 - protocols/ — A2A, 48 items (catalog count)
