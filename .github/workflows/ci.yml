@@ -61,3 +61,25 @@ jobs:
 
       - name: Note
         run: echo "Frontend build only - no deploy, no secrets."
+
+  desktop:
+    name: Build and smoke DevTools/DevDesktop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: devtools/package-lock.json
+
+      - name: Install DevTools
+        working-directory: devtools
+        run: npm ci
+
+      - name: Build DevTools and DevDesktop
+        run: npm run devtools:build && npm run devdesktop:build
+
+      - name: Smoke DevDesktop
+        run: npm run smoke:devtools

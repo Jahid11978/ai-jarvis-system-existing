@@ -2,7 +2,9 @@
 
 ## Unreleased — 2026-12-26
 - Added read-only executors `registry_search`, `activity_log`, `audit_verify`, and `plan_preview`, with planner/tool mappings for TL-04/TL-05/TL-06/TL-26; step input and the audit path flow through the engine.
-- Added MCP tools `registry.search`, `activity.log`, `audit.verify`, and `plan.preview`; server version 1.1.0; smoke now 12/12 JSON-RPC behaviours.
+- MCP tools `registry.search`, `activity.log`, `audit.verify`, and `plan.preview`; server version 1.1.0; smoke 17/17 JSON-RPC behaviours after malformed-request hardening.
+- Hardened MCP stdio JSON-RPC: invalid JSON/malformed params now return `-32700`/`-32600` instead of hanging; tool-name/argument validation and per-request error containment; no credentials or network changes.
+- Added DevTools/DevDesktop builds and smoke to `npm run verify` and a CI `desktop` job; docs/counts synced; deployment pre-flight verified locally; no deploy/push.
 - Added `tests/test_tools.py` (20 tests); full suite 42/42; validator and release policy pass; `index.html` and `web/src/fleet.json` regenerated.
 - Added `devtools/` — Vite/React/TS console with Dashboard, Registry, Audit, Plan, and gate-aware Run; production build passes.
 - Added `devdesktop/` — Electron shell that serves the built DevTools, proxies `/api` to the loopback API, auto-starts/stops the read-only API, and includes a smoke test.

@@ -112,6 +112,8 @@ def main():
         check("scripts/release_policy.py" in ci_text, "CI does not run scripts/release_policy.py")
         check("unittest" in ci_text, "CI does not run the unit tests")
         check("deploy" in ci_text.lower(), "CI has no deploy guard note")
+        check("devdesktop:build" in ci_text, "CI does not build DevDesktop")
+        check("smoke:devtools" in ci_text, "CI does not smoke DevDesktop")
 
     check(MCP.exists(), "mcp/fleet_server.py is missing")
     if MCP.exists():

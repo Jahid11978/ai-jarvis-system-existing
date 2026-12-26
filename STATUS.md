@@ -9,9 +9,9 @@
 - Policy: dry run never executes; consequential steps need `--yes`; with YES but no executor the run is blocked (exit 3), without YES it needs approval (exit 2)
 - Audit: `state/audit.jsonl` (gitignored), SHA-256 hash chain; `system.audit.verify()` checks it
 - API: loopback `127.0.0.1:8765` — `/status`, `/plan`, `/run`, `/audit`; `/run` returns 403 when gated/blocked
-- MCP: read-only `jahid-fleet` smoke 8/8; it does not execute plans
+- MCP: read-only `jahid-fleet` smoke 17/17; it does not execute plans
 - Tests: planner, engine, audit hash chain, API gating and repo structure; `npm run verify` runs a real read-only CLI execution
-- CI: validator + MCP smoke + release gate + unit tests + system smoke + read-only backend; no deploy
+- CI: validator + MCP smoke + release gate + unit tests + system smoke + desktop builds/smoke + read-only backend; no deploy
 - Docs: README.md, SYSTEM.md, STRUCTURE.md, ALL-IN-ONE.md, DEPLOYMENT_CHECKLIST.md, devtools/README.md, devdesktop/README.md, system/README.md
 - Cleanup: removed untracked scratch; no junk tracked; no secrets; no deploy performed
 
