@@ -13,6 +13,7 @@ coverage/
 playwright-report/
 test-results/
 state/
+archive/
 devtools/node_modules/
 devdesktop/node_modules/
 devtools/src/fleet.json
