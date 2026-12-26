@@ -63,13 +63,25 @@ type RunResult = { step_id: string; phase: string; action: string; status: strin
 
 type RunResponse = { goal: string; run_status: string; results: RunResult[] };
 
-type Tab = 'dashboard' | 'registry' | 'audit' | 'plan' | 'run';
+type Tab = 'dashboard' | 'registry' | 'audit' | 'plan' | 'run' | 'settings';
+
+type Theme = 'system' | 'light' | 'dark';
+
+type DesktopBridge = {
+  startApi: () => Promise<{ ok: boolean; started: boolean; message: string }>;
+  stopApi: () => Promise<{ ok: boolean; stopped: boolean; message?: string }>;
+  getApiStatus: () => Promise<{ ok: boolean; managed: boolean }>;
+};
 
 type Tone = 'ok' | 'warn' | 'bad' | 'muted';
 
 type ApiState = { state: 'checking' | 'ok' | 'error'; status?: Status; message?: string };
 
 type RunPhase = 'idle' | 'preview' | 'running' | 'done' | 'error';
+
+function desktopBridge(): DesktopBridge | undefined {
+  return (window as Window & { devdesktop?: DesktopBridge }).devdesktop;
+}
 
 const fleet = rawFleet as unknown as Fleet;
 
@@ -79,6 +91,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'audit', label: 'Audit' },
   { id: 'plan', label: 'Plan' },
   { id: 'run', label: 'Run' },
+  { id: 'settings', label: 'Settings' },
 ];
 
 const COLLECTIONS: { id: 'agents' | 'skills' | 'tools'; label: string }[] = [
@@ -176,6 +189,18 @@ export default function App() {
   const [runError, setRunError] = useState<string | null>(null);
   const [confirmChecked, setConfirmChecked] = useState(false);
   const [yesText, setYesText] = useState('');
+  const [theme, setTheme] = useState<Theme>(() => {
+    const stored = window.localStorage.getItem('devtools-theme');
+    return stored === 'light' || stored === 'dark' ? stored : 'system';
+  });
+  const [apiManaged, setApiManaged] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const resolved = theme === 'system' ? (media.matches ? 'light' : 'dark') : theme;
+    document.documentElement.dataset.theme = resolved;
+    window.localStorage.setItem('devtools-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     void checkApi();
@@ -187,18 +212,26 @@ export default function App() {
     setApi((current) => (current.state === 'ok' ? current : { state: 'checking' }));
     try {
       const status = await apiRequest<Status>('/status');
+      let managed = false;
+      const desktop = desktopBridge();
+      if (desktop?.getApiStatus) {
+        try {
+          const info = await desktop.getApiStatus();
+          managed = Boolean(info.managed) && info.ok;
+        } catch {
+          managed = false;
+        }
+      }
       setApi({ state: 'ok', status });
+      setApiManaged(managed);
     } catch (error) {
       setApi({ state: 'error', message: errorText(error) });
+      setApiManaged(false);
     }
   }
 
   async function startApi() {
-    const desktop = (
-      window as Window & {
-        devdesktop?: { startApi: () => Promise<{ ok: boolean; message: string }> };
-      }
-    ).devdesktop;
+    const desktop = desktopBridge();
     if (desktop) {
       try {
         const result = await desktop.startApi();
@@ -211,6 +244,22 @@ export default function App() {
       }
     }
     setApi({ state: 'error', message: 'Start the API with: python -m system serve' });
+  }
+
+  async function stopApi() {
+    const desktop = desktopBridge();
+    if (!desktop?.stopApi) {
+      setApi({ state: 'error', message: 'Stop is only available in the desktop app.' });
+      return;
+    }
+    try {
+      const result = await desktop.stopApi();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await checkApi();
+      if (!result.stopped) setApiManaged(false);
+    } catch (error) {
+      setApi({ state: 'error', message: errorText(error) });
+    }
   }
 
   const items = useMemo(() => {
@@ -368,6 +417,11 @@ export default function App() {
                 Start API
               </button>
             )}
+            {api.state === 'ok' && apiManaged && (
+              <button type="button" className="secondary" onClick={() => void stopApi()}>
+                Stop desktop API
+              </button>
+            )}
           </div>
         </header>
 
@@ -414,9 +468,18 @@ export default function App() {
                     Connected on 127.0.0.1:8765. Counts: {api.status?.agents} agents,{' '}
                     {api.status?.skills} skills, {api.status?.tools} tools.
                   </p>
-                  <button type="button" onClick={() => void loadAudit()}>
-                    Load audit
-                  </button>
+                  <div className="row">
+                    <button type="button" onClick={() => void loadAudit()}>
+                      Load audit
+                    </button>
+                    {apiManaged ? (
+                      <button type="button" className="secondary" onClick={() => void stopApi()}>
+                        Stop desktop API
+                      </button>
+                    ) : (
+                      <span className="muted">External API — the desktop will not stop it.</span>
+                    )}
+                  </div>
                 </>
               ) : (
                 <>
@@ -908,12 +971,100 @@ export default function App() {
             )}
           </section>
         )}
+
+    {tab === 'settings' && (
+      <section className="view">
+        <div className="panel">
+          <h2>Customize</h2>
+          <p className="muted">
+            Theme and local API controls. Preferences are stored in this browser; the console stays
+            read-only.
+          </p>
+          <div className="settings-grid">
+            <label>
+              Theme
+              <select value={theme} onChange={(event) => setTheme(event.target.value as Theme)}>
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <div className="theme-preview" aria-hidden="true">
+              <div className="theme-swatch" />
+              <div>
+                <strong>Preview</strong>
+                <p className="muted">Accent, success, warning, and danger colors.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="panel">
+          <h2>Local API</h2>
+          {api.state === 'ok' ? (
+            <>
+              <p>
+                Connected on 127.0.0.1:8765. Counts: {api.status?.agents} agents,{' '}
+                {api.status?.skills} skills, {api.status?.tools} tools.
+              </p>
+              <div className="row">
+                <button type="button" onClick={() => void loadAudit()}>
+                  Load audit
+                </button>
+                {apiManaged ? (
+                  <button type="button" className="secondary" onClick={() => void stopApi()}>
+                    Stop desktop API
+                  </button>
+                ) : (
+                  <span className="muted">External API — the desktop will not stop it.</span>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="error">{api.message ?? 'The local API is not running.'}</p>
+              <div className="row">
+                <button type="button" onClick={() => void startApi()}>
+                  Start local API
+                </button>
+                <button type="button" className="secondary" onClick={() => void checkApi()}>
+                  Refresh
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="panel">
+          <h2>About / gate</h2>
+          <dl className="kv">
+            <dt>Agents</dt>
+            <dd>
+              {fleet.counts.agents_listed} listed · {fleet.counts.agents_live} live ·{' '}
+              {fleet.counts.agents_planned} planned
+            </dd>
+            <dt>Skills / tools</dt>
+            <dd>
+              {fleet.counts.skills_live} live · {fleet.counts.skills_proposed} proposed ·{' '}
+              {fleet.counts.tools_ready} ready
+            </dd>
+            <dt>Execution</dt>
+            <dd>Read-only executors only; no write executor is installed.</dd>
+            <dt>Deploy</dt>
+            <dd>This console cannot deploy or change project state.</dd>
+            <dt>Registry updated</dt>
+            <dd>{fleet.updated}</dd>
+          </dl>
+        </div>
+      </section>
+    )}
       </main>
 
       <footer className="footer">
         <span>
           Constitution: one human authority Jahid · explicit YES · fail-closed · report-only. This
-          console reads the registry and cannot start, stop, or deploy anything.
+          console reads the registry and starts/stops the local API through the desktop; it cannot
+          deploy or write project state.
         </span>
         <span className="mono">API /api · 127.0.0.1:8765 via local proxy</span>
       </footer>

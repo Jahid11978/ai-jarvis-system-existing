@@ -122,7 +122,10 @@ It exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`,
 ## DevTools / DevDesktop
 
 `devtools/` is a Vite/React/TypeScript console with Dashboard, Registry, Audit,
-Plan, and Run views. It reads the built fleet JSON and calls the loopback API
+Plan, Run, and Settings views. The Settings tab adds theme selection
+(system/light/dark, persisted) and a Local API panel; the desktop bridge powers
+Start/Stop, and the About/gate panel repeats the read-only limit. It reads the
+built fleet JSON and calls the loopback API
 through `/api` (Vite proxy in development). Audit loads entries only after the
 API verifies the hash chain. Run previews a plan first; read-only plans execute,
 and consequential plans require an explicit checkbox plus typed YES. The console
@@ -134,12 +137,19 @@ strips browser `Origin`/`Referer` so the API's local-origin checks accept the
 desktop origin; it forwards the body and `execute`/`yes` flags unchanged. It can
 start the read-only API if needed and stops it on quit if it started it.
 
+The DevTools **Settings** tab adds theme selection (system/light/dark, persisted
+in the browser) and a Local API panel: Start/Stop is available only through the
+desktop bridge, and **Stop desktop API** stops only the API process this desktop
+started; an external API is left alone. The About/gate panel keeps the read-only
+executor limit visible. The smoke checks that ownership rule: a pre-existing API
+is not stopped, while a started API is stopped on cleanup and on Electron quit.
+
 ```powershell
 npm --prefix devtools install
 npm --prefix devtools run dev          # http://127.0.0.1:5174
 npm --prefix devdesktop install
 npm --prefix devdesktop start          # builds DevTools, opens Electron, starts API if needed
-npm --prefix devdesktop run smoke      # static UI, proxy, read-only run, blocked run, origin rewrite
+npm --prefix devdesktop run smoke      # static UI, proxy, read-only run, blocked run, origin rewrite, API lifecycle
 ```
 
 The console remains read-only: there is no write executor. A consequential run

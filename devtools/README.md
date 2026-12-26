@@ -23,6 +23,12 @@ previews a plan without side effects. Run previews a plan; read-only plans can
 execute, while consequential plans require a checkbox plus typed YES. The
 executor gate still decides the final result.
 
+The **Settings** tab adds theme selection (system/light/dark, persisted in
+localStorage) and a Local API panel. Start/Stop is available only through the
+desktop bridge; **Stop desktop API** stops only the API process the desktop
+started, and the panel says when the API is external and therefore not stopped.
+The About/gate panel repeats the read-only executor limit.
+
 ## Build / preview
 
 ```powershell
@@ -40,10 +46,13 @@ API.
   a write-capable executor is approved.
 - The API stays loopback-only and unauthenticated; do not expose it.
 - Audit never returns entries when verification fails.
-- This app does not start, stop, or deploy anything by itself.
+- The standalone console has no desktop bridge and does not start, stop, or
+  deploy anything. The desktop shell can start/stop the API it started;
+  **Stop desktop API** only stops that child, never an external API.
 
 ## Files
 
-- `src/App.tsx` — views and gate-aware run flow
+- `src/App.tsx` — views, theme/settings, gate-aware run flow, and desktop API lifecycle
+- `src/styles.css` — dark/light theme tokens and settings layout
 - `src/fleet.json` — generated copy of the live fleet (synced by `sync_fleet.mjs`)
 - `vite.config.ts` — `/api` proxy to the local API

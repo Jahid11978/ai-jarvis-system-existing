@@ -3,7 +3,9 @@
 `devdesktop` is an Electron shell for the DevTools console. It serves the built
 `devtools/dist` app on loopback and proxies `/api/*` to the local system API on
 `127.0.0.1:8765`. The desktop app can start that read-only API if it is not
-already running, and stops it again on quit if it started it.
+already running, and stops it again on quit if it started it. **Stop desktop API**
+in Settings stops only that desktop-started child; an API that was already running
+is left untouched.
 
 ## Requirements
 
@@ -32,12 +34,14 @@ on PATH, start it manually from the repository root:
 python -m system serve
 ```
 
-Then use **Retry API** / **Start API** in DevTools.
+Then use **Start local API** / **Stop desktop API** in Settings (or
+**Start API** / **Refresh** in the top bar).
 
 ## What it can and cannot do
 
 - It can read the registry, audit the hash chain, preview plans, and execute the
   registered read-only tools.
+- It can stop the read-only API process it started (never an external API).
 - It cannot create a write executor, send, deploy, delete, or spend. A
   consequential run with YES is still blocked by the executor gate.
 - The API remains loopback-only and unauthenticated. Do not expose port 8765 or
@@ -53,13 +57,15 @@ npm --prefix devdesktop run smoke
 ```
 
 The smoke starts the API if needed, builds/serves the static app, checks the
-proxy, runs a read-only goal, attempts a blocked consequential goal, and checks
-the origin rewrite. It stops the API only if the smoke started it.
+proxy, runs a read-only goal, attempts a blocked consequential goal, checks the
+origin rewrite, and checks API ownership/lifecycle: a pre-existing API is left
+alone, while an API the smoke started is stopped and verified down. The Electron
+launch/quit check (CDP page close) stops the API the desktop started.
 
 ## Files
 
 - `main.js` — Electron window and API lifecycle.
-- `preload.js` — one safe IPC bridge: `startApi`.
+- `preload.js` — safe IPC bridge: `startApi`, `stopApi`, `getApiStatus`.
 - `server.js` — static server + `/api` proxy, also runnable standalone.
 - `api.js` — loopback health check and read-only API process manager.
 - `smoke.mjs` — end-to-end local check.

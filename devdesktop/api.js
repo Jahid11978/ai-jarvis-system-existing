@@ -19,6 +19,7 @@ async function isApiUp() {
 
 export async function startApi() {
   if (await isApiUp()) return { ok: true, started: false, message: 'API already running' };
+  if (startedChild) await stopApi();
 
   const python = process.platform === 'win32' ? 'python' : 'python3';
   const child = spawn(python, ['-m', 'system', 'serve'], {
@@ -41,10 +42,30 @@ export async function startApi() {
 }
 
 export async function stopApi() {
-  if (startedChild) {
-    startedChild.kill();
-    startedChild = null;
+  if (!startedChild) {
+    return { ok: true, stopped: false, message: 'API was not started by this desktop' };
   }
+
+  const child = startedChild;
+  startedChild = null;
+  await new Promise((resolve) => {
+    const timer = setTimeout(resolve, 2000);
+    child.once('exit', () => {
+      clearTimeout(timer);
+      resolve();
+    });
+    child.kill();
+    setTimeout(() => {
+      clearTimeout(timer);
+      resolve();
+    }, 2000);
+  });
+
+  return { ok: true, stopped: true, message: 'API stopped' };
+}
+
+export function isApiManaged() {
+  return startedChild !== null;
 }
 
 export { isApiUp };

@@ -6,6 +6,7 @@
 - Added `tests/test_tools.py` (20 tests); full suite 42/42; validator and release policy pass; `index.html` and `web/src/fleet.json` regenerated.
 - Added `devtools/` — Vite/React/TS console with Dashboard, Registry, Audit, Plan, and gate-aware Run; production build passes.
 - Added `devdesktop/` — Electron shell that serves the built DevTools, proxies `/api` to the loopback API, auto-starts/stops the read-only API, and includes a smoke test.
+- Added DevTools Settings: theme persistence (system/light/dark), Local API Start/Stop through the desktop bridge, and an About/gate panel; the smoke checks API ownership/lifecycle (pre-existing left alone, started API stopped) and Electron launch/auto-start/quit was verified via CDP page close.
 - Fixed the desktop proxy `/api` prefix, upstream Host/Origin rewriting, and the Electron/API lifecycle; DevTools type errors and the preview host binding were fixed.
 - Aligned Node/npm tooling to Node 24 (`.nvmrc`, `engines`, CI) and added `web/vercel.json` for the static Vite frontend; documented that this repo is Python + Vite, not Next.js/Supabase.
 

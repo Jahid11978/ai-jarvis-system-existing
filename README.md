@@ -9,7 +9,7 @@ Registry: registry/fleet.json — 20 agents (7 live / 13 planned), 27 skills, 28
 Source: registry/aom-source.json — the 55-record AOM (27 skills + 28 tools, all ready), cross-checked by the validator
 Proposed: registry/proposed.json — 120 skills across 12 categories, explicitly not live and not itemized
 Frontend: web/ — Vite + React + TypeScript (npm run build, or npm run build from project root)
-DevTools: devtools/ — Vite + React + TypeScript console (Dashboard, Registry, Audit, Plan, Run); npm --prefix devtools run dev
+DevTools: devtools/ — Vite + React + TypeScript console (Dashboard, Registry, Audit, Plan, Run, Settings); npm --prefix devtools run dev
 DevDesktop: devdesktop/ — Electron shell that serves the built DevTools and proxies /api to the local API; npm --prefix devdesktop start
 MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status, registry.search, activity.log, audit.verify, plan.preview (read-only); see mcp/README.md
 System: python -m system ... — planner, read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview), hash-changed audit, CLI/API (SYSTEM.md)
@@ -42,6 +42,7 @@ stay local. The connected Vercel/Supabase projects in this workspace
 
 ## DevTools / DevDesktop checks 2026-12-26
 - DevTools production build OK (tsc + Vite)
-- DevDesktop smoke PASS: static UI, API proxy, read-only run, blocked consequential run, origin rewrite
-- Electron 45.8.2 launches the window and auto-starts the read-only API
-- Browser-verified: read-only run executed; explicit-YES consequential run blocked by the read-only executor
+- DevTools Settings tab: theme (system/light/dark, persisted), Local API Start/Stop via the desktop bridge, About/gate
+- DevDesktop smoke PASS: static UI, API proxy, read-only run, blocked consequential run, origin rewrite, API ownership/lifecycle (started API stopped; pre-existing API left alone)
+- Electron 45.8.2 launches the window, auto-starts the read-only API, and stops it on quit (verified by closing the DevTools window over CDP)
+- Browser-verified: Settings theme light; read-only run executed; explicit-YES consequential run blocked by the read-only executor; no console errors

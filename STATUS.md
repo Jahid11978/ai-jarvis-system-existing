@@ -4,7 +4,7 @@
 - Backend from PC: health OK, 7 of 7 agents active (Voice idle)
 - System: `python -m system` plans recon/act/verify, enforces read-only vs consequential, executes only registered read-only executors, and writes a hash-changed audit log
 - Executors: `registry.counts`, `backend.status`, `registry_search`, `activity_log`, `audit_verify`, `plan_preview` (all read-only); there is no consequential executor by design
-- DevTools/DevDesktop: `devtools/` console + `devdesktop/` Electron shell; read-only; desktop smoke PASS; Electron 45.8.2 launches and auto-starts the API; read-only run executed, consequential blocked
+- DevTools/DevDesktop: `devtools/` console + `devdesktop/` Electron shell; read-only; desktop smoke PASS including API ownership/lifecycle (pre-existing left alone, started API stopped); Electron 45.8.2 launches, auto-starts the API, and stops it on quit; DevTools Settings tab adds theme persistence and Local API Start/Stop; read-only run executed, consequential blocked
 - Toolchain: Node 24 via `.nvmrc`/`engines`/CI; `web/vercel.json` for the static Vite frontend; this repo is Python + Vite, not Next.js/Supabase
 - Policy: dry run never executes; consequential steps need `--yes`; with YES but no executor the run is blocked (exit 3), without YES it needs approval (exit 2)
 - Audit: `state/audit.jsonl` (gitignored), SHA-256 hash chain; `system.audit.verify()` checks it

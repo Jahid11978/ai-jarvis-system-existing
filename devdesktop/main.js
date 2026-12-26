@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDevServer } from './server.js';
-import { startApi, stopApi } from './api.js';
+import { startApi, stopApi, isApiUp, isApiManaged } from './api.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 let mainWindow = null;
@@ -32,6 +32,8 @@ async function createWindow() {
 }
 
 ipcMain.handle('start-api', () => startApi());
+ipcMain.handle('stop-api', () => stopApi());
+ipcMain.handle('api-status', async () => ({ ok: await isApiUp(), managed: isApiManaged() }));
 
 app.whenReady().then(createWindow);
 

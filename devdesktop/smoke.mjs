@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { createDevServer } from './server.js';
-import { startApi, stopApi } from './api.js';
+import { startApi, stopApi, isApiUp, isApiManaged } from './api.js';
 
+const preExisting = await isApiUp();
 const api = await startApi();
 if (!api.ok) {
   console.error(`SMOKE DESKTOP: FAIL — ${api.message}`);
   process.exit(1);
 }
+assert.equal(api.started, !preExisting);
+assert.equal(isApiManaged(), api.started);
 
 const { server, url } = await createDevServer({ port: 0 });
 
@@ -62,8 +65,16 @@ try {
   });
   assert.equal(origin.status, 200);
 
-  console.log('SMOKE DESKTOP: PASS (static UI, API proxy, read-only run, blocked consequential run, origin rewrite)');
+  console.log(
+    'SMOKE DESKTOP: PASS (static UI, API proxy, read-only run, blocked consequential run, origin rewrite, API ownership/lifecycle)',
+  );
 } finally {
   await new Promise((resolve) => server.close(resolve));
-  if (api.started) await stopApi();
+  if (api.started) {
+    const stopped = await stopApi();
+    assert.equal(stopped.stopped, true);
+    assert.equal(await isApiUp(), false);
+  } else {
+    assert.equal(await isApiUp(), true);
+  }
 }
