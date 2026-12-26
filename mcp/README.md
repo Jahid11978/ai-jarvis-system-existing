@@ -31,7 +31,7 @@ Speak JSON-RPC 2.0 on stdin/stdout, one message per line. Smoke test:
 python scripts/smoke_mcp.py
 ```
 
-Expected: `SMOKE MCP: PASS (12/12 JSON-RPC behaviours; backend reported separately)`.
+Expected: `SMOKE MCP: PASS (17/17 JSON-RPC behaviours; backend reported separately)`.
 
 ## Claude Desktop
 

@@ -107,6 +107,10 @@ def result(content):
     return {"content": [{"type": "text", "text": json.dumps(content, indent=2)}]}
 
 
+def error(request_id, code: int, message: str) -> dict:
+    return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
 def compact_agents(agents):
     return [
         {k: a[k] for k in ("id", "name", "role", "status", "live_status", "requires_yes") if k in a}
@@ -216,43 +220,67 @@ def main():
         try:
             request = json.loads(line)
         except json.JSONDecodeError:
+            send(error(None, -32700, "Parse error"))
+            continue
+        if not isinstance(request, dict):
+            send(error(None, -32600, "Invalid Request: expected a JSON object"))
             continue
         if "method" not in request:
+            send(error(request.get("id"), -32600, "Invalid Request: missing method"))
             continue
+
         method = request["method"]
-        params = request.get("params") or {}
-        if method == "initialize":
-            send(
-                {
-                    "jsonrpc": "2.0",
-                    "id": request.get("id"),
-                    "result": {
-                        "protocolVersion": PROTOCOL_VERSION,
-                        "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "jahid-fleet", "version": "1.1.0"},
-                    },
-                }
-            )
-        elif method == "notifications/initialized":
+        request_id = request.get("id")
+        is_notification = "id" not in request
+        params = request.get("params", {})
+        if params is None:
+            params = {}
+        if not isinstance(params, dict):
+            if is_notification:
+                continue
+            send(error(request_id, -32600, "Invalid Request: params must be an object"))
             continue
-        elif method == "tools/list":
-            send({"jsonrpc": "2.0", "id": request.get("id"), "result": {"tools": TOOLS}})
-        elif method == "tools/call":
-            send(
-                {
-                    "jsonrpc": "2.0",
-                    "id": request.get("id"),
-                    "result": handle_call(params.get("name"), params.get("arguments") or {}),
-                }
-            )
-        else:
-            send(
-                {
-                    "jsonrpc": "2.0",
-                    "id": request.get("id"),
-                    "error": {"code": -32601, "message": f"Method not found: {method}"},
-                }
-            )
+        if is_notification:
+            # Notifications must not receive responses; ignore known/no-op notifications.
+            continue
+
+        try:
+            if method == "initialize":
+                send(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": request_id,
+                        "result": {
+                            "protocolVersion": PROTOCOL_VERSION,
+                            "capabilities": {"tools": {}},
+                            "serverInfo": {"name": "jahid-fleet", "version": "1.1.0"},
+                        },
+                    }
+                )
+            elif method == "tools/list":
+                send({"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}})
+            elif method == "tools/call":
+                name = params.get("name")
+                if not isinstance(name, str) or not name:
+                    send(error(request_id, -32602, "Invalid Params: tools/call requires a string name"))
+                    continue
+                arguments = params.get("arguments", {})
+                if arguments is None:
+                    arguments = {}
+                if not isinstance(arguments, dict):
+                    send(error(request_id, -32602, "Invalid Params: arguments must be an object"))
+                    continue
+                send(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": request_id,
+                        "result": handle_call(name, arguments),
+                    }
+                )
+            else:
+                send(error(request_id, -32601, f"Method not found: {method}"))
+        except Exception as exc:  # noqa: BLE001 - contain one bad request, keep the server alive
+            send(error(request_id, -32603, f"Internal error: {exc}"))
 
 
 if __name__ == "__main__":
