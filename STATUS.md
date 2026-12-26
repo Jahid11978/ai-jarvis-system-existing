@@ -3,7 +3,7 @@
 - PC jahid: online, Windows 11, connection healthy
 - Backend from PC: health OK, 7 of 7 agents active (Voice idle)
 - System: `python -m system` plans recon/act/verify, enforces read-only vs consequential, executes only registered read-only executors, and writes a hash-changed audit log
-- Executors: `registry.counts` (local) and `backend.status` (read-only HTTP); there is no consequential executor by design
+- Executors: `registry.counts`, `backend.status`, `registry_search`, `activity_log`, `audit_verify`, `plan_preview` (all read-only); there is no consequential executor by design
 - Policy: dry run never executes; consequential steps need `--yes`; with YES but no executor the run is blocked (exit 3), without YES it needs approval (exit 2)
 - Audit: `state/audit.jsonl` (gitignored), SHA-256 hash chain; `system.audit.verify()` checks it
 - API: loopback `127.0.0.1:8765` — `/status`, `/plan`, `/run`, `/audit`; `/run` returns 403 when gated/blocked

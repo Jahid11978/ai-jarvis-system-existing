@@ -106,14 +106,76 @@ def _pick_skill(fleet: dict, text: str):
     return None
 
 
+TOOL_KEYWORDS = (
+    ("activity log", "TL-04", "activity_log"),
+    ("audit log", "TL-04", "activity_log"),
+    ("recent audit", "TL-04", "activity_log"),
+    ("audit verify", "TL-04", "audit_verify"),
+    ("verify audit", "TL-04", "audit_verify"),
+    ("skill search", "TL-05", "registry_search"),
+    ("search skills", "TL-05", "registry_search"),
+    ("tool search", "TL-06", "registry_search"),
+    ("search tools", "TL-06", "registry_search"),
+    ("plan preview", "TL-26", "plan_preview"),
+    ("preview plan", "TL-26", "plan_preview"),
+    ("what would", "TL-26", "plan_preview"),
+)
+
+
 def _pick_tool(fleet: dict, text: str):
-    if not any(word in text for word in BACKEND_WORDS):
-        return None
-    for tool in fleet["tools"]:
-        blob = f"{tool.get('name', '')} {tool.get('category', '')}".lower()
-        if any(word in blob for word in BACKEND_WORDS):
-            return tool
-    return None
+    for phrase, tool_id, executor_name in TOOL_KEYWORDS:
+        if phrase in text:
+            tool = next((item for item in fleet["tools"] if item["id"] == tool_id), None)
+            if tool is not None:
+                return tool, executor_name
+    if any(word in text for word in BACKEND_WORDS):
+        for tool in fleet["tools"]:
+            blob = f"{tool.get('name', '')} {tool.get('category', '')}".lower()
+            if any(word in blob for word in BACKEND_WORDS):
+                return tool, "backend.status"
+    return None, None
+
+
+def _search_input(text: str) -> dict:
+    collection = "tools"
+    if "agent" in text:
+        collection = "agents"
+    elif "skill" in text:
+        collection = "skills"
+    query = text
+    for marker in (
+        "search tools for",
+        "search skills for",
+        "search agents for",
+        "tool search for",
+        "skill search for",
+        "agent search for",
+    ):
+        if marker in text:
+            query = text.split(marker, 1)[1].strip()
+            break
+    return {"query": query, "collection": collection, "limit": 20}
+
+
+def _preview_goal(text: str) -> str:
+    for marker in ("preview plan for", "preview plan:"):
+        if marker in text:
+            return text.split(marker, 1)[1].strip()
+    if "what would" in text:
+        return text.split("what would", 1)[1].replace(" do", "").strip()
+    return text
+
+
+def _tool_input(tool_id: str | None, executor: str | None, text: str, goal: str) -> dict:
+    if executor == "registry_search":
+        return _search_input(text)
+    if executor == "activity_log":
+        return {"limit": 20}
+    if executor == "audit_verify":
+        return {}
+    if executor == "plan_preview":
+        return {"goal": _preview_goal(goal)}
+    return {}
 
 
 def build_plan(fleet: dict, goal: str) -> dict:
@@ -126,10 +188,10 @@ def build_plan(fleet: dict, goal: str) -> dict:
         consequential = True
 
     skill = _pick_skill(fleet, text)
-    tool = _pick_tool(fleet, text)
+    tool, tool_executor = _pick_tool(fleet, text)
 
     if tool is not None:
-        action_executor = TOOL_EXECUTORS.get(tool["id"], tool["id"])
+        action_executor = tool_executor or TOOL_EXECUTORS.get(tool["id"], tool["id"])
     elif any(word in text for word in REGISTRY_WORDS):
         action_executor = "registry.counts"
     else:
@@ -161,6 +223,7 @@ def build_plan(fleet: dict, goal: str) -> dict:
                 "skill": skill_id,
                 "tool": tool["id"] if tool else None,
                 "executor": action_executor,
+                "input": _tool_input(tool["id"] if tool else None, action_executor, text, goal) if tool else {},
                 "description": f"Act on: {goal}",
             },
             {

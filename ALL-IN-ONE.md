@@ -8,7 +8,7 @@ Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 - scripts/smoke_mcp.py, scripts/release_policy.py, tests/ — MCP smoke, release gate, structural tests
 - DEPLOYMENT_CHECKLIST.md + manual deploy workflow — approval-gated, no deploy bundled
 - mcp/README.md — MCP usage and client config
-- system/ — planner, fail-closed engine, read-only executors, hash-changed audit, CLI/API (SYSTEM.md)
+- system/ — planner, fail-closed engine, read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview), hash-changed audit, CLI/API (SYSTEM.md)
 - tests/ include planner/engine/API/audit tests; npm run verify executes a real read-only plan
 - web/ — Vite + React + TypeScript frontend (build: npm run verify, or npm run build from project root)
 - agents/ — README only; the data lives in fleet.json
@@ -16,7 +16,7 @@ Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 - protocols/ — A2A, 48 items (catalog count)
 - capabilities/ — 90 (catalog count)
 - system/ — 60 system parts
-- mcp/fleet_server.py — read-only MCP (fleet.list, fleet.get, backend.status)
+- mcp/fleet_server.py — read-only MCP (fleet.list, fleet.get, backend.status, registry.search, activity.log, audit.verify, plan.preview)
 - scripts/build_index.py — generates index.html from fleet.json
 - scripts/validate_fleet.py — counts, ids, YES invariants, page drift, registry/CI agreement
 - .github/workflows/ci.yml — validator + read-only backend check, no deploy

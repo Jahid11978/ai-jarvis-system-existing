@@ -22,7 +22,11 @@
     "tools": [
       "fleet.list",
       "fleet.get",
-      "backend.status"
+      "backend.status",
+      "registry.search",
+      "activity.log",
+      "audit.verify",
+      "plan.preview"
     ]
   },
   "ci": {
@@ -658,6 +662,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
+      "executor": "activity_log",
+      "read_only": true,
       "fields_undefined": [
         "inputs",
         "outputs",
@@ -673,6 +679,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
+      "executor": "registry_search",
+      "read_only": true,
       "fields_undefined": [
         "inputs",
         "outputs",
@@ -688,6 +696,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
+      "executor": "registry_search",
+      "read_only": true,
       "fields_undefined": [
         "inputs",
         "outputs",
@@ -958,6 +968,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
+      "executor": "backend.status",
+      "read_only": true,
       "fields_undefined": [
         "inputs",
         "outputs",
@@ -988,6 +1000,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
+      "executor": "plan_preview",
+      "read_only": true,
       "fields_undefined": [
         "inputs",
         "outputs",

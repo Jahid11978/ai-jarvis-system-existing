@@ -1,5 +1,10 @@
 # Changelog — jahid11978 PC System
 
+## Unreleased — 2026-12-26
+- Added read-only executors `registry_search`, `activity_log`, `audit_verify`, and `plan_preview`, with planner/tool mappings for TL-04/TL-05/TL-06/TL-26; step input and the audit path flow through the engine.
+- Added MCP tools `registry.search`, `activity.log`, `audit.verify`, and `plan.preview`; server version 1.1.0; smoke now 12/12 JSON-RPC behaviours.
+- Added `tests/test_tools.py` (20 tests); full suite 42/42; validator and release policy pass; `index.html` and `web/src/fleet.json` regenerated.
+
 ## v3.3.0 — 2026-12-23
 - Added system/: deterministic planner (recon/act/verify), fail-closed engine, read-only executors (registry counts, backend status), hash-changed audit, CLI and loopback API
 - System tests cover planning, dry runs, YES gating, blocked consequential actions, audit hash chain and the API; CI runs a real system execution

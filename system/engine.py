@@ -10,7 +10,16 @@ from typing import Optional
 
 from . import audit, executors
 
-READ_ONLY_EXECUTORS = frozenset({"registry.counts", "backend.status"})
+READ_ONLY_EXECUTORS = frozenset(
+    {
+        "registry.counts",
+        "backend.status",
+        "registry_search",
+        "activity_log",
+        "audit_verify",
+        "plan_preview",
+    }
+)
 
 
 @dataclass
@@ -36,14 +45,17 @@ def _plan_hash(plan: dict) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
-def _run_executor(name: str, fleet: dict):
+def _run_executor(
+    name: str,
+    fleet: dict,
+    audit_path=None,
+    input_data: dict | None = None,
+):
     executor = executors.EXECUTORS.get(name)
     if executor is None:
         return None, f"no executor registered for {name}"
     try:
-        if name == "registry.counts":
-            return executor(fleet), None
-        return executor(), None
+        return executor(fleet, audit_path=audit_path, **(input_data or {})), None
     except Exception as exc:  # noqa: BLE001 - a failed executor is a blocked step
         return None, f"executor failed: {exc}"
 
@@ -161,7 +173,12 @@ def execute_plan(
             )
             return results, "blocked"
 
-        payload, error = _run_executor(step["executor"], fleet)
+        payload, error = _run_executor(
+            step["executor"],
+            fleet,
+            audit_path=audit_path,
+            input_data=step.get("input"),
+        )
         if error:
             results.append(
                 StepResult(step["id"], step["phase"], step["action"], "blocked", error)

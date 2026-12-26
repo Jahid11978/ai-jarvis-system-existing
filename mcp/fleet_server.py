@@ -10,7 +10,13 @@ import sys
 import urllib.request
 from pathlib import Path
 
-FLEET = Path(__file__).resolve().parent.parent / "registry" / "fleet.json"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from system import executors
+
+FLEET = ROOT / "registry" / "fleet.json"
 BACKEND = "https://jahids-jarvis-api.mdjahid11978.workers.dev/status"
 PROTOCOL_VERSION = "2024-11-05"
 USER_AGENT = "jahid-fleet-mcp/1.0"
@@ -41,6 +47,51 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {},
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "registry.search",
+        "description": "Search agents, skills, or tools by id, name, category, or status.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "collection": {
+                    "type": "string",
+                    "enum": ["agents", "skills", "tools"],
+                },
+                "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "activity.log",
+        "description": "Read recent audit entries and report hash-chain verification.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 200}},
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "audit.verify",
+        "description": "Verify the audit hash chain. Read-only.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "plan.preview",
+        "description": "Build a plan without executing it. Read-only.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"goal": {"type": "string"}},
+            "required": ["goal"],
             "additionalProperties": False,
         },
     },
@@ -108,6 +159,32 @@ def handle_backend():
         return {"content": [{"type": "text", "text": f"Backend check failed: {exc}"}], "isError": True}
 
 
+def handle_registry_search(arguments):
+    args = arguments or {}
+    return result(
+        executors.registry_search(
+            load_fleet(),
+            query=args.get("query", ""),
+            collection=args.get("collection", "tools"),
+            limit=args.get("limit", 20),
+        )
+    )
+
+
+def handle_activity_log(arguments):
+    args = arguments or {}
+    return result(executors.activity_log(load_fleet(), limit=args.get("limit", 20)))
+
+
+def handle_audit_verify(arguments):
+    return result(executors.audit_verify(load_fleet()))
+
+
+def handle_plan_preview(arguments):
+    args = arguments or {}
+    return result(executors.plan_preview(load_fleet(), goal=args.get("goal", "")))
+
+
 def handle_call(name, arguments):
     if name == "fleet.list":
         return handle_list(load_fleet())
@@ -115,6 +192,14 @@ def handle_call(name, arguments):
         return handle_get(load_fleet(), (arguments or {}).get("id", ""))
     if name == "backend.status":
         return handle_backend()
+    if name == "registry.search":
+        return handle_registry_search(arguments)
+    if name == "activity.log":
+        return handle_activity_log(arguments)
+    if name == "audit.verify":
+        return handle_audit_verify(arguments)
+    if name == "plan.preview":
+        return handle_plan_preview(arguments)
     return {"content": [{"type": "text", "text": f"Unknown tool: {name}"}], "isError": True}
 
 
@@ -144,7 +229,7 @@ def main():
                     "result": {
                         "protocolVersion": PROTOCOL_VERSION,
                         "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "jahid-fleet", "version": "1.0.0"},
+                        "serverInfo": {"name": "jahid-fleet", "version": "1.1.0"},
                     },
                 }
             )

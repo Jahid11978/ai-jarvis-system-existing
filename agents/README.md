@@ -8,7 +8,7 @@ Single source of truth: [`registry/fleet.json`](../registry/fleet.json)
 - Planned: Muse Agent 01–13, activation only after an explicit Jahid YES
 - Skills and tools carry over from the AOM registry (55 records, all `ready`)
 
-MCP: the `jahid-fleet` server (`mcp/fleet_server.py`) exposes `fleet.list`, `fleet.get` and `backend.status`. All three are read-only.
+MCP: the `jahid-fleet` server (`mcp/fleet_server.py`) exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`, `activity.log`, `audit.verify` and `plan.preview`. All seven are read-only.
 
 Validation: `python scripts/validate_fleet.py` — counts, ids, YES invariants, generated page drift, registry and CI agreement.
 

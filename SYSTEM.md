@@ -16,7 +16,8 @@ planner.py      deterministic 3-step plan: recon -> act -> verify
    v
 policy          read vs consequential; YES required; no executor = blocked
    |
-   +--> executors.py   registry.counts (local), backend.status (read-only HTTP)
+   +--> executors.py   registry.counts/registry_search/activity_log/audit_verify/plan_preview
+                     (local, read-only), backend.status (read-only HTTP)
    |
    v
 engine.py       executes step by step, stops at the first gate/block
@@ -29,7 +30,8 @@ results + exit codes (0 ok, 2 needs YES, 3 blocked)
 
 Supporting surfaces:
 
-- `mcp/fleet_server.py` — read-only MCP (fleet.list, fleet.get, backend.status).
+- `mcp/fleet_server.py` — read-only MCP (fleet.list, fleet.get, backend.status,
+  registry.search, activity.log, audit.verify, plan.preview).
   It is not an executor; it exposes the registry and a health check.
 - `web/` — static dashboard generated from `registry/fleet.json`.
 - `scripts/` — validators, page builder, MCP smoke test, release gate.
@@ -61,9 +63,24 @@ Exit codes: `0` ok/dry run, `1` error, `2` YES required, `3` blocked.
 - With `--execute`, read-only steps run only if an executor is registered.
 - `--yes` passes the YES gate. It does not create a missing executor. A
   consequential step with no executor is still `blocked`.
-- Executors are read-only by design: registry counts and the backend health
-  endpoint. Add no executor that writes, sends, deploys, or spends without a
-  separate owner-approved design and audit.
+- Executors are read-only by design: registry counts, backend health,
+  registry search, activity log, audit verification and plan preview. Add no
+  executor that writes, sends, deploys, or spends without a separate
+  owner-approved design and audit.
+
+## Read-only tools
+
+The registry exposes these read-only capabilities through the planner and MCP:
+
+- `registry_search` — search agents, skills, or tools by id/name/category
+  (TL-05/TL-06).
+- `activity_log` — recent audit entries plus hash-chain verification (TL-04).
+- `audit_verify` — verify the audit hash chain (TL-04 audit action).
+- `plan_preview` — build a plan without executing it (TL-26 CLI action).
+
+They are in the engine's read-only allowlist. A consequential goal that uses
+one (for example “delete the activity log”) still blocks, because the tool
+cannot perform the write.
 
 ## Audit
 
@@ -99,12 +116,14 @@ python mcp/fleet_server.py
 python scripts/smoke_mcp.py
 ```
 
-It exposes `fleet.list`, `fleet.get`, `backend.status`. It does not execute plans.
+It exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`,
+`activity.log`, `audit.verify`, and `plan.preview`. It does not execute plans.
 
 ## Limitations
 
 - No LLM call and no natural-language understanding; keyword intent mapping.
-- No external tool adapters. Adding one is a code change with its own risk review.
+- No external write/send/deploy tool adapters. Adding one is a code change
+  with its own risk review; the local read-only tools above are built.
 - The backend check is a health/read call, not a command console.
 - The API is loopback-only and unauthenticated; do not expose it.
 - The dashboard stays static; it reads the registry, not this engine.

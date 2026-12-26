@@ -12,8 +12,12 @@ stays intact.
 | `fleet.list` | Counts plus every agent, skill and tool (compact fields) | yes |
 | `fleet.get` | One record by id (`SK-01`, `TL-01`, or an agent id) | yes |
 | `backend.status` | GET the live `/status` endpoint and report the JSON | yes |
+| `registry.search` | Search agents, skills, or tools by id/name/category | yes |
+| `activity.log` | Recent audit entries plus hash-chain verification | yes |
+| `audit.verify` | Verify the audit hash chain | yes |
+| `plan.preview` | Build a plan without executing it | yes |
 
-Server: `jahid-fleet 1.0.0`, protocol `2024-11-05`.
+Server: `jahid-fleet 1.1.0`, protocol `2024-11-05`.
 
 ## Run
 
@@ -27,7 +31,7 @@ Speak JSON-RPC 2.0 on stdin/stdout, one message per line. Smoke test:
 python scripts/smoke_mcp.py
 ```
 
-Expected: `SMOKE MCP: PASS (8/8 JSON-RPC behaviours; backend reported separately)`.
+Expected: `SMOKE MCP: PASS (12/12 JSON-RPC behaviours; backend reported separately)`.
 
 ## Claude Desktop
 
@@ -44,7 +48,7 @@ Add to `claude_desktop_config.json` (adjust the path):
 }
 ```
 
-Restart Claude Desktop; the three tools appear in the tool picker.
+Restart Claude Desktop; the seven tools appear in the tool picker.
 
 ## Other MCP clients
 

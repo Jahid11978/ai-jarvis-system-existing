@@ -13,7 +13,7 @@ registry/
 system/                 the orchestration system
   planner.py            goal -> recon/act/verify plan
   engine.py             policy, step execution, stop conditions
-  executors.py          read-only executors (registry counts, backend status)
+  executors.py          read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview)
   audit.py              append-only hash-changed JSONL
   cli.py                python -m system ...
   api.py                loopback HTTP API

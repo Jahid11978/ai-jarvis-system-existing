@@ -34,7 +34,7 @@ before any deployment, and every step needs the owner's explicit YES.
 ## 4. Verify
 
 - [ ] Registry and counts load from the deployed origin
-- [ ] MCP server responds to `fleet.list` and `fleet.get`
+- [ ] MCP server responds to `fleet.list`, `fleet.get`, `backend.status`, `registry.search`, `activity.log`, `audit.verify`, and `plan.preview`
 - [ ] Backend status endpoint responds read-only
 - [ ] Frontend build is served and the browser shows 20/27/28
 - [ ] No error logs in the first minutes

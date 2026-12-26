@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Smoke test the read-only MCP server over stdio JSON-RPC 2.0.
 
-Sends 8 requests: initialize, tools/list, fleet.list, fleet.get (found),
-fleet.get (missing), unknown tool, unknown method and backend.status.
+Sends 12 requests: initialize, tools/list, fleet.list, fleet.get (found),
+fleet.get (missing), unknown tool, unknown method, backend.status, registry.search,
+activity.log, audit.verify and plan.preview.
 Exits 0 when all protocol behaviours are correct; the backend check is reported
 separately because the live service may be offline.
 """
@@ -80,7 +81,15 @@ def main() -> int:
 
         tools = client.call("tools/list", {}, 2)
         names = [tool["name"] for tool in tools.get("result", {}).get("tools", [])]
-        if names != ["fleet.list", "fleet.get", "backend.status"]:
+        if names != [
+            "fleet.list",
+            "fleet.get",
+            "backend.status",
+            "registry.search",
+            "activity.log",
+            "audit.verify",
+            "plan.preview",
+        ]:
             failures.append(f"tools/list returned {names}")
 
         listed = client.call("tools/call", {"name": "fleet.list", "arguments": {}}, 3)
@@ -115,6 +124,46 @@ def main() -> int:
             print(" ", backend["result"]["content"][0]["text"][:200])
         else:
             print("backend.status: OK")
+
+        search = client.call(
+            "tools/call",
+            {
+                "name": "registry.search",
+                "arguments": {"query": "file reader", "collection": "tools"},
+            },
+            9,
+        )
+        search_payload = json.loads(search["result"]["content"][0]["text"])
+        if (
+            not search_payload.get("ok")
+            or search_payload.get("count", 0) < 1
+            or search_payload["results"][0]["id"] != "TL-11"
+        ):
+            failures.append("registry.search did not find TL-11")
+
+        activity = client.call(
+            "tools/call", {"name": "activity.log", "arguments": {"limit": 5}}, 10
+        )
+        activity_payload = json.loads(activity["result"]["content"][0]["text"])
+        if activity_payload.get("kind") != "activity_log" or "entries" not in activity_payload:
+            failures.append("activity.log did not return entries")
+
+        verify = client.call("tools/call", {"name": "audit.verify", "arguments": {}}, 11)
+        verify_payload = json.loads(verify["result"]["content"][0]["text"])
+        if "ok" not in verify_payload or "message" not in verify_payload:
+            failures.append("audit.verify did not return ok/message")
+
+        preview = client.call(
+            "tools/call",
+            {"name": "plan.preview", "arguments": {"goal": "check registry"}},
+            12,
+        )
+        preview_payload = json.loads(preview["result"]["content"][0]["text"])
+        if (
+            not preview_payload.get("ok")
+            or len(preview_payload.get("plan", {}).get("steps", [])) != 3
+        ):
+            failures.append("plan.preview did not return a 3-step plan")
     except Exception as exc:  # noqa: BLE001 - report any client/protocol failure
         failures.append(f"exception: {exc}")
     finally:
@@ -126,7 +175,7 @@ def main() -> int:
             print(f"  - {failure}")
         return 1
 
-    print("SMOKE MCP: PASS (8/8 JSON-RPC behaviours; backend reported separately)")
+    print("SMOKE MCP: PASS (12/12 JSON-RPC behaviours; backend reported separately)")
     return 0
 
 

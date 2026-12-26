@@ -9,8 +9,8 @@ Registry: registry/fleet.json — 20 agents (7 live / 13 planned), 27 skills, 28
 Source: registry/aom-source.json — the 55-record AOM (27 skills + 28 tools, all ready), cross-checked by the validator
 Proposed: registry/proposed.json — 120 skills across 12 categories, explicitly not live and not itemized
 Frontend: web/ — Vite + React + TypeScript (npm run build, or npm run build from project root)
-MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status (read-only); see mcp/README.md
-System: python -m system ... — planner, read-only executors, hash-changed audit, CLI/API (SYSTEM.md)
+MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status, registry.search, activity.log, audit.verify, plan.preview (read-only); see mcp/README.md
+System: python -m system ... — planner, read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview), hash-changed audit, CLI/API (SYSTEM.md)
 Checks: npm run verify (validate + MCP smoke + release gate + unit/system tests + build)
 CI: .github/workflows/ci.yml (validator, MCP smoke, release gate, tests, read-only backend; no deploy)
 Deploy: .github/workflows/deploy.yml (manual, DEPLOY confirmation) + DEPLOYMENT_CHECKLIST.md
@@ -26,6 +26,6 @@ All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md
 ## Checked 2026-12-23
 - PC jahid online, Windows 11, Teams running, OneDrive/SkyDrive syncing
 - Backend health OK, 7 of 7 agents active, 27 skills, 28 tools
-- MCP smoke 8/8 JSON-RPC behaviours; backend returns 200
+- MCP smoke 12/12 JSON-RPC behaviours; backend returns 200
 - Release policy passes; no secrets or forbidden files tracked
 - Folder copy backup blocked by Muse sandbox; audit snapshot saved inside audit/

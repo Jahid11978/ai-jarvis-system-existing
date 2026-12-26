@@ -131,7 +131,7 @@ def check_release(root: Path = ROOT) -> list[str]:
         errors.append("proposed catalog must be 120 skills across 12 categories")
 
     mcp_text = paths["mcp/fleet_server.py"].read_text(encoding="utf-8")
-    for tool in ("fleet.list", "fleet.get", "backend.status"):
+    for tool in fleet.get("mcp", {}).get("tools", []):
         if tool not in mcp_text:
             errors.append(f"mcp/fleet_server.py does not expose {tool}")
 
