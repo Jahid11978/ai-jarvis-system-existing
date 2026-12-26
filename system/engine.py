@@ -10,6 +10,8 @@ from typing import Optional
 
 from . import audit, executors
 
+READ_ONLY_EXECUTORS = frozenset({"registry.counts", "backend.status"})
+
 
 @dataclass
 class StepResult:
@@ -132,6 +134,33 @@ def execute_plan(
             )
             return results, "blocked"
 
+        if step["action"] == "consequential" and step["executor"] in READ_ONLY_EXECUTORS:
+            results.append(
+                StepResult(
+                    step["id"],
+                    step["phase"],
+                    step["action"],
+                    "blocked",
+                    "read-only executor cannot perform a consequential step",
+                )
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "blocked",
+                    "reason": "executor_not_write_capable",
+                    "step": step["id"],
+                    "phase": step["phase"],
+                    "action": step["action"],
+                    "executor": step["executor"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "blocked"
+
         payload, error = _run_executor(step["executor"], fleet)
         if error:
             results.append(
@@ -145,6 +174,48 @@ def execute_plan(
                     "status": "blocked",
                     "reason": "executor_failed",
                     "step": step["id"],
+                    "executor": step["executor"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "blocked"
+
+        if isinstance(payload, dict) and payload.get("ok") is False:
+            results.append(
+                StepResult(step["id"], step["phase"], step["action"], "blocked", "executor reported failure")
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "blocked",
+                    "reason": "executor_reported_failure",
+                    "step": step["id"],
+                    "phase": step["phase"],
+                    "action": step["action"],
+                    "executor": step["executor"],
+                    "plan_hash": _plan_hash(plan),
+                },
+                audit_path,
+            )
+            return results, "blocked"
+
+        if step["action"] == "consequential" and not (isinstance(payload, dict) and payload.get("ok") is True):
+            results.append(
+                StepResult(step["id"], step["phase"], step["action"], "blocked", "consequential executor did not report success")
+            )
+            audit.append(
+                {
+                    "run_id": plan["run_id"],
+                    "goal": plan["goal"],
+                    "mode": "execute",
+                    "status": "blocked",
+                    "reason": "executor_missing_success",
+                    "step": step["id"],
+                    "phase": step["phase"],
+                    "action": step["action"],
                     "executor": step["executor"],
                     "plan_hash": _plan_hash(plan),
                 },

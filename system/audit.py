@@ -54,16 +54,25 @@ def recent(path: Path | str | None = None, limit: int = 20) -> list[dict]:
     return entries[-limit:]
 
 
-def verify(path: Path | str | None = None) -> tuple[bool, str]:
+def verify(
+    path: Path | str | None = None,
+    *,
+    require_entries: bool = True,
+) -> tuple[bool, str]:
+    """Verify the hash chain.
+
+    By default a missing or empty log is a failure, not a pass. Pass
+    require_entries=False only for callers that intentionally treat "no log yet"
+    as acceptable.
+    """
     target = Path(path) if path else DEFAULT_AUDIT
     if not target.exists():
-        return True, "audit log does not exist yet"
+        return (False, "audit log does not exist") if require_entries else (True, "audit log does not exist yet")
+    entries = [line for line in target.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not entries:
+        return (False, "audit log is empty") if require_entries else (True, "ok (empty)")
     expected_prev = "0" * 64
-    number = 0
-    for number, line in enumerate(
-        [item for item in target.read_text(encoding="utf-8").splitlines() if item.strip()],
-        start=1,
-    ):
+    for number, line in enumerate(entries, start=1):
         try:
             entry = json.loads(line)
         except json.JSONDecodeError:
@@ -76,7 +85,7 @@ def verify(path: Path | str | None = None) -> tuple[bool, str]:
         if stored != calculated:
             return False, f"line {number} hash mismatch"
         expected_prev = stored
-    return True, f"ok ({number} entries)" if number else "ok (empty)"
+    return True, f"ok ({number} entries)"
 
 
 def count(path: Path | str | None = None) -> int:
