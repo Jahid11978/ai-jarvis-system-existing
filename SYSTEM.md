@@ -149,6 +149,7 @@ npm --prefix devtools install
 npm --prefix devtools run dev          # http://127.0.0.1:5174
 npm --prefix devdesktop install
 npm --prefix devdesktop start          # builds DevTools, opens Electron, starts API if needed
+npm run devdesktop:build               # builds DevTools/DevDesktop
 npm --prefix devdesktop run smoke      # static UI, proxy, read-only run, blocked run, origin rewrite, API lifecycle
 ```
 

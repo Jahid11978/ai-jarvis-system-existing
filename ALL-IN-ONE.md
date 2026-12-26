@@ -11,8 +11,8 @@ Build by Jahid · Founder Jahid · Email hidden · Free · No payment
 - system/ — planner, fail-closed engine, read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview), hash-changed audit, CLI/API (SYSTEM.md)
 - tests/ include planner/engine/API/audit tests; npm run verify executes a real read-only plan
 - web/ — Vite + React + TypeScript frontend (build: npm run verify, or npm run build from project root)
-- devtools/ — Vite + React + TypeScript DevTools console (dashboard, registry, audit, plan, run)
-- devdesktop/ — Electron shell for the built DevTools, static/API proxy, optional API auto-start, smoke test
+- devtools/ — Vite + React + TypeScript DevTools console (dashboard, registry, audit, plan, run, settings/theme); desktop bridge Start/Stop
+- devdesktop/ — Electron shell for the built DevTools, static/API proxy, API auto-start/stop lifecycle, smoke test
 - agents/ — README only; the data lives in fleet.json
 - skills-tools/ — 27 live skills, 28 tools, 120 proposed separate
 - protocols/ — A2A, 48 items (catalog count)

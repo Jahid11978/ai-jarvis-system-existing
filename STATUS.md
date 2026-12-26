@@ -1,4 +1,4 @@
-# Status v3.3 — 2026-12-23
+# Status v3.3 — 2026-12-26
 
 - PC jahid: online, Windows 11, connection healthy
 - Backend from PC: health OK, 7 of 7 agents active (Voice idle)
@@ -12,7 +12,7 @@
 - MCP: read-only `jahid-fleet` smoke 8/8; it does not execute plans
 - Tests: planner, engine, audit hash chain, API gating and repo structure; `npm run verify` runs a real read-only CLI execution
 - CI: validator + MCP smoke + release gate + unit tests + system smoke + read-only backend; no deploy
-- Docs: SYSTEM.md (architecture/policy/API/limits), system/README.md, STRUCTURE.md, DEPLOYMENT_CHECKLIST.md
-- Cleanup: no junk tracked; no secrets; no deploy performed
+- Docs: README.md, SYSTEM.md, STRUCTURE.md, ALL-IN-ONE.md, DEPLOYMENT_CHECKLIST.md, devtools/README.md, devdesktop/README.md, system/README.md
+- Cleanup: removed untracked scratch; no junk tracked; no secrets; no deploy performed
 
 Build by Jahid · jahid11978 · v3.3.0

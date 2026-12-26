@@ -20,8 +20,8 @@ system/                 the orchestration system
   __main__.py           python -m system entry
 
 mcp/                    read-only MCP server and usage docs
-devtools/               Vite/React/TS DevTools console (dashboard, registry, audit, plan, run)
-devdesktop/             Electron shell, static/API proxy, API lifecycle, smoke test
+devtools/               Vite/React/TS DevTools console (dashboard, registry, audit, plan, run, settings/theme)
+devdesktop/             Electron shell, static/API proxy, managed API lifecycle (start/stop only its own child), smoke test
 web/                    Vite/React dashboard (generated fleet JSON)
 scripts/                validators, page builder, sync, MCP smoke, release gate
 tests/                  policy, engine, API and repo-structure tests
