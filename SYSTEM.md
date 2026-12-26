@@ -155,7 +155,8 @@ npm --prefix devdesktop run smoke      # static UI, proxy, read-only run, blocke
 
 The console remains read-only: there is no write executor. A consequential run
 with YES is still blocked until a write-capable executor is approved. The API
-and desktop proxy stay loopback-only; do not expose them.
+and desktop proxy stay loopback-only; do not expose them. The engine and API
+also fail closed on non-boolean `execute`/`yes` values (`ValueError`/HTTP 400).
 
 ## Limitations
 

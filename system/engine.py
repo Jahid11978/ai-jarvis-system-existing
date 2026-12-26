@@ -60,6 +60,13 @@ def _run_executor(
         return None, f"executor failed: {exc}"
 
 
+def _strict_bool(value: object, name: str) -> bool:
+    """Return a JSON boolean or raise; never coerce strings/numbers."""
+    if not isinstance(value, bool):
+        raise ValueError(f"{name} must be a boolean")
+    return value
+
+
 def execute_plan(
     fleet: dict,
     plan: dict,
@@ -74,6 +81,9 @@ def execute_plan(
     Nothing is executed unless execute=True, and a consequential step needs
     approve=True. Even then it only runs if an executor exists.
     """
+    # Fail closed: the YES gate must not be satisfiable by truthy non-booleans.
+    execute = _strict_bool(execute, "execute")
+    approve = _strict_bool(approve, "approve")
     results: list[StepResult] = []
 
     if not execute:

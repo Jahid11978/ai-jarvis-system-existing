@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from system import audit, engine, planner
+from system import audit, engine, executors, planner
 from system.api import Handler
 from system.registry import load_fleet
 
@@ -71,6 +71,34 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(status, "needs_yes")
         self.assertEqual(results[1].status, "requires_yes")
 
+    def test_execute_plan_rejects_non_boolean_flags(self):
+        plan = planner.build_plan(FLEET, "deploy the app")
+        plan["steps"][1]["executor"] = "fake.write"
+        calls = []
+
+        def fake_write(fleet, audit_path=None, **kwargs):
+            calls.append(True)
+            return {"ok": True}
+
+        executors.EXECUTORS["fake.write"] = fake_write
+        try:
+            for execute, approve in [
+                (True, "false"),
+                (True, 1),
+                (True, {}),
+                ("false", False),
+                (1, False),
+                ({}, False),
+            ]:
+                with self.subTest(execute=execute, approve=approve):
+                    with self.assertRaises(ValueError):
+                        engine.execute_plan(
+                            FLEET, plan, execute=execute, approve=approve
+                        )
+                    self.assertEqual(calls, [])
+        finally:
+            executors.EXECUTORS.pop("fake.write", None)
+
     def test_consequential_with_yes_still_blocked(self):
         plan = planner.build_plan(FLEET, "deploy the app")
         results, status = engine.execute_plan(
@@ -125,6 +153,22 @@ class ApiTests(unittest.TestCase):
         code, body = self._post("/run", {"goal": "deploy the app", "execute": True})
         self.assertEqual(code, 403)
         self.assertEqual(body["run_status"], "needs_yes")
+
+    def test_run_rejects_non_boolean_flags(self):
+        cases = [
+            {"goal": "deploy the app", "execute": "false", "yes": "false"},
+            {"goal": "deploy the app", "execute": True, "yes": "false"},
+            {"goal": "deploy the app", "execute": "false", "yes": True},
+            {"goal": "deploy the app", "execute": 1, "yes": False},
+            {"goal": "deploy the app", "execute": False, "yes": 1},
+            {"goal": "deploy the app", "execute": False, "yes": {}},
+        ]
+        for payload in cases:
+            with self.subTest(payload=payload):
+                code, body = self._post("/run", payload)
+                self.assertEqual(code, 400)
+                self.assertNotIn("run_status", body)
+                self.assertNotIn("results", body)
 
 
 if __name__ == "__main__":

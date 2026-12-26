@@ -43,6 +43,7 @@ stay local. The connected Vercel/Supabase projects in this workspace
 ## DevTools / DevDesktop checks 2026-12-26
 - DevTools production build OK (tsc + Vite)
 - DevDesktop build OK (`npm run devdesktop:build`)
+- Strict boolean execute/yes gate (non-boolean flags fail closed) with engine/API tests
 - DevTools Settings tab: theme (system/light/dark, persisted), Local API Start/Stop via the desktop bridge, About/gate
 - DevDesktop smoke PASS: static UI, API proxy, read-only run, blocked consequential run, origin rewrite, API ownership/lifecycle (started API stopped; pre-existing API left alone)
 - Electron 45.8.2 launches the window, auto-starts the read-only API, and stops it on quit (verified by closing the DevTools window over CDP)
