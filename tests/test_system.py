@@ -139,7 +139,10 @@ class ApiTests(unittest.TestCase):
             with urllib.request.urlopen(request, timeout=5) as response:
                 return response.status, json.loads(response.read())
         except urllib.error.HTTPError as exc:
-            return exc.code, json.loads(exc.read())
+            try:
+                return exc.code, json.loads(exc.read())
+            finally:
+                exc.close()
 
     def test_status_and_plan(self):
         with urllib.request.urlopen(f"{self.base}/status", timeout=5) as response:
