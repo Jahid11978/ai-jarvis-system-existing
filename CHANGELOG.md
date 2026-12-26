@@ -7,6 +7,7 @@
 - Added `devtools/` — Vite/React/TS console with Dashboard, Registry, Audit, Plan, and gate-aware Run; production build passes.
 - Added `devdesktop/` — Electron shell that serves the built DevTools, proxies `/api` to the loopback API, auto-starts/stops the read-only API, and includes a smoke test.
 - Fixed the desktop proxy `/api` prefix, upstream Host/Origin rewriting, and the Electron/API lifecycle; DevTools type errors and the preview host binding were fixed.
+- Aligned Node/npm tooling to Node 24 (`.nvmrc`, `engines`, CI) and added `web/vercel.json` for the static Vite frontend; documented that this repo is Python + Vite, not Next.js/Supabase.
 
 ## v3.3.0 — 2026-12-23
 - Added system/: deterministic planner (recon/act/verify), fail-closed engine, read-only executors (registry counts, backend status), hash-changed audit, CLI and loopback API

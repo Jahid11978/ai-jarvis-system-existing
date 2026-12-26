@@ -2,6 +2,10 @@
   "name": "jahid11978-pc-system",
   "private": true,
   "version": "3.3.0",
+  "engines": {
+    "node": ">=20.19",
+    "npm": ">=9"
+  },
   "description": "Consolidated agent fleet registry, MCP server, orchestration system, generated dashboard and frontend",
   "scripts": {
     "setup": "node scripts/web.mjs install",

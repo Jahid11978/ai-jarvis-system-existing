@@ -12,6 +12,7 @@ before any deployment, and every step needs the owner's explicit YES.
 - [ ] `python scripts/smoke_mcp.py` passes
 - [ ] `python -m unittest discover -s tests -v` passes
 - [ ] `npm run build` in `web/` passes
+- [ ] If deploying the static frontend: Vercel Root Directory = `web`, Node 24, build `npm run build`, output `dist`
 - [ ] `python -m system run "check registry" --execute` exits 0
 - [ ] `python -m system run "deploy the app" --execute` exits 2 (needs YES)
 - [ ] `python -c "from system.audit import verify; print(verify())"` reports ok

@@ -32,6 +32,14 @@ All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md
 - Release policy passes; no secrets or forbidden files tracked
 - Folder copy backup blocked by Muse sandbox; audit snapshot saved inside audit/
 
+## Stack / deployment
+
+This app uses Python + Vite/React. It does not use Next.js or Supabase. Vercel can
+host the static `web/` dashboard with Root Directory `web`, Node 24, build
+`npm run build`, and output `dist`; the Python API, MCP server, and DevDesktop
+stay local. The connected Vercel/Supabase projects in this workspace
+(`agent-swarm` / `financial-dashboard`) are separate apps, not this repo.
+
 ## DevTools / DevDesktop checks 2026-12-26
 - DevTools production build OK (tsc + Vite)
 - DevDesktop smoke PASS: static UI, API proxy, read-only run, blocked consequential run, origin rewrite
