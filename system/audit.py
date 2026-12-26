@@ -4,12 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_AUDIT = ROOT / "state" / "audit.jsonl"
+
+# Process-local lock for the read-last-hash + append critical section. It
+# serializes appends inside one process (the threaded API and CLI workers); it
+# does not replace OS file locking for multi-process writers.
+_APPEND_LOCK = threading.Lock()
 
 
 def _canonical(entry: dict) -> str:
@@ -30,16 +36,17 @@ def _last_hash(path: Path) -> str:
 
 def append(event: dict, path: Path | str | None = None) -> dict:
     target = Path(path) if path else DEFAULT_AUDIT
-    target.parent.mkdir(parents=True, exist_ok=True)
-    entry = {
-        "ts": datetime.now(timezone.utc).isoformat(),
-        "event": event,
-        "prev": _last_hash(target),
-    }
-    entry["hash"] = hashlib.sha256(_canonical(entry).encode("utf-8")).hexdigest()
-    with target.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
-    return entry
+    with _APPEND_LOCK:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "event": event,
+            "prev": _last_hash(target),
+        }
+        entry["hash"] = hashlib.sha256(_canonical(entry).encode("utf-8")).hexdigest()
+        with target.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, sort_keys=True) + "\n")
+        return entry
 
 
 def recent(path: Path | str | None = None, limit: int = 20) -> list[dict]:

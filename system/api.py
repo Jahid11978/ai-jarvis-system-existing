@@ -44,15 +44,27 @@ class Handler(BaseHTTPRequestHandler):
             )
         elif self.path.startswith("/audit"):
             limit = 20
+            verify_log = False
             if "?" in self.path:
                 query = self.path.split("?", 1)[1]
                 for item in query.split("&"):
-                    if item.startswith("limit="):
+                    if item == "verify=1":
+                        verify_log = True
+                    elif item.startswith("limit="):
                         try:
                             limit = max(1, min(200, int(item.split("=", 1)[1])))
                         except ValueError:
                             pass
-            self._send(200, {"entries": audit.recent(limit=limit)})
+            if verify_log:
+                ok, message = audit.verify()
+                payload = {
+                    "entries": audit.recent(limit=limit) if ok else [],
+                    "ok": ok,
+                    "message": message,
+                }
+            else:
+                payload = {"entries": audit.recent(limit=limit)}
+            self._send(200, payload)
         else:
             self._send(404, {"error": "not found"})
 

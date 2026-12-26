@@ -118,8 +118,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         return EXIT_BLOCKED
 
     if args.command == "audit":
-        from .audit import recent
+        from .audit import recent, verify
 
+        ok, message = verify()
+        if not ok:
+            print(f"audit verification failed: {message}", file=sys.stderr)
+            return EXIT_BLOCKED
         for entry in recent(limit=args.limit):
             event = entry.get("event", {})
             print(
