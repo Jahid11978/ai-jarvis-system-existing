@@ -119,6 +119,33 @@ python scripts/smoke_mcp.py
 It exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`,
 `activity.log`, `audit.verify`, and `plan.preview`. It does not execute plans.
 
+## DevTools / DevDesktop
+
+`devtools/` is a Vite/React/TypeScript console with Dashboard, Registry, Audit,
+Plan, and Run views. It reads the built fleet JSON and calls the loopback API
+through `/api` (Vite proxy in development). Audit loads entries only after the
+API verifies the hash chain. Run previews a plan first; read-only plans execute,
+and consequential plans require an explicit checkbox plus typed YES. The console
+never bypasses the executor gate.
+
+`devdesktop/` is an Electron shell that serves the built DevTools app and
+proxies `/api/*` to `127.0.0.1:8765`. It rewrites the upstream `Host` and
+strips browser `Origin`/`Referer` so the API's local-origin checks accept the
+desktop origin; it forwards the body and `execute`/`yes` flags unchanged. It can
+start the read-only API if needed and stops it on quit if it started it.
+
+```powershell
+npm --prefix devtools install
+npm --prefix devtools run dev          # http://127.0.0.1:5174
+npm --prefix devdesktop install
+npm --prefix devdesktop start          # builds DevTools, opens Electron, starts API if needed
+npm --prefix devdesktop run smoke      # static UI, proxy, read-only run, blocked run, origin rewrite
+```
+
+The console remains read-only: there is no write executor. A consequential run
+with YES is still blocked until a write-capable executor is approved. The API
+and desktop proxy stay loopback-only; do not expose them.
+
 ## Limitations
 
 - No LLM call and no natural-language understanding; keyword intent mapping.

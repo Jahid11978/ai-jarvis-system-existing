@@ -9,9 +9,11 @@ Registry: registry/fleet.json — 20 agents (7 live / 13 planned), 27 skills, 28
 Source: registry/aom-source.json — the 55-record AOM (27 skills + 28 tools, all ready), cross-checked by the validator
 Proposed: registry/proposed.json — 120 skills across 12 categories, explicitly not live and not itemized
 Frontend: web/ — Vite + React + TypeScript (npm run build, or npm run build from project root)
+DevTools: devtools/ — Vite + React + TypeScript console (Dashboard, Registry, Audit, Plan, Run); npm --prefix devtools run dev
+DevDesktop: devdesktop/ — Electron shell that serves the built DevTools and proxies /api to the local API; npm --prefix devdesktop start
 MCP: mcp/fleet_server.py — fleet.list, fleet.get, backend.status, registry.search, activity.log, audit.verify, plan.preview (read-only); see mcp/README.md
 System: python -m system ... — planner, read-only executors (registry counts, backend status, registry search, activity log, audit verify, plan preview), hash-changed audit, CLI/API (SYSTEM.md)
-Checks: npm run verify (validate + MCP smoke + release gate + unit/system tests + build)
+Checks: npm run verify (validate + MCP smoke + release gate + unit/system tests + build); npm run devtools:build; npm run smoke:devtools
 CI: .github/workflows/ci.yml (validator, MCP smoke, release gate, tests, read-only backend; no deploy)
 Deploy: .github/workflows/deploy.yml (manual, DEPLOY confirmation) + DEPLOYMENT_CHECKLIST.md
 All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md
@@ -29,3 +31,9 @@ All sections: ALL-IN-ONE.md · Status: STATUS.md · Changes: CHANGELOG.md
 - MCP smoke 12/12 JSON-RPC behaviours; backend returns 200
 - Release policy passes; no secrets or forbidden files tracked
 - Folder copy backup blocked by Muse sandbox; audit snapshot saved inside audit/
+
+## DevTools / DevDesktop checks 2026-12-26
+- DevTools production build OK (tsc + Vite)
+- DevDesktop smoke PASS: static UI, API proxy, read-only run, blocked consequential run, origin rewrite
+- Electron 45.8.2 launches the window and auto-starts the read-only API
+- Browser-verified: read-only run executed; explicit-YES consequential run blocked by the read-only executor
