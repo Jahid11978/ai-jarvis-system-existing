@@ -14,6 +14,8 @@
     "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && python ai-jarvis.py run \"check registry\" --execute",
     "jarvis:build": "npm --prefix jarvis run build",
     "jarvis:dev": "npm --prefix jarvis run dev",
-    "jarvis:preview": "npm --prefix jarvis run preview"
+    "jarvis:preview": "npm --prefix jarvis run preview",
+    "build": "python scripts/build_index.py && python scripts/build_agents.py",
+    "audit": "python scripts/audit_build.py"
   }
 }

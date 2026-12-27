@@ -14,12 +14,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Build generated artifacts
+        run: npm run build
+
       - name: Validate registry, counts, page drift and single-file wiring
         run: python scripts/validate_fleet.py
+
+      - name: Build audit (report only)
+        run: npm run audit
 
       - name: Smoke MCP server (stdio JSON-RPC via ai-jarvis.py mcp)
         run: python scripts/smoke_mcp.py
@@ -40,3 +50,23 @@ jobs:
             -H "Accept: application/json" \
             https://jahids-jarvis-api.mdjahid11978.workers.dev/status \
             | python -c "import json,sys; d=json.load(sys.stdin); print('agents reported:', len(d.get('agents', [])))"
+
+  jarvis:
+    name: Build JARVIS ULTIMATE dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: jarvis/package-lock.json
+
+      - name: Install dashboard dependencies
+        working-directory: jarvis
+        run: npm ci
+
+      - name: Build dashboard
+        working-directory: jarvis
+        run: npm run build

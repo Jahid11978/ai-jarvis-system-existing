@@ -24,6 +24,8 @@ MCP: the `jahid-fleet` server is `ai-jarvis.py mcp` (read-only JSON-RPC; smoke
 Validation: `python scripts/validate_fleet.py` — counts, ids, YES invariants,
 agent specs, generated page drift, registry and CI agreement.
 
+Build status/gaps: `npm run audit` (read-only) and `BUILD_GAPS.md`.
+
 Build: `index.html` is generated from `registry/fleet.json` by
 `scripts/build_index.py`; edit the registry, never the page.
 

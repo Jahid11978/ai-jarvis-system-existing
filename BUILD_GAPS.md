@@ -1,0 +1,45 @@
+# Build gaps and prerequisites
+
+Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
+
+## Build locally
+
+- Python 3.12+ for the core; Node 20.19+ / npm 9+ for the JARVIS dashboard; git.
+- `npm run build` — regenerate `index.html` and `agents/*.json` from the registry.
+- `npm run jarvis:build` — build the standalone JARVIS ULTIMATE dashboard
+  (`jarvis/`; run `npm ci` or `npm install` inside `jarvis/` first).
+- `npm run verify` — registry/spec/page checks, MCP smoke, release gate, 51 tests,
+  and a read-only core execution.
+- `npm run audit` — report the local build and remaining gaps (exit 0; `--strict`
+  fails only on a local build failure).
+
+## Built and passing
+
+- 20 agent specs: 7 live / 13 planned. The 13 Muse agents are built but remain
+  `planned`; activation requires an explicit Jahid YES.
+- 27 skills / 28 tools in the registry; 5 tools are wired and read-only:
+  TL-04 activity log, TL-05 skill search, TL-06 tool search, TL-24 backend status,
+  TL-26 CLI plan preview.
+- `index.html` current, MCP 17/17, 51 tests passing, JARVIS build passing.
+
+## Gaps / what is still needed
+
+| Item | Current state | What is needed |
+|---|---|---|
+| Skill/tool specs | 27/27 skills and 28/28 tools still have `fields_undefined` | Approved inputs, outputs, validation, reliability, examples, usage history per record |
+| Wired tools | 5/28 wired (all read-only) | 23 integrations: credentials, scopes, approval policy, and safety tests |
+| Unitemized catalogs | 90 capabilities / 48 protocols / 60 system parts are counts only | Itemized source data; not invented here |
+| Proposed skills | 120 proposed, explicitly not live | Source catalog/detail work; remain unverified until promoted |
+| Planned agents | 13/20 planned, specs built | Explicit Jahid YES, final scope/runtime, and activation tests |
+| Deployment | Not deployed | Target/environment/rollback plan + owner YES |
+| GitHub/Supabase/Vercel | No auth/link/ownership confirmed | Credentials or project/ref/ownership details; never guessed |
+| Real model/tool execution | Core is read-only/local | Provider credentials and an approved execution policy |
+| PC autorun/stop/change | Report-only | Owner YES per item; no silent background operation |
+
+## External blockers
+
+- Deployment/approval/rollback: owner YES + target/environment/rollback.
+- GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
+- Supabase: project/ref or reconnect.
+- Vercel: project link / ownership confirmation.
+- No credentials are guessed; no deploy/push/rename/transfer has been performed.

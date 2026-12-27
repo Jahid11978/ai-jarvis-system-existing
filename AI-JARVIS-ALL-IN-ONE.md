@@ -35,9 +35,10 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
 ## 2. What the system contains
 
 - **Registry:** `registry/fleet.json` — 20 agents (7 live / 13 planned), 27 skills,
-  28 tools. `registry/aom-source.json` is the 55-record source (27 + 28); all live
-  records are ready. `registry/proposed.json` holds 120 proposed skills across 12
-  categories, explicitly not live.
+  28 tools. `registry/aom-source.json` is the 55-record source (27 + 28); 5 tools
+  are wired/read-only. Spec fields for the 55 records are still marked undefined
+  (see `BUILD_GAPS.md`). `registry/proposed.json` holds 120 proposed skills across
+  12 categories, explicitly not live.
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
   hash-changed audit, CLI, and loopback API.
 - **JARVIS ULTIMATE dashboard:** `jarvis/` — standalone React/Vite 12-agent demo
@@ -45,13 +46,13 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
   `npm --prefix jarvis run build`; run with `npm --prefix jarvis run dev`.
 - **MCP:** merged into `ai-jarvis.py mcp` (read-only JSON-RPC; smoke 17/17).
 - **UI:** merged into `ai-jarvis.py serve` at `http://127.0.0.1:8765/` (registry stats, plan/run, audit).
-- **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
-  hash-changed audit, CLI, loopback API, UI and MCP.
-
 The old `web/`, `devtools/`, `devdesktop/`, and `mcp/` frontends are archived under
 `archive/duplicates/frontends/`; the single-file core is canonical.
 - **Scripts/tests:** validators, release gate, MCP smoke, unit tests, and a
   read-only core execution; CI. No deploy command is bundled.
+- **Build/audit:** `npm run build` regenerates `index.html` and agent specs;
+  `npm run audit` reports local build/gaps; `npm run jarvis:build` builds the
+  standalone dashboard. See `BUILD_GAPS.md`.
 
 The legacy `system/` package and the old `web/`, `devtools/`, `devdesktop/`, and
 `mcp/` frontends are archived; the single-file core is canonical.
@@ -144,10 +145,21 @@ credentials/links.
   single-file UI/MCP consolidation, frontends archived, validators/CI/package
   updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
   dashboard added (12-agent mock UI; build passes).
-- Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 44 tests;
-  MCP 17/17; single-file core executes read-only; no deploy.
+- Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 51 tests;
+  MCP 17/17; single-file core executes read-only; JARVIS dashboard builds;
+  no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
-## 9. Blocked / external
+## 9. Build prerequisites / blocked / external
+
+Local build prerequisites: Python 3.12+, Node 20.19+ / npm 9+, and git. Run
+`npm run build` for generated artifacts, `npm run audit` for the local/gap report,
+`npm run verify` for the full gate, and `npm run jarvis:build` for the dashboard.
+
+Remaining build gaps: 27/27 skills and 28/28 tools still have undefined spec
+fields; 90 capabilities / 48 protocols / 60 system parts are counts only; 23/28
+tools are unwired; 13/20 agents are planned; 120 proposed skills are not live.
+See `BUILD_GAPS.md` for the table. The local build is not blocked by these; they
+need source data or owner approval.
 
 - Deployment/approval/rollback: owner YES + target/environment/rollback.
 - GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
