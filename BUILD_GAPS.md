@@ -21,7 +21,9 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
   and read-only: TL-04 activity log, TL-05 skill search, TL-06 tool search,
   TL-24 backend status, TL-26 CLI plan preview. The other 23 are explicitly
   unwired.
-- `index.html` current, MCP 17/17, 57 tests passing, JARVIS build passing.
+- `index.html` current, MCP 17/17, 61 tests passing, JARVIS build passing.
+- 198/198 catalog slots are scaffolded from registry counts (90 capabilities,
+  48 protocols, 60 system parts); 0 are named/live. No catalog data was invented.
 
 ## Gaps / what is still needed
 
@@ -29,7 +31,7 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
 |---|---|---|
 | Skill/tool specs | 55/55 specs generated; 0/0 undefined | 23/28 tools still unwired; integrations, credentials, scopes, and approval |
 | Wired tools | 5/28 wired (all read-only) | 23 integrations: credentials, scopes, approval policy, and safety tests |
-| Unitemized catalogs | 90 capabilities / 48 protocols / 60 system parts are counts only | Itemized source data; not invented here |
+| Catalog slots | 198/198 slots scaffolded; 0 named, 0 live | Source names/details; do not invent here |
 | Proposed skills | 120 proposed, explicitly not live | Source catalog/detail work; remain unverified until promoted |
 | Planned agents | 13/20 planned, specs built | Explicit Jahid YES, final scope/runtime, and activation tests |
 | Deployment | Not deployed | Target/environment/rollback plan + owner YES |

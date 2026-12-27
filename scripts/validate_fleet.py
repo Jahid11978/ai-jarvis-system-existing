@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import build  # noqa: E402
 from build_agents import check as check_agent_build  # noqa: E402
 from build_skills_tools import check as check_skills_tools  # noqa: E402
+from build_catalogs import check as check_catalog_slots  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
@@ -83,6 +84,7 @@ def main():
             check(item.get("status") == "ready", f"{label} {item.get('id')}: status is not ready")
 
     errors += check_skills_tools(fleet)
+    errors += check_catalog_slots(fleet)
 
     check(counts.get("agents_listed") == len(agents), "counts.agents_listed does not match the agents array")
     check(counts.get("agents_live") == len(live), "counts.agents_live does not match the agents array")
@@ -153,7 +155,9 @@ def main():
         "scripts/smoke_mcp.py",
         "scripts/build_agents.py",
         "scripts/build_skills_tools.py",
+        "scripts/build_catalogs.py",
         "skills-tools/index.json",
+        "catalogs/index.json",
         "agents/index.json",
         ".github/workflows/deploy.yml",
         "AI-JARVIS-ALL-IN-ONE.md",
@@ -171,7 +175,7 @@ def main():
         "PASS: "
         f"{len(agents)} agents ({len(live)} live / {len(planned)} planned), "
         f"{len(skills)} skills, {len(tools)} tools, "
-        "index.html is current, agent/tool specs current, registry.json and CI agree"
+        "index.html is current, agent/tool/catalog specs current, registry.json and CI agree"
     )
     return 0
 

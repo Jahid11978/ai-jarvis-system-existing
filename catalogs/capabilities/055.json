@@ -1,0 +1,9 @@
+{
+  "id": "CAP-055",
+  "index": 55,
+  "kind": "capabilities",
+  "live": false,
+  "name": null,
+  "note": "Catalog slot only; no source data; not counted as live.",
+  "status": "source-required"
+}

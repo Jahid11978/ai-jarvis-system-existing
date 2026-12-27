@@ -1,0 +1,9 @@
+{
+  "id": "SYS-042",
+  "index": 42,
+  "kind": "system_parts",
+  "live": false,
+  "name": null,
+  "note": "Catalog slot only; no source data; not counted as live.",
+  "status": "source-required"
+}

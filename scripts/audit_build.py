@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_agents  # noqa: E402
 import build_index  # noqa: E402
 import build_skills_tools  # noqa: E402
+import build_catalogs  # noqa: E402
 
 FLEET = ROOT / "registry" / "fleet.json"
 INDEX = ROOT / "index.html"
@@ -73,6 +74,19 @@ def main(argv: list[str]) -> int:
     spec_errors = build_agents.check(fleet)
     report("agent specs", f"{len(agents)} generated specs (7 live / 13 planned)", not spec_errors)
     for error in spec_errors:
+        print(f"    - {error}")
+
+    catalog_errors = build_catalogs.check(fleet)
+    catalog_total = sum(
+        int(fleet.get("unitemized_catalogs", {}).get(key, 0))
+        for key, _prefix, _folder in build_catalogs.KINDS
+    )
+    report(
+        "catalog slots",
+        f"{catalog_total}/{catalog_total} source-required slots, 0 named",
+        not catalog_errors,
+    )
+    for error in catalog_errors[:10]:
         print(f"    - {error}")
 
     try:

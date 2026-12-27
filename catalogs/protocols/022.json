@@ -1,0 +1,9 @@
+{
+  "id": "PRT-022",
+  "index": 22,
+  "kind": "protocols",
+  "live": false,
+  "name": null,
+  "note": "Catalog slot only; no source data; not counted as live.",
+  "status": "source-required"
+}
