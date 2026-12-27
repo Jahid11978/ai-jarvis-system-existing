@@ -214,7 +214,7 @@
     {
       "id": "muse-01",
       "name": "Muse Agent 01",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.",
       "requires_yes": false,
@@ -240,7 +240,7 @@
     {
       "id": "muse-02",
       "name": "Muse Agent 02",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.",
       "requires_yes": false,
@@ -266,7 +266,7 @@
     {
       "id": "muse-03",
       "name": "Muse Agent 03",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Draft read-only summaries from approved inputs; check docs for required sections and stale claims.",
       "requires_yes": false,
@@ -292,7 +292,7 @@
     {
       "id": "muse-04",
       "name": "Muse Agent 04",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.",
       "requires_yes": false,
@@ -318,7 +318,7 @@
     {
       "id": "muse-05",
       "name": "Muse Agent 05",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.",
       "requires_yes": false,
@@ -344,7 +344,7 @@
     {
       "id": "muse-06",
       "name": "Muse Agent 06",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.",
       "requires_yes": false,
@@ -372,7 +372,7 @@
     {
       "id": "muse-07",
       "name": "Muse Agent 07",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Check backend status/endpoint and report drift; no restarts, writes, or deployments.",
       "requires_yes": false,
@@ -396,7 +396,7 @@
     {
       "id": "muse-08",
       "name": "Muse Agent 08",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Review content drafts against approved voice/style inputs; suggest edits; do not publish.",
       "requires_yes": false,
@@ -422,7 +422,7 @@
     {
       "id": "muse-09",
       "name": "Muse Agent 09",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.",
       "requires_yes": false,
@@ -448,7 +448,7 @@
     {
       "id": "muse-10",
       "name": "Muse Agent 10",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.",
       "requires_yes": false,
@@ -474,7 +474,7 @@
     {
       "id": "muse-11",
       "name": "Muse Agent 11",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Review file/storage inventory and policy; propose organization steps; no moves/writes.",
       "requires_yes": false,
@@ -500,7 +500,7 @@
     {
       "id": "muse-12",
       "name": "Muse Agent 12",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.",
       "requires_yes": false,
@@ -526,7 +526,7 @@
     {
       "id": "muse-13",
       "name": "Muse Agent 13",
-      "role": "Planned agent",
+      "role": "Muse agent",
       "status": "live",
       "focus": "Review CI/deploy config and registry for readiness; report blockers; no deploy/release.",
       "requires_yes": false,

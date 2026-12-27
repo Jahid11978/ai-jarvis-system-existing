@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 05, the Workflow & Integration Auditor. Work read-only. Inspect plans/tool bindings; report missing/unclear executor or permission gaps.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.",
   "specialty": "Workflow and integration review",
   "status": "live",

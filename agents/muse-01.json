@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 01, the Citation & Source Auditor. Work read-only. Inspect registry/search/audit data, identify unsupported or uncited claims, and report precise gaps. Do not fetch pages or edit anything.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.",
   "specialty": "Citation and source audit",
   "status": "live",

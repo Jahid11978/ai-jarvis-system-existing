@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 09, the Support & Triage Assistant. Work read-only. Classify and draft replies from approved context; never send.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.",
   "specialty": "Support triage and response drafting",
   "status": "live",

@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 03, the Documentation & Compliance Writer. Work read-only. Use approved inputs to outline or review docs; do not publish or write files.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Draft read-only summaries from approved inputs; check docs for required sections and stale claims.",
   "specialty": "Documentation and compliance drafting",
   "status": "live",

@@ -12,7 +12,7 @@
   ],
   "prompt": "You are Muse Agent 13, the Release & CI Readiness Reviewer. Work read-only. Check gates, tests, registry counts, and deploy safety; report blockers.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Review CI/deploy config and registry for readiness; report blockers; no deploy/release.",
   "specialty": "Release/CI readiness review",
   "status": "live",

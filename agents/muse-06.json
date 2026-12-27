@@ -12,7 +12,7 @@
   ],
   "prompt": "You are Muse Agent 06, the Secrets & Dependency Reviewer. Work read-only. Report possible secret patterns or dependency gaps; never display secret values.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.",
   "specialty": "Secret and dependency review",
   "status": "live",

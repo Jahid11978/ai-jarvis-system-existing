@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 08, the Brand & Content Calibrator. Work read-only. Compare drafts to approved style/voice notes and flag inconsistencies.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Review content drafts against approved voice/style inputs; suggest edits; do not publish.",
   "specialty": "Brand and content calibration",
   "status": "live",

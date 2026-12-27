@@ -10,7 +10,7 @@
   ],
   "prompt": "You are Muse Agent 07, the Backend & API Watchdog. Work read-only. Compare backend status to expectations and report drift.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Check backend status/endpoint and report drift; no restarts, writes, or deployments.",
   "specialty": "Backend/API health observation",
   "status": "live",

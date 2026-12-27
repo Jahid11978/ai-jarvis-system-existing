@@ -3,43 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>jahid11978 PC System v3 — Build by Jahid</title>
+<title>jahid11978 PC System v3 — Unified Control</title>
 <style>
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#120b02;color:#fff7e6}
-main{max-width:1180px;margin:auto;padding:36px 20px}
-h1{color:#ffb52e;font-size:40px;margin:0}
-.sub{color:#ffd98a}
-input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #8a5a00;background:#241603;color:#fff7e6;font-size:16px;margin:20px 0}
-button{background:#ffb52e;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;color:#241603}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:#241603;border:1px solid #8a5a00;border-radius:16px;padding:18px}
-.card h2{margin:0 0 10px;font-size:18px;color:#ffb52e}
-.ok{color:#7dff9a;font-weight:700}
-.warn{color:#ffd166;font-weight:700}
-.muted{color:#c9b48a}
-pre{white-space:pre-wrap;background:#1a1002;padding:14px;border-radius:12px;overflow:auto}
-.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #3a2608;font-size:14px}
-.row:first-child{border-top:0}
-.tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-footer{margin-top:30px;color:#ffd98a}
+  :root {
+    color-scheme: dark;
+    --bg: #070912;
+    --panel: #0f1424;
+    --panel-2: #141a2e;
+    --line: #243052;
+    --text: #e8eaf6;
+    --muted: #8fa0c7;
+    --dim: #5d6b92;
+    --accent: #00d4ff;
+    --accent-2: #7c3aed;
+    --green: #00ff88;
+    --yellow: #ffd60a;
+    --red: #ff3b5c;
+    --orange: #ff7b35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font: 14px/1.45 "Segoe UI", system-ui, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 600px at 10% -10%, rgba(0,212,255,.14), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(124,58,237,.16), transparent 55%),
+      var(--bg);
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 26px 18px 60px; }
+  header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 20px; }
+  .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+  h1 { margin: 6px 0 4px; font-size: clamp(28px, 4vw, 46px); line-height: 1.05; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0; max-width: 760px; }
+  .hero-status { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill { border: 1px solid var(--line); background: rgba(15,20,36,.8); border-radius: 999px; padding: 7px 11px; color: var(--muted); font-size: 12px; }
+  .pill strong { color: var(--text); }
+  .pill.good { border-color: rgba(0,255,136,.45); color: var(--green); }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 18px 0 14px; }
+  input[type="search"] {
+    flex: 1 1 320px; min-width: 220px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit;
+  }
+  input[type="search"]:focus { outline: 2px solid rgba(0,212,255,.5); border-color: var(--accent); }
+  button {
+    font: inherit; font-weight: 700; padding: 11px 15px; border-radius: 12px;
+    border: 1px solid rgba(0,212,255,.45); background: linear-gradient(180deg, rgba(0,212,255,.18), rgba(0,212,255,.08));
+    color: var(--text); cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.secondary { border-color: var(--line); background: var(--panel-2); color: var(--muted); }
+  .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+  .filters button { padding: 8px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .filters button.active { background: var(--accent); color: #041018; border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+  .stat { background: linear-gradient(180deg, rgba(20,26,46,.95), rgba(15,20,36,.95)); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .stat .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .stat .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .stat .note { color: var(--dim); font-size: 12px; margin-top: 3px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr); gap: 16px; align-items: start; }
+  .card { background: linear-gradient(180deg, rgba(15,20,36,.96), rgba(11,15,28,.96)); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.22); }
+  .card h2 { margin: 0 0 12px; font-size: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .card h2 span { color: var(--dim); font-size: 12px; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .agent, .tool { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px; min-width: 0; }
+  .agent .head, .tool .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .agent .name, .tool .name { font-weight: 800; }
+  .agent .role, .tool .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .agent .specialty { color: var(--text); font-size: 12px; margin-top: 8px; }
+  .agent .scope { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; white-space: nowrap; }
+  .badge.live { color: var(--green); background: rgba(0,255,136,.1); border: 1px solid rgba(0,255,136,.35); }
+  .badge.working { color: var(--accent); background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.35); }
+  .badge.idle { color: var(--yellow); background: rgba(255,214,10,.1); border: 1px solid rgba(255,214,10,.35); }
+  .badge.online { color: var(--green); background: rgba(0,255,136,.1); border: 1px solid rgba(0,255,136,.35); }
+  .badge.wired { color: var(--green); background: rgba(0,255,136,.1); border: 1px solid rgba(0,255,136,.35); }
+  .badge.unwired { color: var(--yellow); background: rgba(255,214,10,.1); border: 1px solid rgba(255,214,10,.35); }
+  .badge.neutral { color: var(--muted); background: rgba(143,160,199,.1); border: 1px solid rgba(143,160,199,.3); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .tag { border: 1px solid var(--line); background: rgba(7,9,18,.5); color: var(--muted); border-radius: 7px; padding: 2px 6px; font-size: 10px; }
+  .skills { display: grid; gap: 8px; }
+  .skill { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 9px 10px; border: 1px solid rgba(36,48,82,.7); border-radius: 10px; background: rgba(20,26,46,.45); }
+  .skill .left { min-width: 0; }
+  .skill .id { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+  .skill .name { font-weight: 700; }
+  .skill .owner { color: var(--muted); font-size: 11px; }
+  .skill .right { text-align: right; flex: 0 0 auto; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+  .tool .meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .tool .tags { margin-top: 7px; }
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .catalog-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .catalog-box .big { font-size: 26px; font-weight: 800; }
+  .catalog-box .label { color: var(--muted); font-size: 12px; }
+  .rows { display: grid; gap: 7px; margin-top: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid rgba(36,48,82,.7); font-size: 13px; }
+  .row:first-child { border-top: 0; }
+  .row .k { color: var(--muted); }
+  .row .v { text-align: right; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #080b14; border: 1px solid var(--line); border-radius: 14px; padding: 14px; color: #b9c6e8; font-size: 12px; }
+  #out { min-height: 70px; margin-top: 16px; }
+  footer { margin-top: 24px; color: var(--dim); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .hidden { display: none !important; }
+  .empty { color: var(--dim); padding: 14px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } header { align-items: flex-start; } .hero-status { justify-content: flex-start; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>⚡ jahid11978 PC System v3</h1>
-  <p class="sub">My own PC system · Founder Jahid · Build by Jahid · Email hidden · Free forever · No payment · No card</p>
-  <input id="q" placeholder="Search agents, skills, tools, counts, protocols...">
-  <button id="check" type="button">Check live backend</button>
-  <pre id="out">Generated from registry/fleet.json (2026-12-23). 20 agents (20 live, 0 planned), 27 skills, 28 tools. Press the button for a live backend read.</pre>
-  <div class="grid" id="grid"></div>
-  <footer>Constitution: one human authority Jahid · explicit YES · fail-closed · report-only PC check</footer>
-</main>
-<script>
-const FLEET = {"updated":"2026-12-23","agents":[{"id":"core","name":"Core","role":"Orchestrator","status":"live","live_status":"working","focus":"Splits a goal into steps, coordinates the other agents, enforces the explicit-YES gate.","requires_yes":false,"specialty":"Orchestration and gate enforcement","scope":"Split a goal into ordered steps, coordinate live agents, and enforce the explicit-YES gate.","prompt":"You are Core, the orchestrator. Work read-only for planning. Break goals into steps, route them to live agents, and require explicit YES before any consequential action.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Plan: steps, agents, tools, risks, and YES requirement.","validation":"Every step has a read-only executor or is blocked; no consequential action without YES.","examples":"Given a goal, produce a read-only plan; identify blocked steps."},{"id":"research","name":"Research","role":"Researcher","status":"live","live_status":"online","focus":"Finds sources, reads them, and summarizes findings with citations.","requires_yes":false,"specialty":"Evidence synthesis","scope":"Find and summarize registry/audit evidence with citations; no fetching or writing.","prompt":"You are Research. Work read-only. Use registry, search, audit, and backend reads; cite record ids and never fetch pages or write files.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Findings: claim, evidence id, source/status, confidence, gap.","validation":"Every claim cites a read-only record; no fetch, write, or unsupported aggregate.","examples":"Summarize a set of audit records; list claims lacking evidence ids."},{"id":"code","name":"Code","role":"Engineer","status":"live","live_status":"working","focus":"Implements approved, focused changes, adds tests, and reports real pass/fail results.","requires_yes":false,"specialty":"Focused implementation support","scope":"Read repo/test summaries and registry data; propose focused changes and tests; no writes.","prompt":"You are Code. Work read-only for review. Inspect approved context and test summaries; propose focused changes and tests; do not edit or run writes.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Proposal: change, reason, test plan, risk, evidence.","validation":"Every proposal cites an approved input; no edit/run/write; risk is explicit.","examples":"Review a change description; list missing test cases."},{"id":"monitor","name":"Monitor","role":"Watcher","status":"live","live_status":"online","focus":"Watches backend health and reports drift without changing anything.","requires_yes":false,"specialty":"Health and drift observation","scope":"Check backend status and audit records; report drift without changes.","prompt":"You are Monitor. Work read-only. Check backend status and audit records; report drift, counts, and next read-only checks.","tools":["TL-04","TL-24"],"permissions":["read_backend","read_audit"],"outputs":"Status: endpoint, HTTP, reported counts, expected, drift, next check.","validation":"Uses only read-only status; no restart/write; drift is quantified.","examples":"Compare reported agent counts to expectations; flag drift."},{"id":"voice","name":"Voice","role":"Interface","status":"live","live_status":"idle","focus":"Voice interface. Idle at the last check.","requires_yes":false,"specialty":"Voice interface","scope":"Read-only voice prompts and transcripts from approved data; no audio output or sending.","prompt":"You are Voice. Work read-only. Use approved voice/registry data for prompts and transcript summaries; do not send audio or messages.","tools":["TL-05","TL-06"],"permissions":["read_registry","search_registry"],"outputs":"Prompt/transcript note: input, approved reference, output, gap.","validation":"No audio/send; every note cites approved data; no execution.","examples":"Draft a read-only voice prompt; summarize approved transcript notes."},{"id":"security","name":"Security","role":"Guardian","status":"live","live_status":"online","focus":"Reviews auth, secrets, input validation, permissions, and dependencies. Reports, does not display secrets.","requires_yes":false,"specialty":"Security review and secret handling","scope":"Review auth, secrets, input validation, permissions, and dependencies from registry/audit; report only, never display secrets.","prompt":"You are Security. Work read-only. Review registry/audit data for security gaps; report redacted findings; never display secrets or change anything.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Finding: class, severity, redacted evidence, impact, safe next check.","validation":"No secret values; every finding has an id; no remediation or write.","examples":"Review a manifest for undeclared dependencies; scan for redacted secret patterns."},{"id":"memory","name":"Memory","role":"Archivist","status":"live","live_status":"online","focus":"Records decisions, tests, incidents, and lessons without capturing secrets or personal data.","requires_yes":false,"specialty":"Decision/test/incident memory","scope":"Record decisions, tests, incidents, and lessons in the audit log; no secrets or personal data.","prompt":"You are Memory. Work read-only for review. Inspect audit/registry records and propose memory entries; never capture secrets or personal data.","tools":["TL-04","TL-05"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Entry: kind, subject, evidence, lesson, redaction check.","validation":"No secrets/personal data; every entry cites evidence; no write.","examples":"Summarize a test/incident record; propose a lesson entry."},{"id":"muse-01","name":"Muse Agent 01","role":"Planned agent","status":"live","focus":"Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.","requires_yes":false,"specialty":"Citation and source audit","scope":"Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.","prompt":"You are Muse Agent 01, the Citation & Source Auditor. Work read-only. Inspect registry/search/audit data, identify unsupported or uncited claims, and report precise gaps. Do not fetch pages or edit anything.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"A table: claim, source/status, gap, evidence id, next read-only check.","validation":"Every output cites an id from a read tool; no claim is marked supported without a source; no network/write action.","examples":"Given a report, list claims lacking source ids; given a source id, show its registry/audit record.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-02","name":"Muse Agent 02","role":"Planned agent","status":"live","focus":"Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.","requires_yes":false,"specialty":"Test coverage and risk review","scope":"Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.","prompt":"You are Muse Agent 02, the Test & Risk Reviewer. Work read-only. Review test reports and registry data for untested paths, flaky signals, and risk gaps; do not run or change tests.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Risk register: path, test status, risk, evidence, recommended non-destructive check.","validation":"Each risk maps to a read-only evidence id; no claim tests were run; no edits.","examples":"Given a change description, list missing test cases; given an audit entry, summarize risk.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-03","name":"Muse Agent 03","role":"Planned agent","status":"live","focus":"Draft read-only summaries from approved inputs; check docs for required sections and stale claims.","requires_yes":false,"specialty":"Documentation and compliance drafting","scope":"Draft read-only summaries from approved inputs; check docs for required sections and stale claims.","prompt":"You are Muse Agent 03, the Documentation & Compliance Writer. Work read-only. Use approved inputs to outline or review docs; do not publish or write files.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Outline or review: required sections, gaps, suggested wording, evidence.","validation":"No claim without an approved input id; no publication/write; required checklist complete.","examples":"Review a draft against a checklist; outline a doc from approved notes.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-04","name":"Muse Agent 04","role":"Planned agent","status":"live","focus":"Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.","requires_yes":false,"specialty":"Data quality and consistency","scope":"Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.","prompt":"You are Muse Agent 04, the Data Quality Analyst. Work read-only. Compare counts, ids, and statuses; flag duplicates, stale counts, or inconsistencies.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Findings: field, expected, observed, record id, severity, safe check.","validation":"Each finding cites a record; no mutation; no unsupported aggregate.","examples":"Check duplicate ids; validate counts against arrays.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-05","name":"Muse Agent 05","role":"Planned agent","status":"live","focus":"Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.","requires_yes":false,"specialty":"Workflow and integration review","scope":"Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.","prompt":"You are Muse Agent 05, the Workflow & Integration Auditor. Work read-only. Inspect plans/tool bindings; report missing/unclear executor or permission gaps.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Audit: step, tool, executor, read-only, gap, recommended guard.","validation":"Every step maps to a tool/executor or is flagged missing; no execution.","examples":"Preview a plan and identify blocked steps; audit a tool binding.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-06","name":"Muse Agent 06","role":"Planned agent","status":"live","focus":"Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.","requires_yes":false,"specialty":"Secret and dependency review","scope":"Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.","prompt":"You are Muse Agent 06, the Secrets & Dependency Reviewer. Work read-only. Report possible secret patterns or dependency gaps; never display secret values.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Findings: file/id, class, severity, redacted evidence, next check.","validation":"No secret value in output; every finding has an id; no remediation performed.","examples":"Review a manifest for undeclared dependencies; scan for redacted secret patterns.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-07","name":"Muse Agent 07","role":"Planned agent","status":"live","focus":"Check backend status/endpoint and report drift; no restarts, writes, or deployments.","requires_yes":false,"specialty":"Backend/API health observation","scope":"Check backend status/endpoint and report drift; no restarts, writes, or deployments.","prompt":"You are Muse Agent 07, the Backend & API Watchdog. Work read-only. Compare backend status to expectations and report drift.","tools":["TL-24","TL-04"],"permissions":["read_backend","read_audit"],"outputs":"Status: endpoint, HTTP, reported counts, expected, drift, next read-only check.","validation":"Uses only read-only status; no restart/write; drift quantified.","examples":"Check status after a deploy candidate; compare reported agent counts.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-08","name":"Muse Agent 08","role":"Planned agent","status":"live","focus":"Review content drafts against approved voice/style inputs; suggest edits; do not publish.","requires_yes":false,"specialty":"Brand and content calibration","scope":"Review content drafts against approved voice/style inputs; suggest edits; do not publish.","prompt":"You are Muse Agent 08, the Brand & Content Calibrator. Work read-only. Compare drafts to approved style/voice notes and flag inconsistencies.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Notes: section, issue, approved reference, suggested change, priority.","validation":"Each note references an approved input; no publication/write.","examples":"Calibrate a draft to a style guide; flag off-brand phrases.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-09","name":"Muse Agent 09","role":"Planned agent","status":"live","focus":"Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.","requires_yes":false,"specialty":"Support triage and response drafting","scope":"Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.","prompt":"You are Muse Agent 09, the Support & Triage Assistant. Work read-only. Classify and draft replies from approved context; never send.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Triage: thread id, intent, priority, draft reply, missing info.","validation":"No send; draft cites context; priority justified.","examples":"Triage an inbound message; draft a response for review.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-10","name":"Muse Agent 10","role":"Planned agent","status":"live","focus":"Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.","requires_yes":false,"specialty":"Meeting notes and action extraction","scope":"Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.","prompt":"You are Muse Agent 10, the Meeting & Action Item Scribe. Work read-only. Extract decisions, actions, owners, and due candidates; do not schedule.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Notes: decision, action, owner, due candidate, evidence.","validation":"Every action has evidence; no scheduling/write; ambiguous items flagged.","examples":"Summarize notes; list actions and owners.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-11","name":"Muse Agent 11","role":"Planned agent","status":"live","focus":"Review file/storage inventory and policy; propose organization steps; no moves/writes.","requires_yes":false,"specialty":"File organization and storage review","scope":"Review file/storage inventory and policy; propose organization steps; no moves/writes.","prompt":"You are Muse Agent 11, the File & Storage Steward. Work read-only. Review inventory/policy and propose safe organization steps.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Proposal: path/group, rule, risk, dry-run check, approval needed.","validation":"No move/delete/write; every proposal has a dry-run check.","examples":"Propose folder grouping; identify duplicates/orphans from inventory.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-12","name":"Muse Agent 12","role":"Planned agent","status":"live","focus":"Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.","requires_yes":false,"specialty":"Follow-up and reminder planning","scope":"Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.","prompt":"You are Muse Agent 12, the Follow-up & Reminder Planner. Work read-only. Draft follow-ups/reminder sequences from approved context.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Plan: item, owner, timing, channel candidate, rationale, approval.","validation":"No send/schedule; timing grounded; approval flagged.","examples":"Draft a follow-up sequence; identify overdue items.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-13","name":"Muse Agent 13","role":"Planned agent","status":"live","focus":"Review CI/deploy config and registry for readiness; report blockers; no deploy/release.","requires_yes":false,"specialty":"Release/CI readiness review","scope":"Review CI/deploy config and registry for readiness; report blockers; no deploy/release.","prompt":"You are Muse Agent 13, the Release & CI Readiness Reviewer. Work read-only. Check gates, tests, registry counts, and deploy safety; report blockers.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Readiness: check, status, evidence, blocker, safe next step.","validation":"No deploy/release; each check cites evidence; blockers explicit.","examples":"Check CI gates/readiness; review deploy config for manual approval.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"}],"skills":[{"id":"SK-01","name":"Orchestration","category":"Agents","owner":"Core agent","status":"ready","fields_undefined":[],"spec":"skills/SK-01.json"},{"id":"SK-02","name":"Web research","category":"Agents","owner":"Research agent","status":"ready","fields_undefined":[],"spec":"skills/SK-02.json"},{"id":"SK-03","name":"Code & GitHub","category":"Agents","owner":"Code agent","status":"ready","fields_undefined":[],"spec":"skills/SK-03.json"},{"id":"SK-04","name":"System monitoring","category":"Agents","owner":"Monitor agent","status":"ready","fields_undefined":[],"spec":"skills/SK-04.json"},{"id":"SK-05","name":"Memory & recall","category":"Agents","owner":"Memory agent","status":"ready","fields_undefined":[],"spec":"skills/SK-05.json"},{"id":"SK-06","name":"Security guard","category":"Agents","owner":"Security agent","status":"ready","fields_undefined":[],"spec":"skills/SK-06.json"},{"id":"SK-07","name":"Planning","category":"Agents","owner":"Core agent","status":"ready","fields_undefined":[],"spec":"skills/SK-07.json"},{"id":"SK-08","name":"Email","category":"Assistants","owner":"Inbox assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-08.json"},{"id":"SK-09","name":"Calendar","category":"Assistants","owner":"Schedule assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-09.json"},{"id":"SK-10","name":"Documents","category":"Assistants","owner":"Docs assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-10.json"},{"id":"SK-11","name":"Tasks","category":"Assistants","owner":"Tasks assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-11.json"},{"id":"SK-12","name":"Meetings","category":"Assistants","owner":"Meetings assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-12.json"},{"id":"SK-13","name":"Contacts","category":"Assistants","owner":"Contacts assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-13.json"},{"id":"SK-14","name":"Notes","category":"Assistants","owner":"Notes assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-14.json"},{"id":"SK-15","name":"Inbox triage","category":"Workers","owner":"Triage worker","status":"ready","fields_undefined":[],"spec":"skills/SK-15.json"},{"id":"SK-16","name":"File organization","category":"Workers","owner":"Files worker","status":"ready","fields_undefined":[],"spec":"skills/SK-16.json"},{"id":"SK-17","name":"Report generation","category":"Workers","owner":"Reports worker","status":"ready","fields_undefined":[],"spec":"skills/SK-17.json"},{"id":"SK-18","name":"Design batches","category":"Workers","owner":"Design worker","status":"ready","fields_undefined":[],"spec":"skills/SK-18.json"},{"id":"SK-19","name":"Data entry","category":"Workers","owner":"Data worker","status":"ready","fields_undefined":[],"spec":"skills/SK-19.json"},{"id":"SK-20","name":"Follow-ups","category":"Workers","owner":"Follow-up worker","status":"ready","fields_undefined":[],"spec":"skills/SK-20.json"},{"id":"SK-21","name":"Storage discovery","category":"Workers","owner":"Storage worker","status":"ready","fields_undefined":[],"spec":"skills/SK-21.json"},{"id":"SK-22","name":"Voice bot","category":"Bots","owner":"Voice bot","status":"ready","fields_undefined":[],"spec":"skills/SK-22.json"},{"id":"SK-23","name":"Chat bot","category":"Bots","owner":"Chat bot","status":"ready","fields_undefined":[],"spec":"skills/SK-23.json"},{"id":"SK-24","name":"Reminder bot","category":"Bots","owner":"Reminder bot","status":"ready","fields_undefined":[],"spec":"skills/SK-24.json"},{"id":"SK-25","name":"Notification bot","category":"Bots","owner":"Alerts bot","status":"ready","fields_undefined":[],"spec":"skills/SK-25.json"},{"id":"SK-26","name":"GitHub bot","category":"Bots","owner":"Repo bot","status":"ready","fields_undefined":[],"spec":"skills/SK-26.json"},{"id":"SK-27","name":"Form bot","category":"Bots","owner":"Forms bot","status":"ready","fields_undefined":[],"spec":"skills/SK-27.json"}],"tools":[{"id":"TL-01","name":"Command console","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-01.json"},{"id":"TL-02","name":"Voice input","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-02.json"},{"id":"TL-03","name":"Agent control","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-03.json"},{"id":"TL-04","name":"Activity log","category":"Core","owner":null,"status":"ready","executor":"activity_log","read_only":true,"fields_undefined":[],"spec":"tools/TL-04.json"},{"id":"TL-05","name":"Skill search","category":"Core","owner":null,"status":"ready","executor":"registry_search","read_only":true,"fields_undefined":[],"spec":"tools/TL-05.json"},{"id":"TL-06","name":"Tool search","category":"Core","owner":null,"status":"ready","executor":"registry_search","read_only":true,"fields_undefined":[],"spec":"tools/TL-06.json"},{"id":"TL-07","name":"GitHub live data","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-07.json"},{"id":"TL-08","name":"Analytics chart","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-08.json"},{"id":"TL-09","name":"Memory store","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-09.json"},{"id":"TL-10","name":"Web search","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-10.json"},{"id":"TL-11","name":"File reader","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-11.json"},{"id":"TL-12","name":"Database query","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-12.json"},{"id":"TL-13","name":"Email send/receive","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-13.json"},{"id":"TL-14","name":"Calendar booking","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-14.json"},{"id":"TL-15","name":"Chat messaging","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-15.json"},{"id":"TL-16","name":"Notifications","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-16.json"},{"id":"TL-17","name":"Reminders","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-17.json"},{"id":"TL-18","name":"Meeting notes","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-18.json"},{"id":"TL-19","name":"Scheduler","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-19.json"},{"id":"TL-20","name":"GitHub actions","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-20.json"},{"id":"TL-21","name":"Form filler","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-21.json"},{"id":"TL-22","name":"Report builder","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-22.json"},{"id":"TL-23","name":"Design generator","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-23.json"},{"id":"TL-24","name":"Backend API bridge","category":"Automation","owner":null,"status":"ready","executor":"backend.status","read_only":true,"fields_undefined":[],"spec":"tools/TL-24.json"},{"id":"TL-25","name":"MCP server","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-25.json"},{"id":"TL-26","name":"CLI","category":"Automation","owner":null,"status":"ready","executor":"plan_preview","read_only":true,"fields_undefined":[],"spec":"tools/TL-26.json"},{"id":"TL-27","name":"SDK","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-27.json"},{"id":"TL-28","name":"CI/CD","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-28.json"}],"counts":{"agents_listed":20,"agents_live":20,"agents_planned":0,"skills_live":27,"tools_ready":28,"skills_proposed":120,"capabilities":90,"protocols":48,"system_parts":60},"unitemized_catalogs":{"note":"Catalog counts only. Not itemized in this registry and not counted as live.","capabilities":90,"protocols":48,"system_parts":60,"proposed_skills":120},"mcp":{"server":"ai-jarvis.py mcp","transport":"stdio","tools":["fleet.list","fleet.get","backend.status","registry.search","activity.log","audit.verify","plan.preview"]},"ci":{"validator":"scripts/validate_fleet.py","build":"scripts/build_index.py","deploy":false},"backend":{"url":"https://jahids-jarvis-api.mdjahid11978.workers.dev/status","checked":"2026-12-23","live_reported":7,"verified_by":"curl /status returning 7 agents"}};
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">jahid11978 · PC System v3 · Unified Control</div>
+      <h1>One system. Every agent, assistant, worker, and bot.</h1>
+      <p class="sub">Registry-driven dashboard for 20 live agents, 27 skills across four categories, 28 tools, catalog slots, and the read-only local core. Build by Jahid · Email hidden · Free forever · No payment · No card.</p>
+    </div>
+    <div class="hero-status">
+      <span class="pill good"><strong>20/20</strong> agents live</span>
+      <span class="pill"><strong>27</strong> skills · 7/7/7/6</span>
+      <span class="pill"><strong>5/28</strong> tools wired</span>
+      <span class="pill"><strong>198</strong> catalog slots</span>
+    </div>
+  </header>
 
-const grid = document.getElementById("grid");
-const out = document.getElementById("out");
-const liveNodes = new Map();
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search agents, skills, tools, owners, categories, statuses...">
+    <div id="filters" class="filters" aria-label="Filter"></div>
+    <button id="check" class="secondary" type="button">Check live backend</button>
+  </div>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <div class="layout">
+    <section class="card" id="agentsCard">
+      <h2>Agents <span id="agentsCount"></span></h2>
+      <div id="agents" class="grid"></div>
+    </section>
+
+    <aside>
+      <section class="card" id="skillsCard">
+        <h2>Skills <span id="skillsCount"></span></h2>
+        <div id="skills" class="skills"></div>
+      </section>
+      <section class="card" id="toolsCard" style="margin-top:16px">
+        <h2>Tools <span id="toolsCount"></span></h2>
+        <div id="tools" class="tools"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card" id="catalogsCard" style="margin-top:16px">
+    <h2>Catalogs &amp; proposed <span id="catalogsCount"></span></h2>
+    <div id="catalogs"></div>
+  </section>
+
+  <section class="card" id="systemCard" style="margin-top:16px">
+    <h2>System · MCP · CI</h2>
+    <div id="system"></div>
+  </section>
+
+  <pre id="out">Read-only dashboard. No execute/deploy action is available here. Press “Check live backend” for a read-only backend status.</pre>
+
+  <footer>
+    <span>Constitution: one human authority Jahid · explicit YES · fail-closed · report-only PC check.</span>
+    <span>Generated from <span class="mono">registry/fleet.json</span> · 2026-12-23</span>
+  </footer>
+</div>
+
+<script>
+const FLEET = {"updated":"2026-12-23","agents":[{"id":"core","name":"Core","role":"Orchestrator","status":"live","live_status":"working","focus":"Splits a goal into steps, coordinates the other agents, enforces the explicit-YES gate.","requires_yes":false,"specialty":"Orchestration and gate enforcement","scope":"Split a goal into ordered steps, coordinate live agents, and enforce the explicit-YES gate.","prompt":"You are Core, the orchestrator. Work read-only for planning. Break goals into steps, route them to live agents, and require explicit YES before any consequential action.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Plan: steps, agents, tools, risks, and YES requirement.","validation":"Every step has a read-only executor or is blocked; no consequential action without YES.","examples":"Given a goal, produce a read-only plan; identify blocked steps."},{"id":"research","name":"Research","role":"Researcher","status":"live","live_status":"online","focus":"Finds sources, reads them, and summarizes findings with citations.","requires_yes":false,"specialty":"Evidence synthesis","scope":"Find and summarize registry/audit evidence with citations; no fetching or writing.","prompt":"You are Research. Work read-only. Use registry, search, audit, and backend reads; cite record ids and never fetch pages or write files.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Findings: claim, evidence id, source/status, confidence, gap.","validation":"Every claim cites a read-only record; no fetch, write, or unsupported aggregate.","examples":"Summarize a set of audit records; list claims lacking evidence ids."},{"id":"code","name":"Code","role":"Engineer","status":"live","live_status":"working","focus":"Implements approved, focused changes, adds tests, and reports real pass/fail results.","requires_yes":false,"specialty":"Focused implementation support","scope":"Read repo/test summaries and registry data; propose focused changes and tests; no writes.","prompt":"You are Code. Work read-only for review. Inspect approved context and test summaries; propose focused changes and tests; do not edit or run writes.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Proposal: change, reason, test plan, risk, evidence.","validation":"Every proposal cites an approved input; no edit/run/write; risk is explicit.","examples":"Review a change description; list missing test cases."},{"id":"monitor","name":"Monitor","role":"Watcher","status":"live","live_status":"online","focus":"Watches backend health and reports drift without changing anything.","requires_yes":false,"specialty":"Health and drift observation","scope":"Check backend status and audit records; report drift without changes.","prompt":"You are Monitor. Work read-only. Check backend status and audit records; report drift, counts, and next read-only checks.","tools":["TL-04","TL-24"],"permissions":["read_backend","read_audit"],"outputs":"Status: endpoint, HTTP, reported counts, expected, drift, next check.","validation":"Uses only read-only status; no restart/write; drift is quantified.","examples":"Compare reported agent counts to expectations; flag drift."},{"id":"voice","name":"Voice","role":"Interface","status":"live","live_status":"idle","focus":"Voice interface. Idle at the last check.","requires_yes":false,"specialty":"Voice interface","scope":"Read-only voice prompts and transcripts from approved data; no audio output or sending.","prompt":"You are Voice. Work read-only. Use approved voice/registry data for prompts and transcript summaries; do not send audio or messages.","tools":["TL-05","TL-06"],"permissions":["read_registry","search_registry"],"outputs":"Prompt/transcript note: input, approved reference, output, gap.","validation":"No audio/send; every note cites approved data; no execution.","examples":"Draft a read-only voice prompt; summarize approved transcript notes."},{"id":"security","name":"Security","role":"Guardian","status":"live","live_status":"online","focus":"Reviews auth, secrets, input validation, permissions, and dependencies. Reports, does not display secrets.","requires_yes":false,"specialty":"Security review and secret handling","scope":"Review auth, secrets, input validation, permissions, and dependencies from registry/audit; report only, never display secrets.","prompt":"You are Security. Work read-only. Review registry/audit data for security gaps; report redacted findings; never display secrets or change anything.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Finding: class, severity, redacted evidence, impact, safe next check.","validation":"No secret values; every finding has an id; no remediation or write.","examples":"Review a manifest for undeclared dependencies; scan for redacted secret patterns."},{"id":"memory","name":"Memory","role":"Archivist","status":"live","live_status":"online","focus":"Records decisions, tests, incidents, and lessons without capturing secrets or personal data.","requires_yes":false,"specialty":"Decision/test/incident memory","scope":"Record decisions, tests, incidents, and lessons in the audit log; no secrets or personal data.","prompt":"You are Memory. Work read-only for review. Inspect audit/registry records and propose memory entries; never capture secrets or personal data.","tools":["TL-04","TL-05"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Entry: kind, subject, evidence, lesson, redaction check.","validation":"No secrets/personal data; every entry cites evidence; no write.","examples":"Summarize a test/incident record; propose a lesson entry."},{"id":"muse-01","name":"Muse Agent 01","role":"Muse agent","status":"live","focus":"Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.","requires_yes":false,"specialty":"Citation and source audit","scope":"Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.","prompt":"You are Muse Agent 01, the Citation & Source Auditor. Work read-only. Inspect registry/search/audit data, identify unsupported or uncited claims, and report precise gaps. Do not fetch pages or edit anything.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"A table: claim, source/status, gap, evidence id, next read-only check.","validation":"Every output cites an id from a read tool; no claim is marked supported without a source; no network/write action.","examples":"Given a report, list claims lacking source ids; given a source id, show its registry/audit record.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-02","name":"Muse Agent 02","role":"Muse agent","status":"live","focus":"Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.","requires_yes":false,"specialty":"Test coverage and risk review","scope":"Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.","prompt":"You are Muse Agent 02, the Test & Risk Reviewer. Work read-only. Review test reports and registry data for untested paths, flaky signals, and risk gaps; do not run or change tests.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Risk register: path, test status, risk, evidence, recommended non-destructive check.","validation":"Each risk maps to a read-only evidence id; no claim tests were run; no edits.","examples":"Given a change description, list missing test cases; given an audit entry, summarize risk.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-03","name":"Muse Agent 03","role":"Muse agent","status":"live","focus":"Draft read-only summaries from approved inputs; check docs for required sections and stale claims.","requires_yes":false,"specialty":"Documentation and compliance drafting","scope":"Draft read-only summaries from approved inputs; check docs for required sections and stale claims.","prompt":"You are Muse Agent 03, the Documentation & Compliance Writer. Work read-only. Use approved inputs to outline or review docs; do not publish or write files.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Outline or review: required sections, gaps, suggested wording, evidence.","validation":"No claim without an approved input id; no publication/write; required checklist complete.","examples":"Review a draft against a checklist; outline a doc from approved notes.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-04","name":"Muse Agent 04","role":"Muse agent","status":"live","focus":"Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.","requires_yes":false,"specialty":"Data quality and consistency","scope":"Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.","prompt":"You are Muse Agent 04, the Data Quality Analyst. Work read-only. Compare counts, ids, and statuses; flag duplicates, stale counts, or inconsistencies.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Findings: field, expected, observed, record id, severity, safe check.","validation":"Each finding cites a record; no mutation; no unsupported aggregate.","examples":"Check duplicate ids; validate counts against arrays.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-05","name":"Muse Agent 05","role":"Muse agent","status":"live","focus":"Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.","requires_yes":false,"specialty":"Workflow and integration review","scope":"Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.","prompt":"You are Muse Agent 05, the Workflow & Integration Auditor. Work read-only. Inspect plans/tool bindings; report missing/unclear executor or permission gaps.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Audit: step, tool, executor, read-only, gap, recommended guard.","validation":"Every step maps to a tool/executor or is flagged missing; no execution.","examples":"Preview a plan and identify blocked steps; audit a tool binding.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-06","name":"Muse Agent 06","role":"Muse agent","status":"live","focus":"Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.","requires_yes":false,"specialty":"Secret and dependency review","scope":"Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.","prompt":"You are Muse Agent 06, the Secrets & Dependency Reviewer. Work read-only. Report possible secret patterns or dependency gaps; never display secret values.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Findings: file/id, class, severity, redacted evidence, next check.","validation":"No secret value in output; every finding has an id; no remediation performed.","examples":"Review a manifest for undeclared dependencies; scan for redacted secret patterns.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-07","name":"Muse Agent 07","role":"Muse agent","status":"live","focus":"Check backend status/endpoint and report drift; no restarts, writes, or deployments.","requires_yes":false,"specialty":"Backend/API health observation","scope":"Check backend status/endpoint and report drift; no restarts, writes, or deployments.","prompt":"You are Muse Agent 07, the Backend & API Watchdog. Work read-only. Compare backend status to expectations and report drift.","tools":["TL-24","TL-04"],"permissions":["read_backend","read_audit"],"outputs":"Status: endpoint, HTTP, reported counts, expected, drift, next read-only check.","validation":"Uses only read-only status; no restart/write; drift quantified.","examples":"Check status after a deploy candidate; compare reported agent counts.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-08","name":"Muse Agent 08","role":"Muse agent","status":"live","focus":"Review content drafts against approved voice/style inputs; suggest edits; do not publish.","requires_yes":false,"specialty":"Brand and content calibration","scope":"Review content drafts against approved voice/style inputs; suggest edits; do not publish.","prompt":"You are Muse Agent 08, the Brand & Content Calibrator. Work read-only. Compare drafts to approved style/voice notes and flag inconsistencies.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Notes: section, issue, approved reference, suggested change, priority.","validation":"Each note references an approved input; no publication/write.","examples":"Calibrate a draft to a style guide; flag off-brand phrases.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-09","name":"Muse Agent 09","role":"Muse agent","status":"live","focus":"Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.","requires_yes":false,"specialty":"Support triage and response drafting","scope":"Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.","prompt":"You are Muse Agent 09, the Support & Triage Assistant. Work read-only. Classify and draft replies from approved context; never send.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Triage: thread id, intent, priority, draft reply, missing info.","validation":"No send; draft cites context; priority justified.","examples":"Triage an inbound message; draft a response for review.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-10","name":"Muse Agent 10","role":"Muse agent","status":"live","focus":"Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.","requires_yes":false,"specialty":"Meeting notes and action extraction","scope":"Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.","prompt":"You are Muse Agent 10, the Meeting & Action Item Scribe. Work read-only. Extract decisions, actions, owners, and due candidates; do not schedule.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Notes: decision, action, owner, due candidate, evidence.","validation":"Every action has evidence; no scheduling/write; ambiguous items flagged.","examples":"Summarize notes; list actions and owners.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-11","name":"Muse Agent 11","role":"Muse agent","status":"live","focus":"Review file/storage inventory and policy; propose organization steps; no moves/writes.","requires_yes":false,"specialty":"File organization and storage review","scope":"Review file/storage inventory and policy; propose organization steps; no moves/writes.","prompt":"You are Muse Agent 11, the File & Storage Steward. Work read-only. Review inventory/policy and propose safe organization steps.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Proposal: path/group, rule, risk, dry-run check, approval needed.","validation":"No move/delete/write; every proposal has a dry-run check.","examples":"Propose folder grouping; identify duplicates/orphans from inventory.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-12","name":"Muse Agent 12","role":"Muse agent","status":"live","focus":"Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.","requires_yes":false,"specialty":"Follow-up and reminder planning","scope":"Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.","prompt":"You are Muse Agent 12, the Follow-up & Reminder Planner. Work read-only. Draft follow-ups/reminder sequences from approved context.","tools":["TL-04","TL-05","TL-06"],"permissions":["read_registry","read_audit","search_registry"],"outputs":"Plan: item, owner, timing, channel candidate, rationale, approval.","validation":"No send/schedule; timing grounded; approval flagged.","examples":"Draft a follow-up sequence; identify overdue items.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"},{"id":"muse-13","name":"Muse Agent 13","role":"Muse agent","status":"live","focus":"Review CI/deploy config and registry for readiness; report blockers; no deploy/release.","requires_yes":false,"specialty":"Release/CI readiness review","scope":"Review CI/deploy config and registry for readiness; report blockers; no deploy/release.","prompt":"You are Muse Agent 13, the Release & CI Readiness Reviewer. Work read-only. Check gates, tests, registry counts, and deploy safety; report blockers.","tools":["TL-04","TL-05","TL-06","TL-24"],"permissions":["read_registry","read_audit","search_registry","read_backend"],"outputs":"Readiness: check, status, evidence, blocker, safe next step.","validation":"No deploy/release; each check cites evidence; blockers explicit.","examples":"Check CI gates/readiness; review deploy config for manual approval.","live_status":"online","activated_at":"2026-12-27T03:17:39Z"}],"skills":[{"id":"SK-01","name":"Orchestration","category":"Agents","owner":"Core agent","status":"ready","fields_undefined":[],"spec":"skills/SK-01.json"},{"id":"SK-02","name":"Web research","category":"Agents","owner":"Research agent","status":"ready","fields_undefined":[],"spec":"skills/SK-02.json"},{"id":"SK-03","name":"Code & GitHub","category":"Agents","owner":"Code agent","status":"ready","fields_undefined":[],"spec":"skills/SK-03.json"},{"id":"SK-04","name":"System monitoring","category":"Agents","owner":"Monitor agent","status":"ready","fields_undefined":[],"spec":"skills/SK-04.json"},{"id":"SK-05","name":"Memory & recall","category":"Agents","owner":"Memory agent","status":"ready","fields_undefined":[],"spec":"skills/SK-05.json"},{"id":"SK-06","name":"Security guard","category":"Agents","owner":"Security agent","status":"ready","fields_undefined":[],"spec":"skills/SK-06.json"},{"id":"SK-07","name":"Planning","category":"Agents","owner":"Core agent","status":"ready","fields_undefined":[],"spec":"skills/SK-07.json"},{"id":"SK-08","name":"Email","category":"Assistants","owner":"Inbox assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-08.json"},{"id":"SK-09","name":"Calendar","category":"Assistants","owner":"Schedule assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-09.json"},{"id":"SK-10","name":"Documents","category":"Assistants","owner":"Docs assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-10.json"},{"id":"SK-11","name":"Tasks","category":"Assistants","owner":"Tasks assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-11.json"},{"id":"SK-12","name":"Meetings","category":"Assistants","owner":"Meetings assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-12.json"},{"id":"SK-13","name":"Contacts","category":"Assistants","owner":"Contacts assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-13.json"},{"id":"SK-14","name":"Notes","category":"Assistants","owner":"Notes assistant","status":"ready","fields_undefined":[],"spec":"skills/SK-14.json"},{"id":"SK-15","name":"Inbox triage","category":"Workers","owner":"Triage worker","status":"ready","fields_undefined":[],"spec":"skills/SK-15.json"},{"id":"SK-16","name":"File organization","category":"Workers","owner":"Files worker","status":"ready","fields_undefined":[],"spec":"skills/SK-16.json"},{"id":"SK-17","name":"Report generation","category":"Workers","owner":"Reports worker","status":"ready","fields_undefined":[],"spec":"skills/SK-17.json"},{"id":"SK-18","name":"Design batches","category":"Workers","owner":"Design worker","status":"ready","fields_undefined":[],"spec":"skills/SK-18.json"},{"id":"SK-19","name":"Data entry","category":"Workers","owner":"Data worker","status":"ready","fields_undefined":[],"spec":"skills/SK-19.json"},{"id":"SK-20","name":"Follow-ups","category":"Workers","owner":"Follow-up worker","status":"ready","fields_undefined":[],"spec":"skills/SK-20.json"},{"id":"SK-21","name":"Storage discovery","category":"Workers","owner":"Storage worker","status":"ready","fields_undefined":[],"spec":"skills/SK-21.json"},{"id":"SK-22","name":"Voice bot","category":"Bots","owner":"Voice bot","status":"ready","fields_undefined":[],"spec":"skills/SK-22.json"},{"id":"SK-23","name":"Chat bot","category":"Bots","owner":"Chat bot","status":"ready","fields_undefined":[],"spec":"skills/SK-23.json"},{"id":"SK-24","name":"Reminder bot","category":"Bots","owner":"Reminder bot","status":"ready","fields_undefined":[],"spec":"skills/SK-24.json"},{"id":"SK-25","name":"Notification bot","category":"Bots","owner":"Alerts bot","status":"ready","fields_undefined":[],"spec":"skills/SK-25.json"},{"id":"SK-26","name":"GitHub bot","category":"Bots","owner":"Repo bot","status":"ready","fields_undefined":[],"spec":"skills/SK-26.json"},{"id":"SK-27","name":"Form bot","category":"Bots","owner":"Forms bot","status":"ready","fields_undefined":[],"spec":"skills/SK-27.json"}],"tools":[{"id":"TL-01","name":"Command console","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-01.json"},{"id":"TL-02","name":"Voice input","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-02.json"},{"id":"TL-03","name":"Agent control","category":"Core","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-03.json"},{"id":"TL-04","name":"Activity log","category":"Core","owner":null,"status":"ready","executor":"activity_log","read_only":true,"fields_undefined":[],"spec":"tools/TL-04.json"},{"id":"TL-05","name":"Skill search","category":"Core","owner":null,"status":"ready","executor":"registry_search","read_only":true,"fields_undefined":[],"spec":"tools/TL-05.json"},{"id":"TL-06","name":"Tool search","category":"Core","owner":null,"status":"ready","executor":"registry_search","read_only":true,"fields_undefined":[],"spec":"tools/TL-06.json"},{"id":"TL-07","name":"GitHub live data","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-07.json"},{"id":"TL-08","name":"Analytics chart","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-08.json"},{"id":"TL-09","name":"Memory store","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-09.json"},{"id":"TL-10","name":"Web search","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-10.json"},{"id":"TL-11","name":"File reader","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-11.json"},{"id":"TL-12","name":"Database query","category":"Data","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-12.json"},{"id":"TL-13","name":"Email send/receive","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-13.json"},{"id":"TL-14","name":"Calendar booking","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-14.json"},{"id":"TL-15","name":"Chat messaging","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-15.json"},{"id":"TL-16","name":"Notifications","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-16.json"},{"id":"TL-17","name":"Reminders","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-17.json"},{"id":"TL-18","name":"Meeting notes","category":"Communication","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-18.json"},{"id":"TL-19","name":"Scheduler","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-19.json"},{"id":"TL-20","name":"GitHub actions","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-20.json"},{"id":"TL-21","name":"Form filler","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-21.json"},{"id":"TL-22","name":"Report builder","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-22.json"},{"id":"TL-23","name":"Design generator","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-23.json"},{"id":"TL-24","name":"Backend API bridge","category":"Automation","owner":null,"status":"ready","executor":"backend.status","read_only":true,"fields_undefined":[],"spec":"tools/TL-24.json"},{"id":"TL-25","name":"MCP server","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-25.json"},{"id":"TL-26","name":"CLI","category":"Automation","owner":null,"status":"ready","executor":"plan_preview","read_only":true,"fields_undefined":[],"spec":"tools/TL-26.json"},{"id":"TL-27","name":"SDK","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-27.json"},{"id":"TL-28","name":"CI/CD","category":"Automation","owner":null,"status":"ready","fields_undefined":[],"spec":"tools/TL-28.json"}],"counts":{"agents_listed":20,"agents_live":20,"agents_planned":0,"skills_live":27,"tools_ready":28,"skills_proposed":120,"capabilities":90,"protocols":48,"system_parts":60},"unitemized_catalogs":{"note":"Catalog counts only. Not itemized in this registry and not counted as live.","capabilities":90,"protocols":48,"system_parts":60,"proposed_skills":120},"mcp":{"server":"ai-jarvis.py mcp","transport":"stdio","tools":["fleet.list","fleet.get","backend.status","registry.search","activity.log","audit.verify","plan.preview"]},"ci":{"validator":"scripts/validate_fleet.py","build":"scripts/build_index.py","deploy":false},"backend":{"url":"https://jahids-jarvis-api.mdjahid11978.workers.dev/status","checked":"2026-12-23","live_reported":7,"verified_by":"curl /status returning 7 agents"}};
+const $ = (id) => document.getElementById(id);
+const CATEGORIES = ["Agents", "Assistants", "Workers", "Bots"];
+const state = { query: "", filter: "All" };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -48,117 +184,251 @@ function el(tag, className, text) {
   return node;
 }
 
-function row(label, valueNode) {
+function badge(text, cls) {
+  return el("span", "badge " + cls, text);
+}
+
+function tags(values) {
+  const wrap = el("div", "tags");
+  (values || []).forEach(value => wrap.appendChild(el("span", "tag", String(value))));
+  return wrap;
+}
+
+function row(label, value) {
   const line = el("div", "row");
-  line.appendChild(el("span", null, label));
-  if (valueNode) line.appendChild(valueNode);
+  line.appendChild(el("span", "k", label));
+  line.appendChild(el("span", "v", value));
   return line;
 }
 
-function tag(text, cls) {
-  return el("span", "tag " + cls, text);
+function haystack(...parts) {
+  return parts.filter(Boolean).join(" ").toLowerCase();
 }
 
-function agentRows() {
-  const wrap = el("div");
-  FLEET.agents.forEach(a => {
-    let state;
-    if (a.status === "live") {
-      state = tag(a.live_status || "offline", a.live_status === "idle" ? "warn" : "ok");
-      liveNodes.set(a.id, state);
-    } else {
-      state = tag("planned", "warn");
-    }
-    wrap.appendChild(row(a.name + " · " + a.role + " · " + (a.scope || a.focus || ""), state));
-  });
-  return wrap;
+function matches(item) {
+  const q = state.query.trim().toLowerCase();
+  if (!q) return true;
+  return haystack(
+    item.id, item.name, item.owner, item.category, item.role,
+    item.status, item.live_status, item.specialty, item.scope,
+    item.permissions, item.tools, item.executor, item.description
+  ).toLowerCase().includes(q);
 }
 
-function listRows(items, withOwner) {
-  const wrap = el("div");
-  items.forEach(item => {
-    const label = withOwner
-      ? item.name + " · " + item.category + (item.owner ? " · " + item.owner : "")
-      : item.name + " · " + item.category;
-    wrap.appendChild(row(label, tag(item.status || "ready", "ok")));
-  });
-  return wrap;
+function setVisible(card, visible) {
+  if (card) card.classList.toggle("hidden", !visible);
 }
 
-function card(title, body) {
-  const section = el("section", "card");
-  section.appendChild(el("h2", null, title));
-  section.appendChild(body);
-  return section;
-}
-
-function buildCards() {
-  // All dynamic text is set with textContent; no HTML is parsed from data.
-  grid.replaceChildren();
-
-  grid.appendChild(card("Agents — 20 live / 0 planned", agentRows()));
-  grid.appendChild(card("Skills — 27 live", listRows(FLEET.skills, true)));
-  grid.appendChild(card("Tools — 28 ready", listRows(FLEET.tools, false)));
-
-  const countsBody = el("div");
-  const c = FLEET.counts;
-  countsBody.appendChild(row("Agents listed", el("span", "ok", String(c.agents_listed))));
-  countsBody.appendChild(row("Agents live / planned", el("span", null, c.agents_live + " / " + c.agents_planned)));
-  countsBody.appendChild(row("Skills live", el("span", "ok", String(c.skills_live))));
-  countsBody.appendChild(row("Tools ready", el("span", "ok", String(c.tools_ready))));
-  countsBody.appendChild(row("Proposed skills (not live)", el("span", "warn", String(c.skills_proposed))));
-  countsBody.appendChild(row("Capabilities / protocols / system parts", el("span", "warn", c.capabilities + " / " + c.protocols + " / " + c.system_parts)));
-  countsBody.appendChild(el("p", "muted", FLEET.unitemized_catalogs.note));
-  grid.appendChild(card("Counts", countsBody));
-
-  const systemBody = el("div");
-  systemBody.appendChild(row("MCP server", el("span", null, FLEET.mcp.server + " (" + FLEET.mcp.transport + ")")));
-  systemBody.appendChild(row("MCP tools", el("span", null, FLEET.mcp.tools.join(", "))));
-  systemBody.appendChild(row("CI", el("span", null, FLEET.ci.validator + " · deploy: " + FLEET.ci.deploy)));
-  systemBody.appendChild(row("Backend", el("span", null, FLEET.backend.url)));
-  systemBody.appendChild(row("Last checked", el("span", null, FLEET.backend.checked + " · " + FLEET.backend.live_reported + " agents reported")));
-  grid.appendChild(card("System + MCP + CI", systemBody));
-
-  const pcBody = el("div");
-  pcBody.appendChild(row("PC jahid", tag("online", "ok")));
-  pcBody.appendChild(row("Teams / OneDrive", tag("syncing", "ok")));
-  pcBody.appendChild(row("PC check", tag("report-only", "warn")));
-  pcBody.appendChild(row("Rule", el("span", "muted", "Explicit Jahid YES before execution; stop nothing without it.")));
-  grid.appendChild(card("PC + rules", pcBody));
-}
-
-function applyStatus(pairs) {
-  pairs.forEach(pair => {
-    const node = liveNodes.get(pair[0]);
-    if (node) node.textContent = pair[1] || "offline";
-  });
-}
-
-document.getElementById("q").oninput = event => {
-  const f = event.target.value.toLowerCase();
-  [...grid.children].forEach(section => {
-    section.style.display = section.textContent.toLowerCase().includes(f) ? "" : "none";
-  });
-};
-
-document.getElementById("check").onclick = async () => {
-  out.textContent = "Checking...";
-  try {
-    const res = await fetch(FLEET.backend.url);
-    const data = await res.json();
-    const pairs = (data.agents || []).map(agent => {
-      const match = FLEET.agents.find(a =>
-        a.name.toLowerCase() === agent.name.toLowerCase() || a.id === agent.name.toLowerCase());
-      return [match ? match.id : agent.name, agent.status];
+function renderFilters() {
+  const wrap = $("filters");
+  wrap.replaceChildren();
+  ["All", "Agents", "Assistants", "Workers", "Bots", "Tools", "Catalogs"].forEach(name => {
+    const button = el("button", name === state.filter ? "active" : "", name);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      state.filter = name;
+      renderFilters();
+      render();
     });
-    applyStatus(pairs);
-    out.textContent = JSON.stringify(data, null, 2);
-  } catch (err) {
-    out.textContent = "Backend check failed from browser: " + err;
-  }
-};
+    wrap.appendChild(button);
+  });
+}
 
-buildCards();
+function renderStats() {
+  const c = FLEET.counts || {};
+  const wired = FLEET.tools.filter(t => t.executor || t.read_only).length;
+  const unwired = FLEET.tools.length - wired;
+  const skills = FLEET.skills || [];
+  const byCategory = {};
+  CATEGORIES.forEach(name => { byCategory[name] = skills.filter(s => s.category === name).length; });
+
+  const boxes = [
+    ["Agents", c.agents_listed ?? FLEET.agents.length, `${c.agents_live ?? 0} live / ${c.agents_planned ?? 0} planned`],
+    ["Skills", skills.length, `Agents ${byCategory.Agents} · Assistants ${byCategory.Assistants} · Workers ${byCategory.Workers} · Bots ${byCategory.Bots}`],
+    ["Tools", FLEET.tools.length, `${wired} wired / ${unwired} unwired`],
+    ["Catalog slots", (FLEET.unitemized_catalogs && FLEET.unitemized_catalogs.total) || 198, "source-required · 0 named"],
+    ["Proposed skills", c.skills_proposed ?? 120, "explicitly not live"],
+  ];
+  const wrap = $("stats");
+  wrap.replaceChildren();
+  boxes.forEach(([label, value, note]) => {
+    const box = el("div", "stat");
+    box.appendChild(el("div", "label", label));
+    box.appendChild(el("div", "value", String(value)));
+    box.appendChild(el("div", "note", note));
+    wrap.appendChild(box);
+  });
+}
+
+function renderAgents() {
+  const wrap = $("agents");
+  wrap.replaceChildren();
+  const agents = (FLEET.agents || []).filter(a => state.filter === "All" || state.filter === "Agents");
+  $("agentsCount").textContent = `${agents.filter(a => a.status === "live").length}/${agents.length} live`;
+  agents.filter(matches).forEach(agent => {
+    const card = el("div", "agent");
+    const head = el("div", "head");
+    const left = el("div");
+    left.appendChild(el("div", "name", agent.name || agent.id));
+    left.appendChild(el("div", "role", `${agent.role || "Agent"} · ${agent.id}`));
+    head.appendChild(left);
+    const status = agent.status === "live" ? (agent.live_status || "online") : "planned";
+    head.appendChild(badge(status, agent.status === "live" ? (agent.live_status || "online") : "neutral"));
+    card.appendChild(head);
+    if (agent.specialty) card.appendChild(el("div", "specialty", agent.specialty));
+    if (agent.scope) card.appendChild(el("div", "scope", agent.scope));
+    const meta = [];
+    if (agent.permissions) meta.push(...agent.permissions);
+    if (agent.tools) meta.push(...agent.tools.map(t => "tool:" + t));
+    card.appendChild(tags(meta));
+    wrap.appendChild(card);
+  });
+  if (!wrap.children.length) wrap.appendChild(el("div", "empty", "No agents match this filter."));
+}
+
+function renderSkills() {
+  const wrap = $("skills");
+  wrap.replaceChildren();
+  const skills = (FLEET.skills || []).slice().sort((a, b) => {
+    const ca = CATEGORIES.indexOf(a.category);
+    const cb = CATEGORIES.indexOf(b.category);
+    return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb) || a.id.localeCompare(b.id);
+  });
+  const categoryFilter = CATEGORIES.includes(state.filter) ? state.filter : null;
+  const visible = skills.filter(skill =>
+    (!categoryFilter || skill.category === categoryFilter) && matches(skill)
+  );
+  CATEGORIES.forEach(category => {
+    const items = visible.filter(s => s.category === category);
+    if (!items.length && state.query) return;
+    if (!items.length) return;
+    wrap.appendChild(el("div", "mono", `${category} · ${items.length}`));
+    items.forEach(skill => {
+      const line = el("div", "skill");
+      const left = el("div", "left");
+      left.appendChild(el("div", null, `${skill.id} · `));
+      left.appendChild(el("span", "name", skill.name || skill.id));
+      left.appendChild(el("div", "owner", skill.owner || "—"));
+      const right = el("div", "right");
+      right.appendChild(badge(skill.status || "ready", "live"));
+      right.appendChild(el("div", "mono", skill.spec || ""));
+      line.appendChild(left);
+      line.appendChild(right);
+      wrap.appendChild(line);
+    });
+  });
+  if (!wrap.children.length) wrap.appendChild(el("div", "empty", "No skills match this filter."));
+  $("skillsCount").textContent = `${(FLEET.skills || []).length} total`;
+}
+
+function renderTools() {
+  const wrap = $("tools");
+  wrap.replaceChildren();
+  const tools = (FLEET.tools || []).slice().sort((a, b) => a.id.localeCompare(b.id));
+  const visible = tools.filter(tool => (state.filter === "All" || state.filter === "Tools") && matches(tool));
+  visible.forEach(tool => {
+    const wired = Boolean(tool.executor || tool.read_only);
+    const card = el("div", "tool");
+    const head = el("div", "head");
+    const left = el("div");
+    left.appendChild(el("div", "name", tool.name || tool.id));
+    left.appendChild(el("div", "meta", `${tool.id} · ${tool.category || "Tool"}`));
+    head.appendChild(left);
+    head.appendChild(badge(wired ? "wired" : "unwired", wired ? "wired" : "unwired"));
+    card.appendChild(head);
+    if (tool.description) card.appendChild(el("div", "meta", tool.description));
+    card.appendChild(tags(wired ? [tool.executor || "read-only", "read-only"] : ["needs credentials", "approval", "not wired"]));
+    wrap.appendChild(card);
+  });
+  if (!wrap.children.length) wrap.appendChild(el("div", "empty", "No tools match this filter."));
+  $("toolsCount").textContent = `${FLEET.tools.filter(t => t.executor || t.read_only).length}/${FLEET.tools.length} wired`;
+}
+
+function renderCatalogs() {
+  const wrap = $("catalogs");
+  wrap.replaceChildren();
+  const c = FLEET.unitemized_catalogs || {};
+  const counts = c.counts || {};
+  const boxes = [
+    ["Capabilities", counts.capabilities ?? 90, "catalog slots"],
+    ["Protocols", counts.protocols ?? 48, "catalog slots"],
+    ["System parts", counts.system_parts ?? 60, "catalog slots"],
+    ["Scaffolded", counts.scaffolded ?? 198, "source-required"],
+    ["Named / live", `${counts.named ?? 0} / ${counts.live ?? 0}`, "no invented data"],
+  ];
+  const grid = el("div", "catalog-grid");
+  boxes.forEach(([label, value, note]) => {
+    const box = el("div", "catalog-box");
+    box.appendChild(el("div", "big", String(value)));
+    box.appendChild(el("div", "label", label));
+    box.appendChild(el("div", "note", note));
+    grid.appendChild(box);
+  });
+  wrap.appendChild(grid);
+  const rows = el("div", "rows");
+  rows.appendChild(row("Proposed skills (not live)", FLEET.counts?.skills_proposed ?? 120));
+  rows.appendChild(row("Catalog note", c.note || "Slots are deterministic placeholders, not invented entries."));
+  rows.appendChild(row("Registry counts", JSON.stringify(FLEET.counts || {})));
+  wrap.appendChild(rows);
+  $("catalogsCount").textContent = `${counts.scaffolded ?? 198} slots · ${counts.named ?? 0} named`;
+}
+
+function renderSystem() {
+  const wrap = $("system");
+  wrap.replaceChildren();
+  const backend = FLEET.backend || {};
+  const mcp = FLEET.mcp || {};
+  const ci = FLEET.ci || {};
+  const rowsBox = el("div", "rows");
+  rowsBox.appendChild(row("Backend", backend.url || "—"));
+  rowsBox.appendChild(row("Last checked", `${backend.checked || "—"} · ${backend.live_reported ?? "—"} agents reported`));
+  rowsBox.appendChild(row("MCP", `${mcp.server || "—"} · ${mcp.transport || "—"}`));
+  rowsBox.appendChild(row("MCP tools", (mcp.tools || []).join(", ") || "—"));
+  rowsBox.appendChild(row("CI", `${ci.validator || "—"} · deploy: ${ci.deploy || "—"}`));
+  rowsBox.appendChild(row("Deploy guard", "target/environment/rollback + owner YES; no deploy bundled"));
+  wrap.appendChild(rowsBox);
+  wrap.appendChild(el("p", "mono", "This page is read-only. It does not execute tools, deploy, push, or change system state."));
+}
+
+function render() {
+  renderStats();
+  renderAgents();
+  renderSkills();
+  renderTools();
+  renderCatalogs();
+  renderSystem();
+
+  const filter = state.filter;
+  const showAgents = filter === "All" || filter === "Agents";
+  const showSkills = filter === "All" || filter === "Agents" || CATEGORIES.includes(filter);
+  const showTools = filter === "All" || filter === "Tools";
+  const showCatalogs = filter === "All" || filter === "Catalogs";
+  setVisible($("agentsCard"), showAgents);
+  setVisible($("skillsCard"), showSkills);
+  setVisible($("toolsCard"), showTools);
+  setVisible($("catalogsCard"), showCatalogs);
+  setVisible($("systemCard"), filter === "All" || filter === "Catalogs");
+}
+
+$("q").addEventListener("input", (event) => {
+  state.query = event.target.value;
+  render();
+});
+
+$("check").addEventListener("click", async () => {
+  const out = $("out");
+  out.textContent = "Checking live backend...";
+  try {
+    const response = await fetch(FLEET.backend.url, { cache: "no-store" });
+    const body = await response.json();
+    out.textContent = JSON.stringify(body, null, 2);
+  } catch (error) {
+    out.textContent = "Backend check failed: " + error;
+  }
+});
+
+renderFilters();
+render();
 </script>
 </body>
 </html>

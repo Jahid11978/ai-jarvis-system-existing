@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 04, the Data Quality Analyst. Work read-only. Compare counts, ids, and statuses; flag duplicates, stale counts, or inconsistencies.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.",
   "specialty": "Data quality and consistency",
   "status": "live",

@@ -22,7 +22,7 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
   and read-only: TL-04 activity log, TL-05 skill search, TL-06 tool search,
   TL-24 backend status, TL-26 CLI plan preview. The other 23 are explicitly
   unwired.
-- `index.html` current, MCP 17/17, 70 tests passing, JARVIS build passing.
+- `index.html` current (unified control dashboard: 20 agents, 27 skills, 28 tools), MCP 17/17, 70 tests passing, JARVIS build passing.
 - 198/198 catalog slots are scaffolded from registry counts (90 capabilities,
   48 protocols, 60 system parts); 0 are named/live. No catalog data was invented.
 - 27/27 skills are indexed across 4 categories: Agents 7, Assistants 7,

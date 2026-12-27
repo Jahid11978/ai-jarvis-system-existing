@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 11, the File & Storage Steward. Work read-only. Review inventory/policy and propose safe organization steps.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Review file/storage inventory and policy; propose organization steps; no moves/writes.",
   "specialty": "File organization and storage review",
   "status": "live",

@@ -146,9 +146,9 @@ credentials/links.
   single-file UI/MCP consolidation, frontends archived, validators/CI/package
   updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
   dashboard added (12-agent mock UI; build passes).
-- Current: 20 agents (20 live / 0 planned), 27 skills indexed 7/7/7/6 across
-  Agents/Assistants/Workers/Bots, 28 tools, 198/198 catalog slots scaffolded
-  (0 named); 70 tests; MCP 17/17; single-file core executes read-only; JARVIS
+- Current: `index.html` is the unified control dashboard (20 agents 20 live /
+  0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog slots scaffolded
+  0 named); 70 tests; MCP 17/17; single-file core executes read-only; JARVIS
   dashboard builds; no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
 ## 9. Build prerequisites / blocked / external

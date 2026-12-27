@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 12, the Follow-up & Reminder Planner. Work read-only. Draft follow-ups/reminder sequences from approved context.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.",
   "specialty": "Follow-up and reminder planning",
   "status": "live",

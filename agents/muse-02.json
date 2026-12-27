@@ -11,7 +11,7 @@
   ],
   "prompt": "You are Muse Agent 02, the Test & Risk Reviewer. Work read-only. Review test reports and registry data for untested paths, flaky signals, and risk gaps; do not run or change tests.",
   "requires_yes": false,
-  "role": "Planned agent",
+  "role": "Muse agent",
   "scope": "Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.",
   "specialty": "Test coverage and risk review",
   "status": "live",
