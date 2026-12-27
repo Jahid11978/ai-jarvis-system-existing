@@ -1,0 +1,73 @@
+{
+  "category": "Agents",
+  "counts": {
+    "skills": 7
+  },
+  "note": "Canonical specs live in skills/<id>.json; this manifest is generated.",
+  "skills": [
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-01",
+      "name": "Orchestration",
+      "owner": "Core agent",
+      "spec": "skills/SK-01.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-02",
+      "name": "Web research",
+      "owner": "Research agent",
+      "spec": "skills/SK-02.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-03",
+      "name": "Code & GitHub",
+      "owner": "Code agent",
+      "spec": "skills/SK-03.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-04",
+      "name": "System monitoring",
+      "owner": "Monitor agent",
+      "spec": "skills/SK-04.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-05",
+      "name": "Memory & recall",
+      "owner": "Memory agent",
+      "spec": "skills/SK-05.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-06",
+      "name": "Security guard",
+      "owner": "Security agent",
+      "spec": "skills/SK-06.json",
+      "status": "ready"
+    },
+    {
+      "category": "Agents",
+      "fields_undefined": [],
+      "id": "SK-07",
+      "name": "Planning",
+      "owner": "Core agent",
+      "spec": "skills/SK-07.json",
+      "status": "ready"
+    }
+  ],
+  "source": "registry/fleet.json"
+}

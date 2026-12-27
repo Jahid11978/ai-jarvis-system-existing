@@ -1,0 +1,280 @@
+{
+  "categories": [
+    {
+      "count": 7,
+      "name": "Agents",
+      "skills": [
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-01",
+          "name": "Orchestration",
+          "owner": "Core agent",
+          "spec": "skills/SK-01.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-02",
+          "name": "Web research",
+          "owner": "Research agent",
+          "spec": "skills/SK-02.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-03",
+          "name": "Code & GitHub",
+          "owner": "Code agent",
+          "spec": "skills/SK-03.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-04",
+          "name": "System monitoring",
+          "owner": "Monitor agent",
+          "spec": "skills/SK-04.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-05",
+          "name": "Memory & recall",
+          "owner": "Memory agent",
+          "spec": "skills/SK-05.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-06",
+          "name": "Security guard",
+          "owner": "Security agent",
+          "spec": "skills/SK-06.json",
+          "status": "ready"
+        },
+        {
+          "category": "Agents",
+          "fields_undefined": [],
+          "id": "SK-07",
+          "name": "Planning",
+          "owner": "Core agent",
+          "spec": "skills/SK-07.json",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "count": 7,
+      "name": "Assistants",
+      "skills": [
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-08",
+          "name": "Email",
+          "owner": "Inbox assistant",
+          "spec": "skills/SK-08.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-09",
+          "name": "Calendar",
+          "owner": "Schedule assistant",
+          "spec": "skills/SK-09.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-10",
+          "name": "Documents",
+          "owner": "Docs assistant",
+          "spec": "skills/SK-10.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-11",
+          "name": "Tasks",
+          "owner": "Tasks assistant",
+          "spec": "skills/SK-11.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-12",
+          "name": "Meetings",
+          "owner": "Meetings assistant",
+          "spec": "skills/SK-12.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-13",
+          "name": "Contacts",
+          "owner": "Contacts assistant",
+          "spec": "skills/SK-13.json",
+          "status": "ready"
+        },
+        {
+          "category": "Assistants",
+          "fields_undefined": [],
+          "id": "SK-14",
+          "name": "Notes",
+          "owner": "Notes assistant",
+          "spec": "skills/SK-14.json",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "count": 7,
+      "name": "Workers",
+      "skills": [
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-15",
+          "name": "Inbox triage",
+          "owner": "Triage worker",
+          "spec": "skills/SK-15.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-16",
+          "name": "File organization",
+          "owner": "Files worker",
+          "spec": "skills/SK-16.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-17",
+          "name": "Report generation",
+          "owner": "Reports worker",
+          "spec": "skills/SK-17.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-18",
+          "name": "Design batches",
+          "owner": "Design worker",
+          "spec": "skills/SK-18.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-19",
+          "name": "Data entry",
+          "owner": "Data worker",
+          "spec": "skills/SK-19.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-20",
+          "name": "Follow-ups",
+          "owner": "Follow-up worker",
+          "spec": "skills/SK-20.json",
+          "status": "ready"
+        },
+        {
+          "category": "Workers",
+          "fields_undefined": [],
+          "id": "SK-21",
+          "name": "Storage discovery",
+          "owner": "Storage worker",
+          "spec": "skills/SK-21.json",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "count": 6,
+      "name": "Bots",
+      "skills": [
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-22",
+          "name": "Voice bot",
+          "owner": "Voice bot",
+          "spec": "skills/SK-22.json",
+          "status": "ready"
+        },
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-23",
+          "name": "Chat bot",
+          "owner": "Chat bot",
+          "spec": "skills/SK-23.json",
+          "status": "ready"
+        },
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-24",
+          "name": "Reminder bot",
+          "owner": "Reminder bot",
+          "spec": "skills/SK-24.json",
+          "status": "ready"
+        },
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-25",
+          "name": "Notification bot",
+          "owner": "Alerts bot",
+          "spec": "skills/SK-25.json",
+          "status": "ready"
+        },
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-26",
+          "name": "GitHub bot",
+          "owner": "Repo bot",
+          "spec": "skills/SK-26.json",
+          "status": "ready"
+        },
+        {
+          "category": "Bots",
+          "fields_undefined": [],
+          "id": "SK-27",
+          "name": "Form bot",
+          "owner": "Forms bot",
+          "spec": "skills/SK-27.json",
+          "status": "ready"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "Agents": 7,
+    "Assistants": 7,
+    "Bots": 6,
+    "Workers": 7,
+    "skills": 27
+  },
+  "note": "Canonical specs live in skills/<id>.json; this manifest is generated.",
+  "source": "registry/fleet.json"
+}

@@ -4,10 +4,10 @@ Single source of truth: [`registry/fleet.json`](../registry/fleet.json)
 
 20 agents · 20 live · 0 planned · 27 skills · 28 tools
 
-- Live: Core, Research, Code, Monitor, Voice, Security, Memory
-- Planned: Muse Agent 01–13, with built specs; activation only after an explicit
-  Jahid YES
-- Skills and tools carry over from the AOM registry (55 records, all `ready`)
+- Live: Core, Research, Code, Monitor, Voice, Security, Memory, and Muse Agent 01–13.
+- Agent skills: 7 (`SK-01`–`SK-07`) in `agents/skills/index.json`.
+- Assistants: 7 skills in `assistants/index.json`; Workers: 7 in `workers/index.json`;
+  Bots: 6 in `bots/index.json`; all 27 are indexed in `collections/index.json`.
 
 Agent specs are generated into `agents/<id>.json` and `agents/index.json` by
 `python scripts/build_agents.py`. The registry is the source of truth; run

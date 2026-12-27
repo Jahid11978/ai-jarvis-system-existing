@@ -20,6 +20,7 @@ import build_agents  # noqa: E402
 import build_index  # noqa: E402
 import build_skills_tools  # noqa: E402
 import build_catalogs  # noqa: E402
+import build_collections  # noqa: E402
 
 FLEET = ROOT / "registry" / "fleet.json"
 INDEX = ROOT / "index.html"
@@ -87,6 +88,15 @@ def main(argv: list[str]) -> int:
         not catalog_errors,
     )
     for error in catalog_errors[:10]:
+        print(f"    - {error}")
+
+    collection_errors = build_collections.check(fleet)
+    report(
+        "collections",
+        f"{len(fleet.get('skills', []))}/27 skills across 4 categories",
+        not collection_errors,
+    )
+    for error in collection_errors[:10]:
         print(f"    - {error}")
 
     try:
