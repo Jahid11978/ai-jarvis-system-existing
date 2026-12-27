@@ -392,6 +392,8 @@ function renderCatalogs() {
   wrap.appendChild(grid);
   const rows = el("div", "rows");
   rows.appendChild(row("Proposed skills (not live)", FLEET.counts?.skills_proposed ?? 120));
+  const proposed = FLEET.proposed || {counts: {}};
+  rows.appendChild(row("Proposed slots", `${proposed.counts?.scaffolded ?? 0}/${proposed.counts?.total ?? 0} scaffolded · ${proposed.counts?.named ?? 0} named`));
   rows.appendChild(row("Catalog note", c.note || "Slots are deterministic placeholders, not invented entries."));
   rows.appendChild(row("Registry counts", JSON.stringify(FLEET.counts || {})));
   wrap.appendChild(rows);
@@ -471,6 +473,7 @@ def build(fleet: dict[str, Any]) -> str:
         "mcp": fleet["mcp"],
         "ci": fleet["ci"],
         "backend": fleet["backend"],
+        "proposed": (lambda path: json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"counts": {}})(ROOT / "proposed" / "index.json"),
     }
     return (
         TEMPLATE.replace("__DATA__", inline(data))

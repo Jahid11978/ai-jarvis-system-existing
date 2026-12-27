@@ -21,8 +21,10 @@ import build_index  # noqa: E402
 import build_skills_tools  # noqa: E402
 import build_catalogs  # noqa: E402
 import build_collections  # noqa: E402
+import build_proposed  # noqa: E402
 
 FLEET = ROOT / "registry" / "fleet.json"
+PROPOSED = ROOT / "registry" / "proposed.json"
 INDEX = ROOT / "index.html"
 JARVIS = ROOT / "jarvis"
 JARVIS_FILES = (
@@ -97,6 +99,16 @@ def main(argv: list[str]) -> int:
         not collection_errors,
     )
     for error in collection_errors[:10]:
+        print(f"    - {error}")
+
+    proposed_errors = build_proposed.check(load(PROPOSED))
+    proposed_source = load(PROPOSED)
+    report(
+        "proposed catalog",
+        f"{proposed_source.get('total_proposed_skills', 0)}/{proposed_source.get('total_proposed_skills', 0)} scaffolded, 0 named",
+        not proposed_errors,
+    )
+    for error in proposed_errors[:10]:
         print(f"    - {error}")
 
     try:

@@ -14,6 +14,7 @@ from build_agents import check as check_agent_build  # noqa: E402
 from build_skills_tools import check as check_skills_tools  # noqa: E402
 from build_catalogs import check as check_catalog_slots  # noqa: E402
 from build_collections import check as check_collections  # noqa: E402
+from build_proposed import check as check_proposed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
@@ -87,6 +88,7 @@ def main():
     errors += check_skills_tools(fleet)
     errors += check_catalog_slots(fleet)
     errors += check_collections(fleet)
+    errors += check_proposed(load(PROPOSED))
 
     check(counts.get("agents_listed") == len(agents), "counts.agents_listed does not match the agents array")
     check(counts.get("agents_live") == len(live), "counts.agents_live does not match the agents array")
@@ -162,6 +164,7 @@ def main():
         "skills-tools/index.json",
         "catalogs/index.json",
         "collections/index.json",
+        "proposed/index.json",
         "agents/skills/index.json",
         "assistants/index.json",
         "workers/index.json",
@@ -183,7 +186,7 @@ def main():
         "PASS: "
         f"{len(agents)} agents ({len(live)} live / {len(planned)} planned), "
         f"{len(skills)} skills, {len(tools)} tools, "
-        "index.html is current, agent/tool/catalog/collection specs current, registry.json and CI agree"
+        "index.html is current, agent/tool/catalog/collection/proposed specs current, registry.json and CI agree"
     )
     return 0
 

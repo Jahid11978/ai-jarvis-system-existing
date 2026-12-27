@@ -99,6 +99,8 @@ def check_release(root: Path = ROOT) -> list[str]:
         "scripts/build_skills_tools.py": root / "scripts" / "build_skills_tools.py",
         "scripts/build_catalogs.py": root / "scripts" / "build_catalogs.py",
         "scripts/build_collections.py": root / "scripts" / "build_collections.py",
+        "scripts/build_proposed.py": root / "scripts" / "build_proposed.py",
+        "proposed/index.json": root / "proposed" / "index.json",
         "collections/index.json": root / "collections" / "index.json",
         "assistants/index.json": root / "assistants" / "index.json",
         "workers/index.json": root / "workers" / "index.json",
