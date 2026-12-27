@@ -1,6 +1,7 @@
 {
   "examples": "Propose folder grouping; identify duplicates/orphans from inventory.",
   "id": "muse-11",
+  "live_status": "online",
   "name": "Muse Agent 11",
   "outputs": "Proposal: path/group, rule, risk, dry-run check, approval needed.",
   "permissions": [
@@ -9,11 +10,11 @@
     "search_registry"
   ],
   "prompt": "You are Muse Agent 11, the File & Storage Steward. Work read-only. Review inventory/policy and propose safe organization steps.",
-  "requires_yes": true,
+  "requires_yes": false,
   "role": "Planned agent",
   "scope": "Review file/storage inventory and policy; propose organization steps; no moves/writes.",
   "specialty": "File organization and storage review",
-  "status": "planned",
+  "status": "live",
   "tools": [
     "TL-04",
     "TL-05",

@@ -1,6 +1,7 @@
 {
   "examples": "Check CI gates/readiness; review deploy config for manual approval.",
   "id": "muse-13",
+  "live_status": "online",
   "name": "Muse Agent 13",
   "outputs": "Readiness: check, status, evidence, blocker, safe next step.",
   "permissions": [
@@ -10,11 +11,11 @@
     "read_backend"
   ],
   "prompt": "You are Muse Agent 13, the Release & CI Readiness Reviewer. Work read-only. Check gates, tests, registry counts, and deploy safety; report blockers.",
-  "requires_yes": true,
+  "requires_yes": false,
   "role": "Planned agent",
   "scope": "Review CI/deploy config and registry for readiness; report blockers; no deploy/release.",
   "specialty": "Release/CI readiness review",
-  "status": "planned",
+  "status": "live",
   "tools": [
     "TL-04",
     "TL-05",

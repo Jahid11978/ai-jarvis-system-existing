@@ -61,7 +61,7 @@ def main(argv: list[str]) -> int:
     skills = fleet.get("skills", [])
     tools = fleet.get("tools", [])
     counts = fleet.get("counts", {})
-    expected = (20, 7, 13, 27, 28)
+    expected = (20, 20, 0, 27, 28)
     actual = (
         len(agents),
         sum(1 for a in agents if a.get("status") == "live"),
@@ -72,7 +72,7 @@ def main(argv: list[str]) -> int:
     report("fleet counts", f"{actual[0]} agents ({actual[1]} live / {actual[2]} planned), {actual[3]} skills, {actual[4]} tools", actual == expected)
 
     spec_errors = build_agents.check(fleet)
-    report("agent specs", f"{len(agents)} generated specs (7 live / 13 planned)", not spec_errors)
+    report("agent specs", f"{len(agents)} generated specs ({actual[1]} live / {actual[2]} planned)", not spec_errors)
     for error in spec_errors:
         print(f"    - {error}")
 
@@ -136,7 +136,9 @@ def main(argv: list[str]) -> int:
         f"{catalogs.get('system_parts', '?')} system parts"
     )
     print(f"  proposed skills (not live): {counts.get('skills_proposed', '?')}")
-    print(f"  planned agents (need explicit YES): {counts.get('agents_planned', '?')}")
+    planned_now = counts.get("agents_planned", "?")
+    listed_now = counts.get("agents_listed", "?")
+    print(f"  planned agents: {planned_now}/{listed_now}" + (" (all live)" if planned_now == 0 else " (need explicit YES)"))
 
     print("== EXTERNAL / APPROVAL ==")
     print("  deploy: target/environment/rollback + owner YES; no deploy command bundled")

@@ -2,7 +2,7 @@
 
 Single source of truth: [`registry/fleet.json`](../registry/fleet.json)
 
-20 agents · 7 live · 13 planned · 27 skills · 28 tools
+20 agents · 20 live · 0 planned · 27 skills · 28 tools
 
 - Live: Core, Research, Code, Monitor, Voice, Security, Memory
 - Planned: Muse Agent 01–13, with built specs; activation only after an explicit

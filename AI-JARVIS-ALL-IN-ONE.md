@@ -34,7 +34,8 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
 
 ## 2. What the system contains
 
-- **Registry:** `registry/fleet.json` — 20 agents (7 live / 13 planned), 27 skills,
+- **Registry:** `registry/fleet.json` — 20 agents (20 live / 0 planned; Muse 01–13
+  activated 2026-12-26), 27 skills,
   28 tools. `registry/aom-source.json` is the 55-record source (27 + 28);
   55/55 skill/tool specs are generated (0/0 undefined), 5 tools are
   wired/read-only, and 23 are unwired. `registry/proposed.json` holds 120 proposed
@@ -145,8 +146,8 @@ credentials/links.
   single-file UI/MCP consolidation, frontends archived, validators/CI/package
   updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
   dashboard added (12-agent mock UI; build passes).
-- Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools, 198/198 catalog
-  slots scaffolded (0 named); 61 tests; MCP 17/17; single-file core executes
+- Current: 20 agents (20 live / 0 planned), 27 skills, 28 tools, 198/198 catalog
+  slots scaffolded (0 named); 66 tests; MCP 17/17; single-file core executes
   read-only; JARVIS dashboard builds; no deploy. Remaining build gaps are in
   `BUILD_GAPS.md`.
 
@@ -158,7 +159,7 @@ Local build prerequisites: Python 3.12+, Node 20.19+ / npm 9+, and git. Run
 
 Remaining build gaps: 55/55 skill/tool specs are generated (0/0 undefined) but
 23/28 tools are unwired; 198/198 catalog slots are scaffolded (0 named, 0 live);
-13/20 agents are planned; 120 proposed skills are not live.
+0/20 agents are planned (all 20 live); 120 proposed skills are not live.
 See `BUILD_GAPS.md` for the table. The local build is not blocked by these; they
 need source data or owner approval.
 

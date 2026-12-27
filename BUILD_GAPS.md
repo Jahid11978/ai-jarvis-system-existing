@@ -8,20 +8,21 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
 - `npm run build` — regenerate `index.html` and `agents/*.json` from the registry.
 - `npm run jarvis:build` — build the standalone JARVIS ULTIMATE dashboard
   (`jarvis/`; run `npm ci` or `npm install` inside `jarvis/` first).
-- `npm run verify` — registry/spec/page checks, MCP smoke, release gate, 51 tests,
+- `npm run verify` — registry/spec/page checks, MCP smoke, release gate, 66 tests,
   and a read-only core execution.
 - `npm run audit` — report the local build and remaining gaps (exit 0; `--strict`
   fails only on a local build failure).
 
 ## Built and passing
 
-- 20 agent specs: 7 live / 13 planned. The 13 Muse agents are built but remain
-  `planned`; activation requires an explicit Jahid YES.
+- 20 agent specs: 20 live / 0 planned. All 13 Muse agents are activated by
+  Jahid (2026-12-26) via `python scripts/activate_agents.py --all --yes`;
+  activation updates registry/generated artifacts, with no runtime execution bundled.
 - 55/55 skill/tool specs generated; 0/0 undefined fields. 5/28 tools are wired
   and read-only: TL-04 activity log, TL-05 skill search, TL-06 tool search,
   TL-24 backend status, TL-26 CLI plan preview. The other 23 are explicitly
   unwired.
-- `index.html` current, MCP 17/17, 61 tests passing, JARVIS build passing.
+- `index.html` current, MCP 17/17, 66 tests passing, JARVIS build passing.
 - 198/198 catalog slots are scaffolded from registry counts (90 capabilities,
   48 protocols, 60 system parts); 0 are named/live. No catalog data was invented.
 
@@ -33,7 +34,7 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
 | Wired tools | 5/28 wired (all read-only) | 23 integrations: credentials, scopes, approval policy, and safety tests |
 | Catalog slots | 198/198 slots scaffolded; 0 named, 0 live | Source names/details; do not invent here |
 | Proposed skills | 120 proposed, explicitly not live | Source catalog/detail work; remain unverified until promoted |
-| Planned agents | 13/20 planned, specs built | Explicit Jahid YES, final scope/runtime, and activation tests |
+| Planned agents | 0/20 planned; 20/20 live | Activation recorded; runtime execution still not bundled |
 | Deployment | Not deployed | Target/environment/rollback plan + owner YES |
 | GitHub/Supabase/Vercel | No auth/link/ownership confirmed | Credentials or project/ref/ownership details; never guessed |
 | Real model/tool execution | Core is read-only/local | Provider credentials and an approved execution policy |

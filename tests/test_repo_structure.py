@@ -18,6 +18,7 @@ class RepoStructureTests(unittest.TestCase):
             "scripts/build_agents.py",
             "scripts/build_skills_tools.py",
             "scripts/build_catalogs.py",
+            "scripts/activate_agents.py",
             "scripts/audit_build.py",
             "catalogs/index.json",
             "BUILD_GAPS.md",

@@ -24,8 +24,8 @@ class AgentSpecTests(unittest.TestCase):
         live = [agent for agent in self.agents if agent["status"] == "live"]
         planned = [agent for agent in self.agents if agent["status"] == "planned"]
         self.assertEqual(len(self.agents), 20)
-        self.assertEqual(len(live), 7)
-        self.assertEqual(len(planned), 13)
+        self.assertEqual(len(live), 20)
+        self.assertEqual(len(planned), 0)
         self.assertEqual(len(live) + len(planned), len(self.agents))
 
     def test_every_agent_has_a_complete_spec(self) -> None:
@@ -67,8 +67,8 @@ class AgentSpecTests(unittest.TestCase):
     def test_index_covers_every_agent(self) -> None:
         index = json.loads((ROOT / "agents" / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(index["counts"]["agents"], 20)
-        self.assertEqual(index["counts"]["live"], 7)
-        self.assertEqual(index["counts"]["planned"], 13)
+        self.assertEqual(index["counts"]["live"], 20)
+        self.assertEqual(index["counts"]["planned"], 0)
         self.assertEqual([item["id"] for item in index["agents"]], [agent["id"] for agent in self.agents])
 
 

@@ -60,111 +60,111 @@
       "file": "agents/muse-01.json",
       "id": "muse-01",
       "name": "Muse Agent 01",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-02.json",
       "id": "muse-02",
       "name": "Muse Agent 02",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-03.json",
       "id": "muse-03",
       "name": "Muse Agent 03",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-04.json",
       "id": "muse-04",
       "name": "Muse Agent 04",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-05.json",
       "id": "muse-05",
       "name": "Muse Agent 05",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-06.json",
       "id": "muse-06",
       "name": "Muse Agent 06",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-07.json",
       "id": "muse-07",
       "name": "Muse Agent 07",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-08.json",
       "id": "muse-08",
       "name": "Muse Agent 08",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-09.json",
       "id": "muse-09",
       "name": "Muse Agent 09",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-10.json",
       "id": "muse-10",
       "name": "Muse Agent 10",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-11.json",
       "id": "muse-11",
       "name": "Muse Agent 11",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-12.json",
       "id": "muse-12",
       "name": "Muse Agent 12",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     },
     {
       "file": "agents/muse-13.json",
       "id": "muse-13",
       "name": "Muse Agent 13",
-      "requires_yes": true,
+      "requires_yes": false,
       "role": "Planned agent",
-      "status": "planned"
+      "status": "live"
     }
   ],
   "counts": {
     "agents": 20,
-    "live": 7,
-    "planned": 13
+    "live": 20,
+    "planned": 0
   },
   "source": "registry/fleet.json"
 }

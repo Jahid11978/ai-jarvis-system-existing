@@ -8,8 +8,8 @@ standalone UI/demo, not the core fleet and not a production deployment.
 - Views: Dashboard, Chat, Agents, Memory, Terminal, Workflows, Knowledge, Settings.
 - Data is local/mock. The terminal and UI actions are illustrative; this app does
   not execute deploys, sends messages, or touch the core system.
-- The canonical core registry remains `registry/fleet.json` (20 agents: 7 live /
-  13 planned). This dashboard is an additional interface, not a replacement.
+- The canonical core registry remains `registry/fleet.json` (20 agents: 20 live /
+  0 planned). This dashboard is an additional interface, not a replacement.
 
 ## Run
 

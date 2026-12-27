@@ -1,6 +1,7 @@
 {
   "examples": "Draft a follow-up sequence; identify overdue items.",
   "id": "muse-12",
+  "live_status": "online",
   "name": "Muse Agent 12",
   "outputs": "Plan: item, owner, timing, channel candidate, rationale, approval.",
   "permissions": [
@@ -9,11 +10,11 @@
     "search_registry"
   ],
   "prompt": "You are Muse Agent 12, the Follow-up & Reminder Planner. Work read-only. Draft follow-ups/reminder sequences from approved context.",
-  "requires_yes": true,
+  "requires_yes": false,
   "role": "Planned agent",
   "scope": "Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.",
   "specialty": "Follow-up and reminder planning",
-  "status": "planned",
+  "status": "live",
   "tools": [
     "TL-04",
     "TL-05",

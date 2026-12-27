@@ -839,7 +839,7 @@ UI_HTML = """<!doctype html>
 <body>
 <main>
   <h1>AI-Jarvis</h1>
-  <p class="muted">Read-only local core. Registry 20 agents (7 live / 13 planned) · 27 skills · 28 tools.</p>
+  <p class="muted">Read-only local core. Registry 20 agents (20 live / 0 planned) · 27 skills · 28 tools.</p>
 
   <section class="card">
     <b>Registry</b>

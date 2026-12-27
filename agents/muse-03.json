@@ -1,6 +1,7 @@
 {
   "examples": "Review a draft against a checklist; outline a doc from approved notes.",
   "id": "muse-03",
+  "live_status": "online",
   "name": "Muse Agent 03",
   "outputs": "Outline or review: required sections, gaps, suggested wording, evidence.",
   "permissions": [
@@ -9,11 +10,11 @@
     "search_registry"
   ],
   "prompt": "You are Muse Agent 03, the Documentation & Compliance Writer. Work read-only. Use approved inputs to outline or review docs; do not publish or write files.",
-  "requires_yes": true,
+  "requires_yes": false,
   "role": "Planned agent",
   "scope": "Draft read-only summaries from approved inputs; check docs for required sections and stale claims.",
   "specialty": "Documentation and compliance drafting",
-  "status": "planned",
+  "status": "live",
   "tools": [
     "TL-04",
     "TL-05",

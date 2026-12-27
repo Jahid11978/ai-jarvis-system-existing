@@ -51,7 +51,7 @@ footer{margin-top:30px;color:#ffd98a}
   <p class="sub">My own PC system · Founder Jahid · Build by Jahid · Email hidden · Free forever · No payment · No card</p>
   <input id="q" placeholder="Search agents, skills, tools, counts, protocols...">
   <button id="check" type="button">Check live backend</button>
-  <pre id="out">Generated from registry/fleet.json (__UPDATED__). 20 agents (7 live, 13 planned), 27 skills, 28 tools. Press the button for a live backend read.</pre>
+  <pre id="out">Generated from registry/fleet.json (__UPDATED__). __TOTAL_AGENTS__ agents (__LIVE_AGENTS__ live, __PLANNED_AGENTS__ planned), 27 skills, 28 tools. Press the button for a live backend read.</pre>
   <div class="grid" id="grid"></div>
   <footer>Constitution: one human authority Jahid · explicit YES · fail-closed · report-only PC check</footer>
 </main>
@@ -117,7 +117,7 @@ function buildCards() {
   // All dynamic text is set with textContent; no HTML is parsed from data.
   grid.replaceChildren();
 
-  grid.appendChild(card("Agents — 7 live / 13 planned", agentRows()));
+  grid.appendChild(card("Agents — __LIVE_AGENTS__ live / __PLANNED_AGENTS__ planned", agentRows()));
   grid.appendChild(card("Skills — 27 live", listRows(FLEET.skills, true)));
   grid.appendChild(card("Tools — 28 ready", listRows(FLEET.tools, false)));
 
@@ -198,9 +198,14 @@ def build(fleet):
         "ci": fleet["ci"],
         "backend": fleet["backend"],
     }
+    live = sum(1 for agent in fleet.get("agents", []) if agent.get("status") == "live")
+    planned = len(fleet.get("agents", [])) - live
     return (
         TEMPLATE.replace("__DATA__", inline(data))
         .replace("__UPDATED__", fleet["updated"])
+        .replace("__TOTAL_AGENTS__", str(len(fleet.get("agents", []))))
+        .replace("__LIVE_AGENTS__", str(live))
+        .replace("__PLANNED_AGENTS__", str(planned))
     )
 
 

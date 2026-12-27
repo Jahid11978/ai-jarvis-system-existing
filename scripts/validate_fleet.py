@@ -25,8 +25,8 @@ PROPOSED = ROOT / "registry" / "proposed.json"
 
 EXPECTED = {
     "agents_total": 20,
-    "agents_live": 7,
-    "agents_planned": 13,
+    "agents_live": 20,
+    "agents_planned": 0,
     "skills": 27,
     "tools": 28,
 }
