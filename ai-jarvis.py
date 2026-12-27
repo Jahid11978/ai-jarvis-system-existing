@@ -813,6 +813,106 @@ def execute_plan(
     )
     return results, "executed"
 
+# ---------------------------------------------------------------- UI
+
+UI_HTML = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Jarvis</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 24px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; }
+  .muted { opacity: .7; }
+  .card { border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat { border: 1px solid rgba(128,128,128,.25); border-radius: 10px; padding: 10px; }
+  .stat b { display: block; font-size: 1.4rem; }
+  input, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); }
+  button { cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-word; background: rgba(128,128,128,.12); padding: 12px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI-Jarvis</h1>
+  <p class="muted">Read-only local core. Registry 20 agents (7 live / 13 planned) · 27 skills · 28 tools.</p>
+
+  <section class="card">
+    <b>Registry</b>
+    <div class="grid" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <b>Plan / run</b>
+    <form id="run-form">
+      <input id="goal" placeholder="goal, e.g. check registry" size="42">
+      <button type="submit">Plan</button>
+      <button type="submit" id="run">Run read-only</button>
+    </form>
+    <pre id="out">No output yet.</pre>
+  </section>
+
+  <section class="card">
+    <b>Audit</b>
+    <pre id="audit">Loading...</pre>
+  </section>
+</main>
+<script>
+const out = document.getElementById("out");
+const audit = document.getElementById("audit");
+const stats = document.getElementById("stats");
+
+async function json(url, options) {
+  const response = await fetch(url, options);
+  return { status: response.status, body: await response.json().catch(() => null) };
+}
+
+async function refresh() {
+  const status = await json("/status");
+  const counts = status.body?.counts || {};
+  stats.innerHTML = "";
+  for (const [label, value] of [
+    ["Agents", counts.agents_listed ?? "—"],
+    ["Live", counts.agents_live ?? "—"],
+    ["Planned", counts.agents_planned ?? "—"],
+    ["Skills", counts.skills_live ?? "—"],
+    ["Tools", counts.tools_ready ?? "—"],
+  ]) {
+    const el = document.createElement("div");
+    el.className = "stat";
+    el.innerHTML = `<b>${value}</b>${label}`;
+    stats.appendChild(el);
+  }
+
+  const auditResponse = await json("/audit?limit=5&verify=1");
+  audit.textContent = JSON.stringify(auditResponse.body, null, 2);
+}
+
+document.getElementById("run-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const goal = document.getElementById("goal").value.trim();
+  if (!goal) return;
+  const runButton = event.submitter?.id === "run";
+  const body = { goal, execute: runButton, yes: false };
+  const response = await json("/run", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  out.textContent = JSON.stringify(response.body, null, 2);
+  await refresh();
+});
+
+refresh();
+</script>
+</body>
+</html>
+"""
+
 # ---------------------------------------------------------------- API
 
 """Local HTTP API for the system (loopback only)."""
@@ -842,7 +942,18 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _send_html(self, code: int, html: str) -> None:
+        body = html.encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self) -> None:  # noqa: N802 - http.server API
+        if self.path in ("/", "/ui"):
+            self._send_html(200, UI_HTML)
+            return
         if self.path == "/status":
             self._send(
                 200,
@@ -956,6 +1067,133 @@ def serve(host: str = HOST, port: int = PORT) -> None:
     finally:
         server.server_close()
 
+
+# ---------------------------------------------------------------- MCP
+
+MCP_TOOLS = [
+    {"name": "fleet.list", "description": "List counts and every agent, skill, and tool."},
+    {"name": "fleet.get", "description": "Get one agent, skill, or tool by id."},
+    {"name": "backend.status", "description": "Read the live backend status endpoint."},
+    {"name": "registry.search", "description": "Search agents, skills, or tools."},
+    {"name": "activity.log", "description": "Read recent audit entries and verify the hash chain."},
+    {"name": "audit.verify", "description": "Verify the audit hash chain."},
+    {"name": "plan.preview", "description": "Build a plan without executing it."},
+]
+
+
+def _mcp_result(content):
+    return {"content": [{"type": "text", "text": json.dumps(content, indent=2)}]}
+
+
+def _mcp_error(request_id, code, message):
+    return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+def _mcp_call(name, arguments):
+    arguments = arguments or {}
+    if name == "fleet.list":
+        return _mcp_result(
+            {
+                "counts": FLEET["counts"],
+                "agents": [
+                    {k: a[k] for k in ("id", "name", "role", "status", "live_status", "requires_yes") if k in a}
+                    for a in FLEET["agents"]
+                ],
+                "skills": [
+                    {k: s[k] for k in ("id", "name", "category", "status") if k in s}
+                    for s in FLEET["skills"]
+                ],
+                "tools": [
+                    {k: t[k] for k in ("id", "name", "category", "status") if k in t}
+                    for t in FLEET["tools"]
+                ],
+            }
+        )
+    if name == "fleet.get":
+        wanted = arguments.get("id", "")
+        for collection in ("agents", "skills", "tools"):
+            for item in FLEET[collection]:
+                if item.get("id") == wanted:
+                    return _mcp_result(item)
+        return {"content": [{"type": "text", "text": f"No agent, skill, or tool with id '{wanted}'."}], "isError": True}
+    if name == "backend.status":
+        try:
+            request = urllib.request.Request(
+                "https://jahids-jarvis-api.mdjahid11978.workers.dev/status",
+                headers={"Accept": "application/json", "User-Agent": "jahid-fleet-mcp/1.0"},
+            )
+            with urllib.request.urlopen(request, timeout=10) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return _mcp_result({"ok": True, "status_code": response.status, "body": payload})
+        except Exception as exc:  # noqa: BLE001 - report, never crash the server
+            return {"content": [{"type": "text", "text": f"Backend check failed: {exc}"}], "isError": True}
+    if name == "registry.search":
+        return _mcp_result(EXECUTORS["registry_search"](load_fleet(), query=arguments.get("query", ""), collection=arguments.get("collection", "tools"), limit=arguments.get("limit", 20)))
+    if name == "activity.log":
+        return _mcp_result(EXECUTORS["activity_log"](load_fleet(), limit=arguments.get("limit", 20)))
+    if name == "audit.verify":
+        return _mcp_result(EXECUTORS["audit_verify"](load_fleet()))
+    if name == "plan.preview":
+        return _mcp_result(EXECUTORS["plan_preview"](load_fleet(), goal=arguments.get("goal", "")))
+    return {"content": [{"type": "text", "text": f"Unknown tool: {name}"}], "isError": True}
+
+
+def mcp_main() -> int:
+    """MCP stdio JSON-RPC 2.0 (read-only tools)."""
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            request = json.loads(line)
+        except json.JSONDecodeError:
+            print(json.dumps(_mcp_error(None, -32700, "Parse error")), flush=True)
+            continue
+        if not isinstance(request, dict) or "method" not in request:
+            print(json.dumps(_mcp_error(None, -32600, "Invalid Request")), flush=True)
+            continue
+        method = request["method"]
+        request_id = request.get("id")
+        params = request.get("params", {})
+        if params is None:
+            params = {}
+        if not isinstance(params, dict):
+            if "id" in request:
+                print(json.dumps(_mcp_error(request_id, -32600, "Invalid Request: params must be an object")), flush=True)
+            continue
+        if "id" not in request:
+            # Notifications get no response.
+            continue
+        try:
+            if method == "initialize":
+                response = {
+                    "jsonrpc": "2.0",
+                    "id": request_id,
+                    "result": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {"tools": {}},
+                        "serverInfo": {"name": "jahid-fleet", "version": "1.1.0"},
+                    },
+                }
+            elif method == "tools/list":
+                response = {"jsonrpc": "2.0", "id": request_id, "result": {"tools": MCP_TOOLS}}
+            elif method == "tools/call":
+                name = params.get("name")
+                arguments = params.get("arguments", {})
+                if not isinstance(name, str) or not name:
+                    response = _mcp_error(request_id, -32602, "Invalid Params: tools/call requires a string name")
+                elif not isinstance(arguments, dict):
+                    response = _mcp_error(request_id, -32602, "Invalid Params: arguments must be an object")
+                else:
+                    response = {"jsonrpc": "2.0", "id": request_id, "result": _mcp_call(name, arguments)}
+            else:
+                response = _mcp_error(request_id, -32601, f"Method not found: {method}")
+            print(json.dumps(response), flush=True)
+        except Exception as exc:  # noqa: BLE001 - contain one bad request
+            print(json.dumps(_mcp_error(request_id, -32603, f"Internal error: {exc}")), flush=True)
+    return 0
+
+
 # ---------------------------------------------------------------- CLI
 
 """Command line interface for the jahid11978 system."""
@@ -1006,6 +1244,7 @@ def _build_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--limit", type=int, default=20)
 
     sub.add_parser("serve", help="start the local HTTP API on 127.0.0.1:8765")
+    sub.add_parser("mcp", help="run MCP stdio JSON-RPC (read-only tools)")
     return parser
 
 
@@ -1025,10 +1264,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             f"{len(fleet['skills'])} skills, {len(fleet['tools'])} tools"
         )
         if args.live:
-            from .executors import backend_status
-
             try:
-                payload = backend_status()
+                payload = executors.backend_status()
                 print(f"backend: HTTP {payload['status_code']}, {payload['agents']} agents reported")
             except Exception as exc:  # noqa: BLE001
                 print(f"backend check failed: {exc}", file=sys.stderr)
@@ -1086,6 +1323,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.command == "serve":
         serve()
         return EXIT_OK
+
+    if args.command == "mcp":
+        return mcp_main()
 
     return EXIT_ERROR
 

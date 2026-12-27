@@ -94,11 +94,9 @@ def check_release(root: Path = ROOT) -> list[str]:
         "registry/fleet.json": root / "registry" / "fleet.json",
         "registry/aom-source.json": root / "registry" / "aom-source.json",
         "registry/proposed.json": root / "registry" / "proposed.json",
-        "mcp/fleet_server.py": root / "mcp" / "fleet_server.py",
-        "web/package.json": root / "web" / "package.json",
+        "ai-jarvis.py": root / "ai-jarvis.py",
         ".github/workflows/deploy.yml": root / ".github" / "workflows" / "deploy.yml",
         "AI-JARVIS-ALL-IN-ONE.md": root / "AI-JARVIS-ALL-IN-ONE.md",
-        "ai-jarvis.py": root / "ai-jarvis.py",
     }
     for label, path in paths.items():
         if not path.exists():
@@ -127,14 +125,10 @@ def check_release(root: Path = ROOT) -> list[str]:
     if proposed.get("total_proposed_skills") != 120 or proposed.get("categories") != 12:
         errors.append("proposed catalog must be 120 skills across 12 categories")
 
-    mcp_text = paths["mcp/fleet_server.py"].read_text(encoding="utf-8")
+    mcp_text = paths["ai-jarvis.py"].read_text(encoding="utf-8")
     for tool in fleet.get("mcp", {}).get("tools", []):
         if tool not in mcp_text:
-            errors.append(f"mcp/fleet_server.py does not expose {tool}")
-
-    web_pkg = json.loads(paths["web/package.json"].read_text(encoding="utf-8"))
-    if "vite build" not in web_pkg.get("scripts", {}).get("build", ""):
-        errors.append("web/package.json build script does not run vite build")
+            errors.append(f"ai-jarvis.py does not expose {tool}")
 
     deploy = paths[".github/workflows/deploy.yml"].read_text(encoding="utf-8")
     if "workflow_dispatch" not in deploy:

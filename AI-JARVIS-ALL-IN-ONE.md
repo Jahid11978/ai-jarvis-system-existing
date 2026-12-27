@@ -40,16 +40,18 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
   categories, explicitly not live.
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
   hash-changed audit, CLI, and loopback API.
-- **MCP:** `mcp/fleet_server.py` — read-only `fleet.list`, `fleet.get`,
-  `backend.status`, `registry.search`, `activity.log`, `audit.verify`,
-  `plan.preview`; smoke 17/17.
-- **Web:** `web/` — Vite + React + TypeScript dashboard; build/preview.
-- **DevTools:** `devtools/` — Vite + React + TypeScript console (Dashboard,
-  Registry, Audit, Plan, Run, Settings/theme, Local API Start/Stop).
-- **DevDesktop:** `devdesktop/` — Electron shell serving the built DevTools and
-  proxying `/api` to the loopback API; managed API start/stop and smoke test.
-- **Scripts/tests:** validators, release gate, MCP smoke, desktop smoke, unit tests,
-  CI. No deploy command is bundled.
+- **MCP:** merged into `ai-jarvis.py mcp` (read-only JSON-RPC; smoke 17/17).
+- **UI:** merged into `ai-jarvis.py serve` at `http://127.0.0.1:8765/` (registry stats, plan/run, audit).
+- **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
+  hash-changed audit, CLI, loopback API, UI and MCP.
+
+The old `web/`, `devtools/`, `devdesktop/`, and `mcp/` frontends are archived under
+`archive/duplicates/frontends/`; the single-file core is canonical.
+- **Scripts/tests:** validators, release gate, MCP smoke, unit tests, and a
+  read-only core execution; CI. No deploy command is bundled.
+
+The legacy `system/` package and the old `web/`, `devtools/`, `devdesktop/`, and
+`mcp/` frontends are archived; the single-file core is canonical.
 
 ## 3. Architecture
 
@@ -106,42 +108,40 @@ It exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`,
 The stdio JSON-RPC layer returns `-32700`/`-32600`/`-32602` for invalid/malformed
 requests and contains per-request errors; smoke is 17/17.
 
-## 6. DevTools / DevDesktop / web
+## 6. Built-in UI / MCP / single file
 
-- `devtools/` is the Vite/React/TS console with Dashboard, Registry, Audit, Plan,
-  Run, and Settings. Settings includes theme persistence and Local API
-  Start/Stop through the desktop bridge; the About/gate panel repeats the
-  read-only limit.
-- `devdesktop/` is an Electron shell that serves the built DevTools and proxies
-  `/api/*` to `127.0.0.1:8765`; it rewrites the upstream `Host`, strips browser
-  `Origin`/`Referer`, and starts/stops only the API it started.
-- `web/` is the static dashboard generated from `registry/fleet.json`.
-- Builds: `npm run devtools:build`, `npm run devdesktop:build`,
-  `npm run smoke:devtools`, `node scripts/web.mjs build`.
-- `npm run verify` runs the validators, MCP smoke, release gate, unit tests,
-  read-only system execution, desktop builds/smoke, and the web build.
+- `ai-jarvis.py serve` — loopback UI at `http://127.0.0.1:8765/` with registry
+  stats, plan/run, audit, and JSON endpoints.
+- `ai-jarvis.py mcp` — read-only JSON-RPC (stdio) exposing the same 17
+  `fleet.*`/`registry.*`/`activity.log`/`audit.verify`/`plan.preview` tools;
+  smoke is 17/17.
+- The old `web/`, `devtools/`, `devdesktop/`, and `mcp/` frontends are archived
+  under `archive/duplicates/frontends/`; the single-file core is canonical.
+
+Builds/verify: `python ai-jarvis.py ...`, MCP smoke, release gate, unit tests,
+and a read-only core execution. `npm run verify` runs the full local gate.
 
 ## 7. Deployment gate (not deployed)
 
-`DEPLOYMENT_CHECKLIST.md` and the manual `.github/workflows/deploy.yml` remain the
-gate (the checklist is archived at `archive/duplicates/docs/DEPLOYMENT_CHECKLIST.md`). Local pre-flight was checked on 2026-12-26: release policy, validator, MCP
-17/17, 44 tests, web/devtools/devdesktop builds, desktop smoke, read-only system
-run exit 0, deploy gate exit 2, audit verify ok, no forbidden files, and a backup
-at `audit/2026-12-26-backup.md`. Approval, deploy, verify-in-production, and
-rollback remain open and require the owner's explicit YES plus a target/
-environment/rollback. GitHub/Supabase/Vercel operations need credentials/links.
+The manual `.github/workflows/deploy.yml` remains the gate. Local pre-flight was
+checked on 2026-12-26: release policy, validator, MCP 17/17, 44 tests,
+single-file core execution exit 0, deploy gate exit 2, audit verify ok, no
+forbidden files, and a backup at `audit/2026-12-26-backup.md`. Approval, deploy,
+verify-in-production, and rollback remain open and require the owner's explicit
+YES plus a target/environment/rollback. GitHub/Supabase/Vercel operations need
+credentials/links.
 
 ## 8. Status / changes
 
 ## v3.3.0
 
-- v3.3.0 (2026-12-23): system core, audit, CLI/API, read-only executors, web,
-  MCP; registry consolidation.
+- v3.3.0 (2026-12-23): system core, audit, CLI/API, read-only executors,
+  web, MCP; registry consolidation.
 - Unreleased (2026-12-26): strict boolean gate, MCP malformed-request hardening,
-  DevTools/DevDesktop builds/smoke in verify/CI, docs/counts sync, deployment
-  pre-flight check, backup, and this single-file core consolidation.
+  single-file UI/MCP consolidation, frontends archived, validators/CI/package
+  updated, deployment pre-flight check, backup.
 - Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 44 tests;
-  MCP 17/17; desktop smoke PASS; web/devtools/devdesktop builds PASS; no deploy.
+  MCP 17/17; single-file core executes read-only; no deploy.
 
 ## 9. Blocked / external
 

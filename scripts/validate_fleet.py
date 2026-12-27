@@ -16,7 +16,7 @@ FLEET = ROOT / "registry" / "fleet.json"
 INDEX = ROOT / "index.html"
 REGISTRY = ROOT / "registry.json"
 CI = ROOT / ".github" / "workflows" / "ci.yml"
-MCP = ROOT / "mcp" / "fleet_server.py"
+MCP = ROOT / "ai-jarvis.py"
 AOM = ROOT / "registry" / "aom-source.json"
 PROPOSED = ROOT / "registry" / "proposed.json"
 
@@ -112,10 +112,9 @@ def main():
         check("scripts/release_policy.py" in ci_text, "CI does not run scripts/release_policy.py")
         check("unittest" in ci_text, "CI does not run the unit tests")
         check("deploy" in ci_text.lower(), "CI has no deploy guard note")
-        check("devdesktop:build" in ci_text, "CI does not build DevDesktop")
-        check("smoke:devtools" in ci_text, "CI does not smoke DevDesktop")
+        check("ai-jarvis.py" in ci_text, "CI does not run the single-file core")
 
-    check(MCP.exists(), "mcp/fleet_server.py is missing")
+    check(MCP.exists(), "ai-jarvis.py is missing")
     if MCP.exists():
         mcp_text = MCP.read_text(encoding="utf-8")
         for tool in fleet.get("mcp", {}).get("tools", []):
@@ -154,25 +153,6 @@ def main():
         "ai-jarvis.py",
     ):
         check((ROOT / required).exists(), f"{required} is missing")
-
-    web_dir = ROOT / "web"
-    check((ROOT / "scripts" / "sync_fleet.mjs").exists(), "scripts/sync_fleet.mjs is missing")
-    if (web_dir / "package.json").exists():
-        web_pkg = json.loads((web_dir / "package.json").read_text(encoding="utf-8"))
-        build_script = web_pkg.get("scripts", {}).get("build", "")
-        check("build" in web_pkg.get("scripts", {}), "web/package.json has no build script")
-        check("vite build" in build_script, "web build does not run vite build")
-        check((web_dir / "tsconfig.json").exists(), "web/tsconfig.json is missing")
-        check((web_dir / ".gitignore").exists(), "web/.gitignore is missing")
-        synced = web_dir / "src" / "fleet.json"
-        check(synced.exists(), "web/src/fleet.json is missing (run scripts/sync_fleet.mjs or npm run build)")
-        if synced.exists():
-            check(
-                synced.read_text(encoding="utf-8") == FLEET.read_text(encoding="utf-8"),
-                "web/src/fleet.json is stale (run scripts/sync_fleet.py)",
-            )
-    else:
-        errors.append("web/ (frontend) is missing")
 
     if errors:
         print("FAIL")
