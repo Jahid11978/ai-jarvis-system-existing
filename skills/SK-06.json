@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Review dependencies",
+    "Scan redacted patterns"
+  ],
+  "execution": "capability",
+  "id": "SK-06",
+  "inputs": [
+    "registry/audit",
+    "manifest"
+  ],
+  "name": "Security guard",
+  "outputs": [
+    "findings",
+    "severity",
+    "safe checks"
+  ],
+  "owner": "Security agent",
+  "permissions": [],
+  "purpose": "Review auth, secrets, input validation, permissions, and dependencies; redact secrets.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No secret values; evidence ids; no remediation.",
+  "wired": false
+}

@@ -1,0 +1,27 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Draft a follow-up",
+    "Find overdue items"
+  ],
+  "execution": "capability",
+  "id": "SK-20",
+  "inputs": [
+    "approved tasks",
+    "context",
+    "timing"
+  ],
+  "name": "Follow-ups",
+  "outputs": [
+    "follow-ups",
+    "timing",
+    "approval"
+  ],
+  "owner": "Follow-up worker",
+  "permissions": [],
+  "purpose": "Draft follow-ups/reminder sequences from approved context; no send/schedule.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No send/schedule; timing grounded; approval flagged.",
+  "wired": false
+}

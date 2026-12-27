@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Summarize a query with sources",
+    "List unsupported claims"
+  ],
+  "execution": "capability",
+  "id": "SK-02",
+  "inputs": [
+    "query",
+    "source constraints"
+  ],
+  "name": "Web research",
+  "outputs": [
+    "findings",
+    "citations",
+    "gaps"
+  ],
+  "owner": "Research agent",
+  "permissions": [],
+  "purpose": "Find, read, and summarize sources with citations; no fetching without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Claims cite sources/ids; no fetch/write; gaps explicit.",
+  "wired": false
+}

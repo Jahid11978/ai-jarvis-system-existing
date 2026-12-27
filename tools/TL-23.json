@@ -1,0 +1,28 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Generate variants",
+    "Review a batch"
+  ],
+  "execution": "not wired",
+  "id": "TL-23",
+  "inputs": [
+    "brief",
+    "style",
+    "constraints"
+  ],
+  "name": "Design generator",
+  "outputs": [
+    "variants",
+    "rationale"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Generate design variants.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No publish; brief/constraints; external/approval.",
+  "wired": false
+}

@@ -96,6 +96,8 @@ def check_release(root: Path = ROOT) -> list[str]:
         "registry/proposed.json": root / "registry" / "proposed.json",
         "ai-jarvis.py": root / "ai-jarvis.py",
         "scripts/build_agents.py": root / "scripts" / "build_agents.py",
+        "scripts/build_skills_tools.py": root / "scripts" / "build_skills_tools.py",
+        "skills-tools/index.json": root / "skills-tools" / "index.json",
         "scripts/audit_build.py": root / "scripts" / "audit_build.py",
         "BUILD_GAPS.md": root / "BUILD_GAPS.md",
         "agents/index.json": root / "agents" / "index.json",

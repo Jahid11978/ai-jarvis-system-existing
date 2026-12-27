@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Plan a task",
+    "Identify dependencies"
+  ],
+  "execution": "capability",
+  "id": "SK-07",
+  "inputs": [
+    "goal",
+    "constraints"
+  ],
+  "name": "Planning",
+  "outputs": [
+    "plan",
+    "steps",
+    "risks"
+  ],
+  "owner": "Core agent",
+  "permissions": [],
+  "purpose": "Decompose goals into ordered steps, priorities, estimates, and review points.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Every step has owner/tool or is blocked; YES requirement explicit.",
+  "wired": false
+}

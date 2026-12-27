@@ -1,0 +1,27 @@
+{
+  "category": "Core",
+  "examples": [
+    "Transcribe a short clip",
+    "Report confidence"
+  ],
+  "execution": "not wired",
+  "id": "TL-02",
+  "inputs": [
+    "audio",
+    "language"
+  ],
+  "name": "Voice input",
+  "outputs": [
+    "transcript",
+    "confidence"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Capture/convert voice input to text.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No audio send; privacy/retention policy; external hardware.",
+  "wired": false
+}

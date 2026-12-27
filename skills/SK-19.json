@@ -1,0 +1,27 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Validate a CSV",
+    "Correct a record"
+  ],
+  "execution": "capability",
+  "id": "SK-19",
+  "inputs": [
+    "source data",
+    "schema",
+    "rules"
+  ],
+  "name": "Data entry",
+  "outputs": [
+    "records",
+    "errors",
+    "validation"
+  ],
+  "owner": "Data worker",
+  "permissions": [],
+  "purpose": "Transcribe/validate/enter data from approved sources; no external writes without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No external write; schema/errors explicit; approval flagged.",
+  "wired": false
+}

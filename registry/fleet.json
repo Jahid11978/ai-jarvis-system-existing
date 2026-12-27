@@ -533,14 +533,8 @@
       "category": "Agents",
       "owner": "Core agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-01.json"
     },
     {
       "id": "SK-02",
@@ -548,14 +542,8 @@
       "category": "Agents",
       "owner": "Research agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-02.json"
     },
     {
       "id": "SK-03",
@@ -563,14 +551,8 @@
       "category": "Agents",
       "owner": "Code agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-03.json"
     },
     {
       "id": "SK-04",
@@ -578,14 +560,8 @@
       "category": "Agents",
       "owner": "Monitor agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-04.json"
     },
     {
       "id": "SK-05",
@@ -593,14 +569,8 @@
       "category": "Agents",
       "owner": "Memory agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-05.json"
     },
     {
       "id": "SK-06",
@@ -608,14 +578,8 @@
       "category": "Agents",
       "owner": "Security agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-06.json"
     },
     {
       "id": "SK-07",
@@ -623,14 +587,8 @@
       "category": "Agents",
       "owner": "Core agent",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-07.json"
     },
     {
       "id": "SK-08",
@@ -638,14 +596,8 @@
       "category": "Assistants",
       "owner": "Inbox assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-08.json"
     },
     {
       "id": "SK-09",
@@ -653,14 +605,8 @@
       "category": "Assistants",
       "owner": "Schedule assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-09.json"
     },
     {
       "id": "SK-10",
@@ -668,14 +614,8 @@
       "category": "Assistants",
       "owner": "Docs assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-10.json"
     },
     {
       "id": "SK-11",
@@ -683,14 +623,8 @@
       "category": "Assistants",
       "owner": "Tasks assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-11.json"
     },
     {
       "id": "SK-12",
@@ -698,14 +632,8 @@
       "category": "Assistants",
       "owner": "Meetings assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-12.json"
     },
     {
       "id": "SK-13",
@@ -713,14 +641,8 @@
       "category": "Assistants",
       "owner": "Contacts assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-13.json"
     },
     {
       "id": "SK-14",
@@ -728,14 +650,8 @@
       "category": "Assistants",
       "owner": "Notes assistant",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-14.json"
     },
     {
       "id": "SK-15",
@@ -743,14 +659,8 @@
       "category": "Workers",
       "owner": "Triage worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-15.json"
     },
     {
       "id": "SK-16",
@@ -758,14 +668,8 @@
       "category": "Workers",
       "owner": "Files worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-16.json"
     },
     {
       "id": "SK-17",
@@ -773,14 +677,8 @@
       "category": "Workers",
       "owner": "Reports worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-17.json"
     },
     {
       "id": "SK-18",
@@ -788,14 +686,8 @@
       "category": "Workers",
       "owner": "Design worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-18.json"
     },
     {
       "id": "SK-19",
@@ -803,14 +695,8 @@
       "category": "Workers",
       "owner": "Data worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-19.json"
     },
     {
       "id": "SK-20",
@@ -818,14 +704,8 @@
       "category": "Workers",
       "owner": "Follow-up worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-20.json"
     },
     {
       "id": "SK-21",
@@ -833,14 +713,8 @@
       "category": "Workers",
       "owner": "Storage worker",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-21.json"
     },
     {
       "id": "SK-22",
@@ -848,14 +722,8 @@
       "category": "Bots",
       "owner": "Voice bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-22.json"
     },
     {
       "id": "SK-23",
@@ -863,14 +731,8 @@
       "category": "Bots",
       "owner": "Chat bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-23.json"
     },
     {
       "id": "SK-24",
@@ -878,14 +740,8 @@
       "category": "Bots",
       "owner": "Reminder bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-24.json"
     },
     {
       "id": "SK-25",
@@ -893,14 +749,8 @@
       "category": "Bots",
       "owner": "Alerts bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-25.json"
     },
     {
       "id": "SK-26",
@@ -908,14 +758,8 @@
       "category": "Bots",
       "owner": "Repo bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-26.json"
     },
     {
       "id": "SK-27",
@@ -923,14 +767,8 @@
       "category": "Bots",
       "owner": "Forms bot",
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "skills/SK-27.json"
     }
   ],
   "tools": [
@@ -940,14 +778,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-01.json"
     },
     {
       "id": "TL-02",
@@ -955,14 +787,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-02.json"
     },
     {
       "id": "TL-03",
@@ -970,14 +796,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-03.json"
     },
     {
       "id": "TL-04",
@@ -987,14 +807,8 @@
       "status": "ready",
       "executor": "activity_log",
       "read_only": true,
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-04.json"
     },
     {
       "id": "TL-05",
@@ -1004,14 +818,8 @@
       "status": "ready",
       "executor": "registry_search",
       "read_only": true,
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-05.json"
     },
     {
       "id": "TL-06",
@@ -1021,14 +829,8 @@
       "status": "ready",
       "executor": "registry_search",
       "read_only": true,
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-06.json"
     },
     {
       "id": "TL-07",
@@ -1036,14 +838,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-07.json"
     },
     {
       "id": "TL-08",
@@ -1051,14 +847,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-08.json"
     },
     {
       "id": "TL-09",
@@ -1066,14 +856,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-09.json"
     },
     {
       "id": "TL-10",
@@ -1081,14 +865,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-10.json"
     },
     {
       "id": "TL-11",
@@ -1096,14 +874,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-11.json"
     },
     {
       "id": "TL-12",
@@ -1111,14 +883,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-12.json"
     },
     {
       "id": "TL-13",
@@ -1126,14 +892,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-13.json"
     },
     {
       "id": "TL-14",
@@ -1141,14 +901,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-14.json"
     },
     {
       "id": "TL-15",
@@ -1156,14 +910,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-15.json"
     },
     {
       "id": "TL-16",
@@ -1171,14 +919,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-16.json"
     },
     {
       "id": "TL-17",
@@ -1186,14 +928,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-17.json"
     },
     {
       "id": "TL-18",
@@ -1201,14 +937,8 @@
       "category": "Communication",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-18.json"
     },
     {
       "id": "TL-19",
@@ -1216,14 +946,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-19.json"
     },
     {
       "id": "TL-20",
@@ -1231,14 +955,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-20.json"
     },
     {
       "id": "TL-21",
@@ -1246,14 +964,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-21.json"
     },
     {
       "id": "TL-22",
@@ -1261,14 +973,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-22.json"
     },
     {
       "id": "TL-23",
@@ -1276,14 +982,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-23.json"
     },
     {
       "id": "TL-24",
@@ -1293,14 +993,8 @@
       "status": "ready",
       "executor": "backend.status",
       "read_only": true,
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-24.json"
     },
     {
       "id": "TL-25",
@@ -1308,14 +1002,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-25.json"
     },
     {
       "id": "TL-26",
@@ -1325,14 +1013,8 @@
       "status": "ready",
       "executor": "plan_preview",
       "read_only": true,
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-26.json"
     },
     {
       "id": "TL-27",
@@ -1340,14 +1022,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-27.json"
     },
     {
       "id": "TL-28",
@@ -1355,14 +1031,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
-      "fields_undefined": [
-        "inputs",
-        "outputs",
-        "validation",
-        "reliability",
-        "examples",
-        "usage_history"
-      ]
+      "fields_undefined": [],
+      "spec": "tools/TL-28.json"
     }
   ],
   "counts": {

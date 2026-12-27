@@ -35,10 +35,10 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
 ## 2. What the system contains
 
 - **Registry:** `registry/fleet.json` — 20 agents (7 live / 13 planned), 27 skills,
-  28 tools. `registry/aom-source.json` is the 55-record source (27 + 28); 5 tools
-  are wired/read-only. Spec fields for the 55 records are still marked undefined
-  (see `BUILD_GAPS.md`). `registry/proposed.json` holds 120 proposed skills across
-  12 categories, explicitly not live.
+  28 tools. `registry/aom-source.json` is the 55-record source (27 + 28);
+  55/55 skill/tool specs are generated (0/0 undefined), 5 tools are
+  wired/read-only, and 23 are unwired. `registry/proposed.json` holds 120 proposed
+  skills across 12 categories, explicitly not live.
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
   hash-changed audit, CLI, and loopback API.
 - **JARVIS ULTIMATE dashboard:** `jarvis/` — standalone React/Vite 12-agent demo
@@ -145,7 +145,7 @@ credentials/links.
   single-file UI/MCP consolidation, frontends archived, validators/CI/package
   updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
   dashboard added (12-agent mock UI; build passes).
-- Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 51 tests;
+- Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 57 tests;
   MCP 17/17; single-file core executes read-only; JARVIS dashboard builds;
   no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
@@ -155,9 +155,9 @@ Local build prerequisites: Python 3.12+, Node 20.19+ / npm 9+, and git. Run
 `npm run build` for generated artifacts, `npm run audit` for the local/gap report,
 `npm run verify` for the full gate, and `npm run jarvis:build` for the dashboard.
 
-Remaining build gaps: 27/27 skills and 28/28 tools still have undefined spec
-fields; 90 capabilities / 48 protocols / 60 system parts are counts only; 23/28
-tools are unwired; 13/20 agents are planned; 120 proposed skills are not live.
+Remaining build gaps: 55/55 skill/tool specs are generated (0/0 undefined), but
+23/28 tools are unwired; 90 capabilities / 48 protocols / 60 system parts are
+counts only; 13/20 agents are planned; 120 proposed skills are not live.
 See `BUILD_GAPS.md` for the table. The local build is not blocked by these; they
 need source data or owner approval.
 

@@ -1,0 +1,26 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Find duplicates",
+    "Map storage"
+  ],
+  "execution": "capability",
+  "id": "SK-21",
+  "inputs": [
+    "storage inventory",
+    "policy"
+  ],
+  "name": "Storage discovery",
+  "outputs": [
+    "inventory",
+    "duplicates",
+    "orphans"
+  ],
+  "owner": "Storage worker",
+  "permissions": [],
+  "purpose": "Inventory storage and flag duplicates/orphans; no changes.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only; no changes; counts/ids explicit.",
+  "wired": false
+}

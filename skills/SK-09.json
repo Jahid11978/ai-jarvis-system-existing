@@ -1,0 +1,26 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Propose a meeting time",
+    "Check conflicts"
+  ],
+  "execution": "capability",
+  "id": "SK-09",
+  "inputs": [
+    "approved schedule",
+    "constraints"
+  ],
+  "name": "Calendar",
+  "outputs": [
+    "options",
+    "conflicts",
+    "proposal"
+  ],
+  "owner": "Schedule assistant",
+  "permissions": [],
+  "purpose": "Read/propose calendar availability and events; no booking without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No booking/write; conflicts explicit; approval flagged.",
+  "wired": false
+}

@@ -1,0 +1,26 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Triage a message",
+    "Draft a response"
+  ],
+  "execution": "capability",
+  "id": "SK-15",
+  "inputs": [
+    "approved inbox",
+    "policy"
+  ],
+  "name": "Inbox triage",
+  "outputs": [
+    "labels",
+    "priority",
+    "drafts"
+  ],
+  "owner": "Triage worker",
+  "permissions": [],
+  "purpose": "Classify/prioritize inbox items and draft replies; no send.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No send; priority justified; missing info explicit.",
+  "wired": false
+}

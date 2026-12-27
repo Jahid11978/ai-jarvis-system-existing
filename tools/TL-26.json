@@ -1,0 +1,30 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Preview a goal",
+    "Identify blocked steps"
+  ],
+  "execution": "plan_preview",
+  "id": "TL-26",
+  "inputs": [
+    "goal",
+    "options"
+  ],
+  "name": "CLI",
+  "outputs": [
+    "plan",
+    "steps",
+    "risks"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "search_registry",
+    "read_audit"
+  ],
+  "purpose": "Preview plans through the CLI executor.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only plan preview; no execution; missing executor blocked.",
+  "wired": true
+}

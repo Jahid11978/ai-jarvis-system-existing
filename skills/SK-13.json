@@ -1,0 +1,26 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Find a contact",
+    "Review metadata"
+  ],
+  "execution": "capability",
+  "id": "SK-13",
+  "inputs": [
+    "approved contact data",
+    "query"
+  ],
+  "name": "Contacts",
+  "outputs": [
+    "matches",
+    "details",
+    "redaction"
+  ],
+  "owner": "Contacts assistant",
+  "permissions": [],
+  "purpose": "Look up/manage contact metadata from approved sources; no sharing without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No secrets/personal data leakage; no sharing; approval flagged.",
+  "wired": false
+}

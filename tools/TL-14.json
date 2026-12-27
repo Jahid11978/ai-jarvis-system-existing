@@ -1,0 +1,28 @@
+{
+  "category": "Communication",
+  "examples": [
+    "Propose a time",
+    "Book after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-14",
+  "inputs": [
+    "calendar",
+    "time",
+    "attendees"
+  ],
+  "name": "Calendar booking",
+  "outputs": [
+    "booking/proposal",
+    "status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Book/propose calendar events.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No booking without approval; conflicts; external.",
+  "wired": false
+}

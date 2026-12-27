@@ -1,0 +1,29 @@
+{
+  "category": "Data",
+  "examples": [
+    "Read an allowlisted file",
+    "Reject a secret path"
+  ],
+  "execution": "not wired",
+  "id": "TL-11",
+  "inputs": [
+    "path",
+    "allowlist"
+  ],
+  "name": "File reader",
+  "outputs": [
+    "text",
+    "metadata",
+    "errors"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "read_audit"
+  ],
+  "purpose": "Read approved files.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only/allowlist; no secrets; no write.",
+  "wired": false
+}

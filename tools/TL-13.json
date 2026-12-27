@@ -1,0 +1,28 @@
+{
+  "category": "Communication",
+  "examples": [
+    "Draft a reply",
+    "Send after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-13",
+  "inputs": [
+    "account",
+    "message",
+    "thread"
+  ],
+  "name": "Email send/receive",
+  "outputs": [
+    "sent/received",
+    "status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Send/receive email.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No send without approval; secrets/privacy; external.",
+  "wired": false
+}

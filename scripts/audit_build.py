@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_agents  # noqa: E402
 import build_index  # noqa: E402
+import build_skills_tools  # noqa: E402
 
 FLEET = ROOT / "registry" / "fleet.json"
 INDEX = ROOT / "index.html"
@@ -98,6 +99,15 @@ def main(argv: list[str]) -> int:
         f"{len(wired)}/{len(tools)} tools wired (all read-only)" if not unsafe_wired else f"unsafe wired tools: {unsafe_wired}",
         not unsafe_wired,
     )
+
+    spec_errors = build_skills_tools.check(fleet)
+    report(
+        "skills/tools specs",
+        f"{len(skills) + len(tools)}/55 specs generated, 5 wired tools",
+        not spec_errors,
+    )
+    for error in spec_errors:
+        print(f"    - {error}")
 
     undefined_skills = sum(1 for s in skills if s.get("fields_undefined"))
     undefined_tools = sum(1 for t in tools if t.get("fields_undefined"))

@@ -1,0 +1,28 @@
+{
+  "category": "Communication",
+  "examples": [
+    "Draft a reminder",
+    "Schedule after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-17",
+  "inputs": [
+    "task",
+    "due",
+    "channel"
+  ],
+  "name": "Reminders",
+  "outputs": [
+    "reminder",
+    "status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Create/schedule reminders.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No schedule without approval; timezone/privacy; external.",
+  "wired": false
+}

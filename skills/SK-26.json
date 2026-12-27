@@ -1,0 +1,26 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Review an issue",
+    "Propose a PR action"
+  ],
+  "execution": "capability",
+  "id": "SK-26",
+  "inputs": [
+    "approved repo context",
+    "query"
+  ],
+  "name": "GitHub bot",
+  "outputs": [
+    "findings",
+    "proposals",
+    "risks"
+  ],
+  "owner": "Repo bot",
+  "permissions": [],
+  "purpose": "Read repo/issues/PRs and propose actions; no push/merge without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No write/push/merge; evidence ids; approval flagged.",
+  "wired": false
+}

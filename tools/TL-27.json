@@ -1,0 +1,27 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Create a client",
+    "List methods"
+  ],
+  "execution": "not wired",
+  "id": "TL-27",
+  "inputs": [
+    "api",
+    "client"
+  ],
+  "name": "SDK",
+  "outputs": [
+    "client",
+    "docs"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Expose an SDK/integration surface.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "Read-only/approved; no secrets; external.",
+  "wired": false
+}

@@ -1,0 +1,28 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Preview a schedule",
+    "Schedule after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-19",
+  "inputs": [
+    "job",
+    "cron",
+    "constraints"
+  ],
+  "name": "Scheduler",
+  "outputs": [
+    "schedule",
+    "conflicts"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Schedule/plan jobs.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No schedule without approval; idempotency; external.",
+  "wired": false
+}

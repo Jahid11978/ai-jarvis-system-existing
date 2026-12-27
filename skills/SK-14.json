@@ -1,0 +1,26 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Search notes",
+    "Group notes"
+  ],
+  "execution": "capability",
+  "id": "SK-14",
+  "inputs": [
+    "approved notes",
+    "query"
+  ],
+  "name": "Notes",
+  "outputs": [
+    "notes",
+    "tags",
+    "search results"
+  ],
+  "owner": "Notes assistant",
+  "permissions": [],
+  "purpose": "Capture/organize/search notes from approved inputs; no secrets.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No secrets/personal data; evidence; no write.",
+  "wired": false
+}

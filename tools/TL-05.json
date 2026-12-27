@@ -1,0 +1,30 @@
+{
+  "category": "Core",
+  "examples": [
+    "Find a skill",
+    "Limit results"
+  ],
+  "execution": "registry_search",
+  "id": "TL-05",
+  "inputs": [
+    "query",
+    "collection",
+    "limit"
+  ],
+  "name": "Skill search",
+  "outputs": [
+    "matches",
+    "total"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "search_registry",
+    "read_audit"
+  ],
+  "purpose": "Search skills by text/collection.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only registry search; invalid collection fails closed.",
+  "wired": true
+}

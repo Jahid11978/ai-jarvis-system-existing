@@ -17,16 +17,17 @@ Last audited: 2026-12-26 (local). `npm run audit` re-runs the read-only check.
 
 - 20 agent specs: 7 live / 13 planned. The 13 Muse agents are built but remain
   `planned`; activation requires an explicit Jahid YES.
-- 27 skills / 28 tools in the registry; 5 tools are wired and read-only:
-  TL-04 activity log, TL-05 skill search, TL-06 tool search, TL-24 backend status,
-  TL-26 CLI plan preview.
-- `index.html` current, MCP 17/17, 51 tests passing, JARVIS build passing.
+- 55/55 skill/tool specs generated; 0/0 undefined fields. 5/28 tools are wired
+  and read-only: TL-04 activity log, TL-05 skill search, TL-06 tool search,
+  TL-24 backend status, TL-26 CLI plan preview. The other 23 are explicitly
+  unwired.
+- `index.html` current, MCP 17/17, 57 tests passing, JARVIS build passing.
 
 ## Gaps / what is still needed
 
 | Item | Current state | What is needed |
 |---|---|---|
-| Skill/tool specs | 27/27 skills and 28/28 tools still have `fields_undefined` | Approved inputs, outputs, validation, reliability, examples, usage history per record |
+| Skill/tool specs | 55/55 specs generated; 0/0 undefined | 23/28 tools still unwired; integrations, credentials, scopes, and approval |
 | Wired tools | 5/28 wired (all read-only) | 23 integrations: credentials, scopes, approval policy, and safety tests |
 | Unitemized catalogs | 90 capabilities / 48 protocols / 60 system parts are counts only | Itemized source data; not invented here |
 | Proposed skills | 120 proposed, explicitly not live | Source catalog/detail work; remain unverified until promoted |

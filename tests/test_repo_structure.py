@@ -16,6 +16,7 @@ class RepoStructureTests(unittest.TestCase):
             "scripts/validate_fleet.py",
             "scripts/smoke_mcp.py",
             "scripts/build_agents.py",
+            "scripts/build_skills_tools.py",
             "scripts/audit_build.py",
             "BUILD_GAPS.md",
             "agents/index.json",

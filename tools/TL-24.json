@@ -1,0 +1,29 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Check status",
+    "Compare counts"
+  ],
+  "execution": "backend.status",
+  "id": "TL-24",
+  "inputs": [
+    "endpoint",
+    "timeout"
+  ],
+  "name": "Backend API bridge",
+  "outputs": [
+    "status",
+    "counts",
+    "drift"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_backend",
+    "read_audit"
+  ],
+  "purpose": "Check backend status.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only status; no restart/write; drift explicit.",
+  "wired": true
+}

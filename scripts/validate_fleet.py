@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import build  # noqa: E402
 from build_agents import check as check_agent_build  # noqa: E402
+from build_skills_tools import check as check_skills_tools  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
@@ -29,7 +30,6 @@ EXPECTED = {
     "tools": 28,
 }
 LIVE_STATES = {"working", "online", "idle"}
-UNDEFINED_FIELDS = {"inputs", "outputs", "validation", "reliability", "examples", "usage_history"}
 
 
 def load(path):
@@ -81,8 +81,8 @@ def main():
     for collection, label in ((skills, "skill"), (tools, "tool")):
         for item in collection:
             check(item.get("status") == "ready", f"{label} {item.get('id')}: status is not ready")
-            missing = UNDEFINED_FIELDS - set(item.get("fields_undefined") or [])
-            check(not missing, f"{label} {item.get('id')}: fields_undefined missing {sorted(missing)}")
+
+    errors += check_skills_tools(fleet)
 
     check(counts.get("agents_listed") == len(agents), "counts.agents_listed does not match the agents array")
     check(counts.get("agents_live") == len(live), "counts.agents_live does not match the agents array")
@@ -152,6 +152,8 @@ def main():
         "scripts/release_policy.py",
         "scripts/smoke_mcp.py",
         "scripts/build_agents.py",
+        "scripts/build_skills_tools.py",
+        "skills-tools/index.json",
         "agents/index.json",
         ".github/workflows/deploy.yml",
         "AI-JARVIS-ALL-IN-ONE.md",
@@ -169,7 +171,7 @@ def main():
         "PASS: "
         f"{len(agents)} agents ({len(live)} live / {len(planned)} planned), "
         f"{len(skills)} skills, {len(tools)} tools, "
-        "index.html is current, agent specs current, registry.json and CI agree"
+        "index.html is current, agent/tool specs current, registry.json and CI agree"
     )
     return 0
 

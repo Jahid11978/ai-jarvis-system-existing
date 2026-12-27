@@ -1,0 +1,29 @@
+{
+  "category": "Data",
+  "examples": [
+    "Run a SELECT",
+    "Reject a write"
+  ],
+  "execution": "not wired",
+  "id": "TL-12",
+  "inputs": [
+    "query",
+    "connection scope"
+  ],
+  "name": "Database query",
+  "outputs": [
+    "rows",
+    "schema",
+    "errors"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "read_audit"
+  ],
+  "purpose": "Run read-only SQL queries.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only/allowlist; no writes; credentials/approval.",
+  "wired": false
+}

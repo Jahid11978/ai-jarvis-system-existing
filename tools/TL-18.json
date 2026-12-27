@@ -1,0 +1,28 @@
+{
+  "category": "Communication",
+  "examples": [
+    "Summarize a meeting",
+    "Extract actions"
+  ],
+  "execution": "not wired",
+  "id": "TL-18",
+  "inputs": [
+    "audio/transcript",
+    "participants"
+  ],
+  "name": "Meeting notes",
+  "outputs": [
+    "summary",
+    "actions",
+    "gaps"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Transcribe/summarize meetings.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No secret/personal data; evidence; external/approval.",
+  "wired": false
+}

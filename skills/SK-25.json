@@ -1,0 +1,27 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Draft an alert",
+    "Choose a channel"
+  ],
+  "execution": "capability",
+  "id": "SK-25",
+  "inputs": [
+    "approved events",
+    "channels",
+    "policy"
+  ],
+  "name": "Notification bot",
+  "outputs": [
+    "alerts",
+    "channels",
+    "approval"
+  ],
+  "owner": "Alerts bot",
+  "permissions": [],
+  "purpose": "Draft alerts/notifications from approved events; no sending.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No send; event/channel explicit; approval flagged.",
+  "wired": false
+}

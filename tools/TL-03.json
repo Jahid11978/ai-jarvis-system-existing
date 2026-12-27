@@ -1,0 +1,27 @@
+{
+  "category": "Core",
+  "examples": [
+    "List live agents",
+    "Inspect one agent"
+  ],
+  "execution": "not wired",
+  "id": "TL-03",
+  "inputs": [
+    "agent id",
+    "registry"
+  ],
+  "name": "Agent control",
+  "outputs": [
+    "agent list",
+    "details"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "List/select/inspect agents.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "Read-only registry; no activation without YES.",
+  "wired": false
+}

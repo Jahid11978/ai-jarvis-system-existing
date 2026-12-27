@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Summarize an incident",
+    "Propose a lesson"
+  ],
+  "execution": "capability",
+  "id": "SK-05",
+  "inputs": [
+    "approved records",
+    "query"
+  ],
+  "name": "Memory & recall",
+  "outputs": [
+    "entries",
+    "relevance",
+    "redaction checks"
+  ],
+  "owner": "Memory agent",
+  "permissions": [],
+  "purpose": "Store/retrieve decisions, tests, incidents, and lessons without secrets/personal data.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No secrets/personal data; evidence cited; no write.",
+  "wired": false
+}

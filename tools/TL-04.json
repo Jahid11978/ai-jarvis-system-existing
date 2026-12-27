@@ -1,0 +1,30 @@
+{
+  "category": "Core",
+  "examples": [
+    "Read recent entries",
+    "Verify the chain"
+  ],
+  "execution": "activity_log",
+  "id": "TL-04",
+  "inputs": [
+    "limit",
+    "cursor"
+  ],
+  "name": "Activity log",
+  "outputs": [
+    "entries",
+    "prev/hash",
+    "ok"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "read_audit",
+    "search_registry"
+  ],
+  "purpose": "Read the hash-changed activity log.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only; verify hash chain; no writes.",
+  "wired": true
+}

@@ -1,0 +1,28 @@
+{
+  "category": "Core",
+  "examples": [
+    "Run a read-only command",
+    "Request an unknown command"
+  ],
+  "execution": "not wired",
+  "id": "TL-01",
+  "inputs": [
+    "command",
+    "registry"
+  ],
+  "name": "Command console",
+  "outputs": [
+    "output",
+    "status",
+    "errors"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Expose a local command/plan-preview surface.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No write/send; unknown commands fail closed; no hidden actions.",
+  "wired": false
+}
