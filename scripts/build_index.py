@@ -90,7 +90,7 @@ function agentRows() {
     } else {
       state = tag("planned", "warn");
     }
-    wrap.appendChild(row(a.name + " · " + a.role, state));
+    wrap.appendChild(row(a.name + " · " + a.role + " · " + (a.scope || a.focus || ""), state));
   });
   return wrap;
 }

@@ -5,13 +5,26 @@ Single source of truth: [`registry/fleet.json`](../registry/fleet.json)
 20 agents · 7 live · 13 planned · 27 skills · 28 tools
 
 - Live: Core, Research, Code, Monitor, Voice, Security, Memory
-- Planned: Muse Agent 01–13, activation only after an explicit Jahid YES
+- Planned: Muse Agent 01–13, with built specs; activation only after an explicit
+  Jahid YES
 - Skills and tools carry over from the AOM registry (55 records, all `ready`)
 
-MCP: the `jahid-fleet` server (`mcp/fleet_server.py`) exposes `fleet.list`, `fleet.get`, `backend.status`, `registry.search`, `activity.log`, `audit.verify` and `plan.preview`. All seven are read-only.
+Agent specs are generated into `agents/<id>.json` and `agents/index.json` by
+`python scripts/build_agents.py`. The registry is the source of truth; run
+`python scripts/build_agents.py --check` to verify the committed build.
 
-Validation: `python scripts/validate_fleet.py` — counts, ids, YES invariants, generated page drift, registry and CI agreement.
+Separate standalone UI: [`jarvis/`](../jarvis/) is the JARVIS ULTIMATE v4.0
+12-agent React dashboard (mock data; not the core fleet). It is an additional
+interface, not a replacement for `registry/fleet.json`.
 
-Build: `index.html` is generated from `registry/fleet.json` by `scripts/build_index.py`; edit the registry, never the page.
+MCP: the `jahid-fleet` server is `ai-jarvis.py mcp` (read-only JSON-RPC; smoke
+17/17). It exposes `fleet.list`, `fleet.get`, `backend.status`,
+`registry.search`, `activity.log`, `audit.verify`, and `plan.preview`.
+
+Validation: `python scripts/validate_fleet.py` — counts, ids, YES invariants,
+agent specs, generated page drift, registry and CI agreement.
+
+Build: `index.html` is generated from `registry/fleet.json` by
+`scripts/build_index.py`; edit the registry, never the page.
 
 Build by Jahid. Email hidden. Free, no payment.

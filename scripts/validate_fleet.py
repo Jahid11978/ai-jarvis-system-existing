@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import build  # noqa: E402
+from build_agents import check as check_agent_build  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
@@ -74,6 +75,8 @@ def main():
     for agent in planned:
         check(agent.get("requires_yes") is True, f"agent {agent.get('id')}: planned agent must require YES")
         check(agent.get("live_status") in (None, ""), f"agent {agent.get('id')}: planned agent has a live status")
+
+    errors += check_agent_build(fleet)
 
     for collection, label in ((skills, "skill"), (tools, "tool")):
         for item in collection:
@@ -148,6 +151,8 @@ def main():
     for required in (
         "scripts/release_policy.py",
         "scripts/smoke_mcp.py",
+        "scripts/build_agents.py",
+        "agents/index.json",
         ".github/workflows/deploy.yml",
         "AI-JARVIS-ALL-IN-ONE.md",
         "ai-jarvis.py",
@@ -164,7 +169,7 @@ def main():
         "PASS: "
         f"{len(agents)} agents ({len(live)} live / {len(planned)} planned), "
         f"{len(skills)} skills, {len(tools)} tools, "
-        "index.html is current, registry.json and CI agree"
+        "index.html is current, agent specs current, registry.json and CI agree"
     )
     return 0
 

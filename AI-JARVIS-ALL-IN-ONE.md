@@ -40,6 +40,9 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
   categories, explicitly not live.
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
   hash-changed audit, CLI, and loopback API.
+- **JARVIS ULTIMATE dashboard:** `jarvis/` — standalone React/Vite 12-agent demo
+  (mock data; not the core fleet, no deploy/send execution). Build with
+  `npm --prefix jarvis run build`; run with `npm --prefix jarvis run dev`.
 - **MCP:** merged into `ai-jarvis.py mcp` (read-only JSON-RPC; smoke 17/17).
 - **UI:** merged into `ai-jarvis.py serve` at `http://127.0.0.1:8765/` (registry stats, plan/run, audit).
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
@@ -139,7 +142,8 @@ credentials/links.
   web, MCP; registry consolidation.
 - Unreleased (2026-12-26): strict boolean gate, MCP malformed-request hardening,
   single-file UI/MCP consolidation, frontends archived, validators/CI/package
-  updated, deployment pre-flight check, backup.
+  updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
+  dashboard added (12-agent mock UI; build passes).
 - Current: 20 agents (7 live / 13 planned), 27 skills, 28 tools; 44 tests;
   MCP 17/17; single-file core executes read-only; no deploy.
 

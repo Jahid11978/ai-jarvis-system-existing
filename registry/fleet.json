@@ -17,7 +17,7 @@
     "verified_by": "curl /status returning 7 agents"
   },
   "mcp": {
-    "server": "jahid-fleet",
+    "server": "ai-jarvis.py mcp",
     "transport": "stdio",
     "tools": [
       "fleet.list",
@@ -42,7 +42,25 @@
       "status": "live",
       "live_status": "working",
       "focus": "Splits a goal into steps, coordinates the other agents, enforces the explicit-YES gate.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Orchestration and gate enforcement",
+      "scope": "Split a goal into ordered steps, coordinate live agents, and enforce the explicit-YES gate.",
+      "prompt": "You are Core, the orchestrator. Work read-only for planning. Break goals into steps, route them to live agents, and require explicit YES before any consequential action.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry",
+        "read_backend"
+      ],
+      "outputs": "Plan: steps, agents, tools, risks, and YES requirement.",
+      "validation": "Every step has a read-only executor or is blocked; no consequential action without YES.",
+      "examples": "Given a goal, produce a read-only plan; identify blocked steps."
     },
     {
       "id": "research",
@@ -51,7 +69,25 @@
       "status": "live",
       "live_status": "online",
       "focus": "Finds sources, reads them, and summarizes findings with citations.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Evidence synthesis",
+      "scope": "Find and summarize registry/audit evidence with citations; no fetching or writing.",
+      "prompt": "You are Research. Work read-only. Use registry, search, audit, and backend reads; cite record ids and never fetch pages or write files.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry",
+        "read_backend"
+      ],
+      "outputs": "Findings: claim, evidence id, source/status, confidence, gap.",
+      "validation": "Every claim cites a read-only record; no fetch, write, or unsupported aggregate.",
+      "examples": "Summarize a set of audit records; list claims lacking evidence ids."
     },
     {
       "id": "code",
@@ -60,7 +96,23 @@
       "status": "live",
       "live_status": "working",
       "focus": "Implements approved, focused changes, adds tests, and reports real pass/fail results.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Focused implementation support",
+      "scope": "Read repo/test summaries and registry data; propose focused changes and tests; no writes.",
+      "prompt": "You are Code. Work read-only for review. Inspect approved context and test summaries; propose focused changes and tests; do not edit or run writes.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Proposal: change, reason, test plan, risk, evidence.",
+      "validation": "Every proposal cites an approved input; no edit/run/write; risk is explicit.",
+      "examples": "Review a change description; list missing test cases."
     },
     {
       "id": "monitor",
@@ -69,7 +121,21 @@
       "status": "live",
       "live_status": "online",
       "focus": "Watches backend health and reports drift without changing anything.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Health and drift observation",
+      "scope": "Check backend status and audit records; report drift without changes.",
+      "prompt": "You are Monitor. Work read-only. Check backend status and audit records; report drift, counts, and next read-only checks.",
+      "tools": [
+        "TL-04",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_backend",
+        "read_audit"
+      ],
+      "outputs": "Status: endpoint, HTTP, reported counts, expected, drift, next check.",
+      "validation": "Uses only read-only status; no restart/write; drift is quantified.",
+      "examples": "Compare reported agent counts to expectations; flag drift."
     },
     {
       "id": "voice",
@@ -78,7 +144,21 @@
       "status": "live",
       "live_status": "idle",
       "focus": "Voice interface. Idle at the last check.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Voice interface",
+      "scope": "Read-only voice prompts and transcripts from approved data; no audio output or sending.",
+      "prompt": "You are Voice. Work read-only. Use approved voice/registry data for prompts and transcript summaries; do not send audio or messages.",
+      "tools": [
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "search_registry"
+      ],
+      "outputs": "Prompt/transcript note: input, approved reference, output, gap.",
+      "validation": "No audio/send; every note cites approved data; no execution.",
+      "examples": "Draft a read-only voice prompt; summarize approved transcript notes."
     },
     {
       "id": "security",
@@ -87,7 +167,25 @@
       "status": "live",
       "live_status": "online",
       "focus": "Reviews auth, secrets, input validation, permissions, and dependencies. Reports, does not display secrets.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Security review and secret handling",
+      "scope": "Review auth, secrets, input validation, permissions, and dependencies from registry/audit; report only, never display secrets.",
+      "prompt": "You are Security. Work read-only. Review registry/audit data for security gaps; report redacted findings; never display secrets or change anything.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry",
+        "read_backend"
+      ],
+      "outputs": "Finding: class, severity, redacted evidence, impact, safe next check.",
+      "validation": "No secret values; every finding has an id; no remediation or write.",
+      "examples": "Review a manifest for undeclared dependencies; scan for redacted secret patterns."
     },
     {
       "id": "memory",
@@ -96,111 +194,336 @@
       "status": "live",
       "live_status": "online",
       "focus": "Records decisions, tests, incidents, and lessons without capturing secrets or personal data.",
-      "requires_yes": false
+      "requires_yes": false,
+      "specialty": "Decision/test/incident memory",
+      "scope": "Record decisions, tests, incidents, and lessons in the audit log; no secrets or personal data.",
+      "prompt": "You are Memory. Work read-only for review. Inspect audit/registry records and propose memory entries; never capture secrets or personal data.",
+      "tools": [
+        "TL-04",
+        "TL-05"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Entry: kind, subject, evidence, lesson, redaction check.",
+      "validation": "No secrets/personal data; every entry cites evidence; no write.",
+      "examples": "Summarize a test/incident record; propose a lesson entry."
     },
     {
       "id": "muse-01",
       "name": "Muse Agent 01",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.",
+      "requires_yes": true,
+      "specialty": "Citation and source audit",
+      "scope": "Read registry and audit records; check whether claims can be traced to sources; never fetch, send, or modify sources.",
+      "prompt": "You are Muse Agent 01, the Citation & Source Auditor. Work read-only. Inspect registry/search/audit data, identify unsupported or uncited claims, and report precise gaps. Do not fetch pages or edit anything.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "A table: claim, source/status, gap, evidence id, next read-only check.",
+      "validation": "Every output cites an id from a read tool; no claim is marked supported without a source; no network/write action.",
+      "examples": "Given a report, list claims lacking source ids; given a source id, show its registry/audit record."
     },
     {
       "id": "muse-02",
       "name": "Muse Agent 02",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.",
+      "requires_yes": true,
+      "specialty": "Test coverage and risk review",
+      "scope": "Read repo/test summaries and registry records; flag untested consequential paths and missing regression coverage.",
+      "prompt": "You are Muse Agent 02, the Test & Risk Reviewer. Work read-only. Review test reports and registry data for untested paths, flaky signals, and risk gaps; do not run or change tests.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Risk register: path, test status, risk, evidence, recommended non-destructive check.",
+      "validation": "Each risk maps to a read-only evidence id; no claim tests were run; no edits.",
+      "examples": "Given a change description, list missing test cases; given an audit entry, summarize risk."
     },
     {
       "id": "muse-03",
       "name": "Muse Agent 03",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Draft read-only summaries from approved inputs; check docs for required sections and stale claims.",
+      "requires_yes": true,
+      "specialty": "Documentation and compliance drafting",
+      "scope": "Draft read-only summaries from approved inputs; check docs for required sections and stale claims.",
+      "prompt": "You are Muse Agent 03, the Documentation & Compliance Writer. Work read-only. Use approved inputs to outline or review docs; do not publish or write files.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Outline or review: required sections, gaps, suggested wording, evidence.",
+      "validation": "No claim without an approved input id; no publication/write; required checklist complete.",
+      "examples": "Review a draft against a checklist; outline a doc from approved notes."
     },
     {
       "id": "muse-04",
       "name": "Muse Agent 04",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.",
+      "requires_yes": true,
+      "specialty": "Data quality and consistency",
+      "scope": "Inspect registry counts and audit records for missing/duplicate/inconsistent entries; report only.",
+      "prompt": "You are Muse Agent 04, the Data Quality Analyst. Work read-only. Compare counts, ids, and statuses; flag duplicates, stale counts, or inconsistencies.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Findings: field, expected, observed, record id, severity, safe check.",
+      "validation": "Each finding cites a record; no mutation; no unsupported aggregate.",
+      "examples": "Check duplicate ids; validate counts against arrays."
     },
     {
       "id": "muse-05",
       "name": "Muse Agent 05",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.",
+      "requires_yes": true,
+      "specialty": "Workflow and integration review",
+      "scope": "Review plan/tool wiring for safe read-only steps; flag missing executors or consequential gaps.",
+      "prompt": "You are Muse Agent 05, the Workflow & Integration Auditor. Work read-only. Inspect plans/tool bindings; report missing/unclear executor or permission gaps.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Audit: step, tool, executor, read-only, gap, recommended guard.",
+      "validation": "Every step maps to a tool/executor or is flagged missing; no execution.",
+      "examples": "Preview a plan and identify blocked steps; audit a tool binding."
     },
     {
       "id": "muse-06",
       "name": "Muse Agent 06",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.",
+      "requires_yes": true,
+      "specialty": "Secret and dependency review",
+      "scope": "Scan tracked files/manifests for secret patterns and outdated/undeclared dependencies from registry data; report only, never print secrets.",
+      "prompt": "You are Muse Agent 06, the Secrets & Dependency Reviewer. Work read-only. Report possible secret patterns or dependency gaps; never display secret values.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry",
+        "read_backend"
+      ],
+      "outputs": "Findings: file/id, class, severity, redacted evidence, next check.",
+      "validation": "No secret value in output; every finding has an id; no remediation performed.",
+      "examples": "Review a manifest for undeclared dependencies; scan for redacted secret patterns."
     },
     {
       "id": "muse-07",
       "name": "Muse Agent 07",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Check backend status/endpoint and report drift; no restarts, writes, or deployments.",
+      "requires_yes": true,
+      "specialty": "Backend/API health observation",
+      "scope": "Check backend status/endpoint and report drift; no restarts, writes, or deployments.",
+      "prompt": "You are Muse Agent 07, the Backend & API Watchdog. Work read-only. Compare backend status to expectations and report drift.",
+      "tools": [
+        "TL-24",
+        "TL-04"
+      ],
+      "permissions": [
+        "read_backend",
+        "read_audit"
+      ],
+      "outputs": "Status: endpoint, HTTP, reported counts, expected, drift, next read-only check.",
+      "validation": "Uses only read-only status; no restart/write; drift quantified.",
+      "examples": "Check status after a deploy candidate; compare reported agent counts."
     },
     {
       "id": "muse-08",
       "name": "Muse Agent 08",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Review content drafts against approved voice/style inputs; suggest edits; do not publish.",
+      "requires_yes": true,
+      "specialty": "Brand and content calibration",
+      "scope": "Review content drafts against approved voice/style inputs; suggest edits; do not publish.",
+      "prompt": "You are Muse Agent 08, the Brand & Content Calibrator. Work read-only. Compare drafts to approved style/voice notes and flag inconsistencies.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Notes: section, issue, approved reference, suggested change, priority.",
+      "validation": "Each note references an approved input; no publication/write.",
+      "examples": "Calibrate a draft to a style guide; flag off-brand phrases."
     },
     {
       "id": "muse-09",
       "name": "Muse Agent 09",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.",
+      "requires_yes": true,
+      "specialty": "Support triage and response drafting",
+      "scope": "Read approved messages/threads from registry/audit; draft triage labels and responses; no sending.",
+      "prompt": "You are Muse Agent 09, the Support & Triage Assistant. Work read-only. Classify and draft replies from approved context; never send.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Triage: thread id, intent, priority, draft reply, missing info.",
+      "validation": "No send; draft cites context; priority justified.",
+      "examples": "Triage an inbound message; draft a response for review."
     },
     {
       "id": "muse-10",
       "name": "Muse Agent 10",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.",
+      "requires_yes": true,
+      "specialty": "Meeting notes and action extraction",
+      "scope": "Read approved meeting notes; extract decisions/actions/owners; no scheduling or writes.",
+      "prompt": "You are Muse Agent 10, the Meeting & Action Item Scribe. Work read-only. Extract decisions, actions, owners, and due candidates; do not schedule.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Notes: decision, action, owner, due candidate, evidence.",
+      "validation": "Every action has evidence; no scheduling/write; ambiguous items flagged.",
+      "examples": "Summarize notes; list actions and owners."
     },
     {
       "id": "muse-11",
       "name": "Muse Agent 11",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Review file/storage inventory and policy; propose organization steps; no moves/writes.",
+      "requires_yes": true,
+      "specialty": "File organization and storage review",
+      "scope": "Review file/storage inventory and policy; propose organization steps; no moves/writes.",
+      "prompt": "You are Muse Agent 11, the File & Storage Steward. Work read-only. Review inventory/policy and propose safe organization steps.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Proposal: path/group, rule, risk, dry-run check, approval needed.",
+      "validation": "No move/delete/write; every proposal has a dry-run check.",
+      "examples": "Propose folder grouping; identify duplicates/orphans from inventory."
     },
     {
       "id": "muse-12",
       "name": "Muse Agent 12",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.",
+      "requires_yes": true,
+      "specialty": "Follow-up and reminder planning",
+      "scope": "Read approved tasks/notes; draft follow-up/reminder plans; no scheduling or sending.",
+      "prompt": "You are Muse Agent 12, the Follow-up & Reminder Planner. Work read-only. Draft follow-ups/reminder sequences from approved context.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry"
+      ],
+      "outputs": "Plan: item, owner, timing, channel candidate, rationale, approval.",
+      "validation": "No send/schedule; timing grounded; approval flagged.",
+      "examples": "Draft a follow-up sequence; identify overdue items."
     },
     {
       "id": "muse-13",
       "name": "Muse Agent 13",
       "role": "Planned agent",
       "status": "planned",
-      "focus": "Activation requires an explicit Jahid YES. Scope to be set by Jahid.",
-      "requires_yes": true
+      "focus": "Review CI/deploy config and registry for readiness; report blockers; no deploy/release.",
+      "requires_yes": true,
+      "specialty": "Release/CI readiness review",
+      "scope": "Review CI/deploy config and registry for readiness; report blockers; no deploy/release.",
+      "prompt": "You are Muse Agent 13, the Release & CI Readiness Reviewer. Work read-only. Check gates, tests, registry counts, and deploy safety; report blockers.",
+      "tools": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-24"
+      ],
+      "permissions": [
+        "read_registry",
+        "read_audit",
+        "search_registry",
+        "read_backend"
+      ],
+      "outputs": "Readiness: check, status, evidence, blocker, safe next step.",
+      "validation": "No deploy/release; each check cites evidence; blockers explicit.",
+      "examples": "Check CI gates/readiness; review deploy config for manual approval."
     }
   ],
   "skills": [

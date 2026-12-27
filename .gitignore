@@ -17,3 +17,5 @@ archive/
 devtools/node_modules/
 devdesktop/node_modules/
 devtools/src/fleet.json
+jarvis/node_modules/
+jarvis/dist/

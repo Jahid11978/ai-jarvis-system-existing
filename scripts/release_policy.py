@@ -95,6 +95,11 @@ def check_release(root: Path = ROOT) -> list[str]:
         "registry/aom-source.json": root / "registry" / "aom-source.json",
         "registry/proposed.json": root / "registry" / "proposed.json",
         "ai-jarvis.py": root / "ai-jarvis.py",
+        "scripts/build_agents.py": root / "scripts" / "build_agents.py",
+        "agents/index.json": root / "agents" / "index.json",
+        "jarvis/package.json": root / "jarvis" / "package.json",
+        "jarvis/src/App.tsx": root / "jarvis" / "src" / "App.tsx",
+        "jarvis/README.md": root / "jarvis" / "README.md",
         ".github/workflows/deploy.yml": root / ".github" / "workflows" / "deploy.yml",
         "AI-JARVIS-ALL-IN-ONE.md": root / "AI-JARVIS-ALL-IN-ONE.md",
     }
