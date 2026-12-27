@@ -91,17 +91,14 @@ def check_release(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     paths = {
         "registry.json": root / "registry.json",
-        "CHANGELOG.md": root / "CHANGELOG.md",
         "registry/fleet.json": root / "registry" / "fleet.json",
         "registry/aom-source.json": root / "registry" / "aom-source.json",
         "registry/proposed.json": root / "registry" / "proposed.json",
         "mcp/fleet_server.py": root / "mcp" / "fleet_server.py",
         "web/package.json": root / "web" / "package.json",
         ".github/workflows/deploy.yml": root / ".github" / "workflows" / "deploy.yml",
-        "system/cli.py": root / "system" / "cli.py",
-        "system/engine.py": root / "system" / "engine.py",
-        "SYSTEM.md": root / "SYSTEM.md",
-        "STRUCTURE.md": root / "STRUCTURE.md",
+        "AI-JARVIS-ALL-IN-ONE.md": root / "AI-JARVIS-ALL-IN-ONE.md",
+        "ai-jarvis.py": root / "ai-jarvis.py",
     }
     for label, path in paths.items():
         if not path.exists():
@@ -111,7 +108,7 @@ def check_release(root: Path = ROOT) -> list[str]:
         return errors
 
     registry = json.loads(paths["registry.json"].read_text(encoding="utf-8"))
-    changelog = paths["CHANGELOG.md"].read_text(encoding="utf-8")
+    changelog = paths["AI-JARVIS-ALL-IN-ONE.md"].read_text(encoding="utf-8")
     errors += check_version(registry, changelog)
 
     errors += check_secrets(paths.values())

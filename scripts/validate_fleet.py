@@ -149,11 +149,9 @@ def main():
     for required in (
         "scripts/release_policy.py",
         "scripts/smoke_mcp.py",
-        "DEPLOYMENT_CHECKLIST.md",
         ".github/workflows/deploy.yml",
-        "system/cli.py",
-        "system/engine.py",
-        "SYSTEM.md",
+        "AI-JARVIS-ALL-IN-ONE.md",
+        "ai-jarvis.py",
     ):
         check((ROOT / required).exists(), f"{required} is missing")
 

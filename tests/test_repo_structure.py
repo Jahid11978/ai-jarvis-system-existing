@@ -18,16 +18,13 @@ class RepoStructureTests(unittest.TestCase):
             "scripts/validate_fleet.py",
             "scripts/smoke_mcp.py",
             "scripts/release_policy.py",
-            "DEPLOYMENT_CHECKLIST.md",
+            "AI-JARVIS-ALL-IN-ONE.md",
+            "ai-jarvis.py",
             "index.html",
             "web/package.json",
             "web/src/App.tsx",
             ".github/workflows/ci.yml",
             ".github/workflows/deploy.yml",
-            "system/cli.py",
-            "system/engine.py",
-            "SYSTEM.md",
-            "STRUCTURE.md",
         ]
         missing = [name for name in required if not (ROOT / name).exists()]
         self.assertEqual(missing, [])

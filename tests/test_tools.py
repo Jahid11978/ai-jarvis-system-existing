@@ -6,8 +6,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from system import audit, engine, executors, planner
-from system.registry import load_fleet
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location("ai_jarvis_core", ROOT / "ai-jarvis.py")
+_core = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _core
+_spec.loader.exec_module(_core)
+audit = _core.audit
+engine = _core.engine
+executors = _core.executors
+planner = _core.planner
+load_fleet = _core.load_fleet
 
 FLEET = load_fleet()
 

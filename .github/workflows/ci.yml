@@ -31,7 +31,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: System engine smoke
-        run: python -m system run "check registry" --execute --json
+        run: python ai-jarvis.py run "check registry" --execute --json
 
       - name: Check live backend (read-only, no deploy)
         run: |

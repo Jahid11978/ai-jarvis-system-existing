@@ -21,6 +21,6 @@
     "devdesktop": "npm --prefix devdesktop start",
     "devdesktop:build": "npm --prefix devdesktop run build",
     "smoke:devtools": "node devdesktop/smoke.mjs",
-    "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && python -m system run \"check registry\" --execute && npm run devtools:build && npm run devdesktop:build && npm run smoke:devtools && node scripts/web.mjs build"
+    "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && python ai-jarvis.py run \"check registry\" --execute && npm run devtools:build && npm run devdesktop:build && npm run smoke:devtools && node scripts/web.mjs build"
   }
 }

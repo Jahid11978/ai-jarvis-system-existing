@@ -31,7 +31,7 @@ The API is started automatically if `/status` is unreachable. If Python is not
 on PATH, start it manually from the repository root:
 
 ```powershell
-python -m system serve
+python ai-jarvis.py serve
 ```
 
 Then use **Start local API** / **Stop desktop API** in Settings (or

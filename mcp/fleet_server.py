@@ -5,6 +5,7 @@ Read-only: serves fleet.json and one health check. No tool starts, stops,
 edits, or deploys anything; the owner's explicit YES gate stays intact.
 """
 
+import importlib.util
 import json
 import sys
 import urllib.request
@@ -14,7 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from system import executors
+_SPEC = importlib.util.spec_from_file_location("ai_jarvis_core", ROOT / "ai-jarvis.py")
+_CORE = importlib.util.module_from_spec(_SPEC)
+sys.modules[_SPEC.name] = _CORE
+_SPEC.loader.exec_module(_CORE)
+EXECUTORS = _CORE.executors.EXECUTORS
 
 FLEET = ROOT / "registry" / "fleet.json"
 BACKEND = "https://jahids-jarvis-api.mdjahid11978.workers.dev/status"
@@ -166,7 +171,7 @@ def handle_backend():
 def handle_registry_search(arguments):
     args = arguments or {}
     return result(
-        executors.registry_search(
+        EXECUTORS["registry_search"](
             load_fleet(),
             query=args.get("query", ""),
             collection=args.get("collection", "tools"),
@@ -177,16 +182,16 @@ def handle_registry_search(arguments):
 
 def handle_activity_log(arguments):
     args = arguments or {}
-    return result(executors.activity_log(load_fleet(), limit=args.get("limit", 20)))
+    return result(EXECUTORS["activity_log"](load_fleet(), limit=args.get("limit", 20)))
 
 
 def handle_audit_verify(arguments):
-    return result(executors.audit_verify(load_fleet()))
+    return result(EXECUTORS["audit_verify"](load_fleet()))
 
 
 def handle_plan_preview(arguments):
     args = arguments or {}
-    return result(executors.plan_preview(load_fleet(), goal=args.get("goal", "")))
+    return result(EXECUTORS["plan_preview"](load_fleet(), goal=args.get("goal", "")))
 
 
 def handle_call(name, arguments):

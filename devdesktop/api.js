@@ -22,7 +22,7 @@ export async function startApi() {
   if (startedChild) await stopApi();
 
   const python = process.platform === 'win32' ? 'python' : 'python3';
-  const child = spawn(python, ['-m', 'system', 'serve'], {
+  const child = spawn(python, ['ai-jarvis.py', 'serve'], {
     cwd: ROOT,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
