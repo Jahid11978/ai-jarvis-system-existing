@@ -183,6 +183,11 @@ TEMPLATE = """<!doctype html>
     <div id="catalogs"></div>
   </section>
 
+  <section class="card" id="slotsCard" style="margin-top:16px">
+    <h2>Catalog &amp; proposed slots <span id="slotsCount"></span></h2>
+    <div id="slots"></div>
+  </section>
+
   <section class="card" id="systemCard" style="margin-top:16px">
     <h2>System · MCP · CI</h2>
     <div id="system"></div>
@@ -247,7 +252,7 @@ function setVisible(card, visible) {
 function renderFilters() {
   const wrap = $("filters");
   wrap.replaceChildren();
-  ["All", "Agents", "Assistants", "Workers", "Bots", "Tools", "Catalogs"].forEach(name => {
+  ["All", "Agents", "Assistants", "Workers", "Bots", "Tools", "Catalogs", "Proposed"].forEach(name => {
     const button = el("button", name === state.filter ? "active" : "", name);
     button.type = "button";
     button.addEventListener("click", () => {
@@ -369,6 +374,47 @@ function renderTools() {
   $("toolsCount").textContent = `${FLEET.tools.filter(t => t.executor || t.read_only).length}/${FLEET.tools.length} wired`;
 }
 
+function renderSlots() {
+  const wrap = $("slots");
+  wrap.replaceChildren();
+
+  const c = FLEET.unitemized_catalogs?.counts || {};
+  const groups = [
+    ["Capabilities", "CAP", c.capabilities ?? 90],
+    ["Protocols", "PRT", c.protocols ?? 48],
+    ["System parts", "SYS", c.system_parts ?? 60],
+  ];
+  groups.forEach(([label, prefix, count]) => {
+    const details = el("details");
+    const last = String(count).padStart(3, "0");
+    details.appendChild(el("summary", null, `${label} · ${prefix}-001…${prefix}-${last} · ${count} slots`));
+    const box = el("div", "rows");
+    for (let i = 1; i <= count; i += 1) {
+      box.appendChild(row(`${prefix}-${String(i).padStart(3, "0")}`, "source-required"));
+    }
+    details.appendChild(box);
+    wrap.appendChild(details);
+  });
+
+  const p = FLEET.proposed?.counts || {};
+  const total = p.total ?? 120;
+  const categoryCount = p.categories ?? 12;
+  const per = p.per_category ?? 10;
+  for (let category = 1; category <= categoryCount; category += 1) {
+    const first = (category - 1) * per + 1;
+    const last = category * per;
+    const details = el("details");
+    details.appendChild(el("summary", null, `Proposed Category ${String(category).padStart(2, "0")} · ${first}…${last} · ${per} slots`));
+    const box = el("div", "rows");
+    for (let index = first; index <= last; index += 1) {
+      box.appendChild(row(`JAHID11978-${String(index).padStart(3, "0")}`, "proposed — not live"));
+    }
+    details.appendChild(box);
+    wrap.appendChild(details);
+  }
+  $("slotsCount").textContent = `${total + (c.capabilities ?? 0) + (c.protocols ?? 0) + (c.system_parts ?? 0)} total slots`;
+}
+
 function renderCatalogs() {
   const wrap = $("catalogs");
   wrap.replaceChildren();
@@ -423,17 +469,19 @@ function render() {
   renderSkills();
   renderTools();
   renderCatalogs();
+  renderSlots();
   renderSystem();
 
   const filter = state.filter;
   const showAgents = filter === "All" || filter === "Agents";
   const showSkills = filter === "All" || filter === "Agents" || CATEGORIES.includes(filter);
   const showTools = filter === "All" || filter === "Tools";
-  const showCatalogs = filter === "All" || filter === "Catalogs";
+  const showCatalogs = filter === "All" || filter === "Catalogs" || filter === "Proposed";
   setVisible($("agentsCard"), showAgents);
   setVisible($("skillsCard"), showSkills);
   setVisible($("toolsCard"), showTools);
   setVisible($("catalogsCard"), showCatalogs);
+  setVisible($("slotsCard"), filter === "All" || filter === "Catalogs" || filter === "Proposed");
   setVisible($("systemCard"), filter === "All" || filter === "Catalogs");
 }
 
