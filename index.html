@@ -353,7 +353,8 @@ function renderSlots() {
   const wrap = $("slots");
   wrap.replaceChildren();
 
-  const c = FLEET.unitemized_catalogs?.counts || {};
+  const u = FLEET.unitemized_catalogs || {};
+  const c = u.counts || u;
   const groups = [
     ["Capabilities", "CAP", c.capabilities ?? 90],
     ["Protocols", "PRT", c.protocols ?? 48],
@@ -387,7 +388,8 @@ function renderSlots() {
     details.appendChild(box);
     wrap.appendChild(details);
   }
-  $("slotsCount").textContent = `${total + (c.capabilities ?? 0) + (c.protocols ?? 0) + (c.system_parts ?? 0)} total slots`;
+  const catalogTotal = (c.capabilities ?? 90) + (c.protocols ?? 48) + (c.system_parts ?? 60);
+  $("slotsCount").textContent = `${total + catalogTotal} total slots`;
 }
 
 function renderCatalogs() {
