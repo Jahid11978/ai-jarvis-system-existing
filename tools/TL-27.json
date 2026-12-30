@@ -1,10 +1,10 @@
 {
   "category": "Automation",
   "examples": [
-    "Create a client",
-    "List methods"
+    "List methods",
+    "Inspect the surface"
   ],
-  "execution": "not wired",
+  "execution": "sdk_surface",
   "id": "TL-27",
   "inputs": [
     "api",
@@ -12,16 +12,18 @@
   ],
   "name": "SDK",
   "outputs": [
-    "client",
+    "surface",
     "docs"
   ],
   "owner": null,
   "permissions": [
-    "approval_required"
+    "read_registry",
+    "search_registry",
+    "read_backend"
   ],
-  "purpose": "Expose an SDK/integration surface.",
-  "read_only": false,
+  "purpose": "Expose the local SDK/integration surface.",
+  "read_only": true,
   "status": "ready",
-  "validation": "Read-only/approved; no secrets; external.",
-  "wired": false
+  "validation": "Read-only/approved; no secrets; external client creation blocked.",
+  "wired": true
 }

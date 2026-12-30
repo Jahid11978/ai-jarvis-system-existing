@@ -4,7 +4,7 @@
     "List live agents",
     "Inspect one agent"
   ],
-  "execution": "not wired",
+  "execution": "agent_inspect",
   "id": "TL-03",
   "inputs": [
     "agent id",
@@ -17,11 +17,13 @@
   ],
   "owner": null,
   "permissions": [
-    "approval_required"
+    "read_registry",
+    "search_registry",
+    "read_audit"
   ],
-  "purpose": "List/select/inspect agents.",
-  "read_only": false,
+  "purpose": "List/select/inspect agents without activating them.",
+  "read_only": true,
   "status": "ready",
   "validation": "Read-only registry; no activation without YES.",
-  "wired": false
+  "wired": true
 }

@@ -822,6 +822,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
+      "executor": "agent_inspect",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-03.json"
     },
@@ -864,6 +866,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
+      "executor": "github_read",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-07.json"
     },
@@ -873,6 +877,8 @@
       "category": "Data",
       "owner": null,
       "status": "ready",
+      "executor": "analytics_read",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-08.json"
     },
@@ -1003,6 +1009,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
+      "executor": "report_preview",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-22.json"
     },
@@ -1054,6 +1062,8 @@
       "category": "Automation",
       "owner": null,
       "status": "ready",
+      "executor": "sdk_surface",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-27.json"
     },

@@ -1,15 +1,16 @@
 {
   "category": "Data",
   "examples": [
-    "Read an issue",
-    "List PRs"
+    "Read a repo",
+    "List open issues",
+    "Read a README"
   ],
-  "execution": "not wired",
+  "execution": "github_read",
   "id": "TL-07",
   "inputs": [
     "repo",
-    "query",
-    "token scope"
+    "section",
+    "query"
   ],
   "name": "GitHub live data",
   "outputs": [
@@ -19,11 +20,12 @@
   ],
   "owner": null,
   "permissions": [
-    "approval_required"
+    "read_registry",
+    "read_backend"
   ],
-  "purpose": "Read GitHub repo/issue/PR data.",
-  "read_only": false,
+  "purpose": "Read public GitHub repository data.",
+  "read_only": true,
   "status": "ready",
-  "validation": "No write/push; token scope/approval; no secrets in output.",
-  "wired": false
+  "validation": "Read-only/public; no write/push; token scope/approval for private; no secrets in output.",
+  "wired": true
 }

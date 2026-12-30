@@ -15,22 +15,24 @@ deploy command.
 
 ## Current local state
 
-- 20/20 agents live, 27 skills, 28 tools; 8/28 tools wired/read-only.
+- 20/20 agents live, 27 skills, 28 tools; 13/28 tools wired/read-only; 15 gated integrations.
 - 198/198 catalog entries cataloged, 0 live; 120/120 proposals cataloged, 0 live.
-- 87 tests passing; MCP smoke 17/17; release policy passes.
+- 96 tests passing; MCP smoke 17/17; release policy passes.
 - Build artifacts generated; no deploy command is bundled.
 
 ## External status observed 2026-12-30
 
 - GitHub: `origin` is `https://github.com/Jahid11978/ai-jarvis-system.git` and
   read/auth access works. Rename/privacy/transfer/repoint still require explicit
-  owner intent; the feature branch `feat/desktop-console-customize` (`8a354665`) was pushed, and main merge is pending review.
+  owner intent; the feature branch `feat/desktop-console-customize` (`8a354665`) was pushed, and main merge will use a PR, not a force-push.
 - Supabase: OAuth connection is active, but a project ref is required for
   read-only SQL. Do not guess a ref.
 - Vercel: two projects (`jahids-ai-agent`, `jahids-ai-all`) were found; their
-  latest production deployments are in `ERROR`. Build/project alignment is
-  required before redeploying. This repository is a single-file Vite/Python core,
-  not the Next.js framework those projects report.
+  latest production deployments are in `ERROR`. `jahids-ai-agent` failed with
+  `missing_root_layout` (`npm run build` exited 1); `jahids-ai-all` failed with
+  `module_not_found` (`npm install` exited 1). Both report `nextjs` and are not
+  this repository's Vite/Python core; build/project alignment and a rollback
+  point are required before redeploying.
 
 ## PC actions
 

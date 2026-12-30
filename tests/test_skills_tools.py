@@ -24,7 +24,7 @@ class SkillsToolsSpecTests(unittest.TestCase):
         self.assertEqual(len(self.skills), 27)
         self.assertEqual(len(self.tools), 28)
         self.assertEqual(len(self.skills) + len(self.tools), 55)
-        self.assertEqual(len(build_skills_tools.WIRED_TOOLS), 8)
+        self.assertEqual(len(build_skills_tools.WIRED_TOOLS), 13)
 
     def test_every_record_has_a_complete_spec(self) -> None:
         for collection in ("skills", "tools"):
@@ -44,10 +44,15 @@ class SkillsToolsSpecTests(unittest.TestCase):
 
     def test_wired_tools_are_read_only_and_correct(self) -> None:
         wired = [item for item in self.tools if item["id"] in build_skills_tools.WIRED_TOOLS]
-        self.assertEqual(len(wired), 8)
+        self.assertEqual(len(wired), 13)
+        self.assertIn("TL-03", {item["id"] for item in wired})
+        self.assertIn("TL-07", {item["id"] for item in wired})
+        self.assertIn("TL-08", {item["id"] for item in wired})
         self.assertIn("TL-11", {item["id"] for item in wired})
         self.assertIn("TL-12", {item["id"] for item in wired})
+        self.assertIn("TL-22", {item["id"] for item in wired})
         self.assertIn("TL-25", {item["id"] for item in wired})
+        self.assertIn("TL-27", {item["id"] for item in wired})
         for item in wired:
             with self.subTest(tool=item["id"]):
                 spec = json.loads((ROOT / item["spec"]).read_text(encoding="utf-8"))
@@ -71,8 +76,8 @@ class SkillsToolsSpecTests(unittest.TestCase):
         self.assertEqual(index["counts"]["skills"], 27)
         self.assertEqual(index["counts"]["tools"], 28)
         self.assertEqual(index["counts"]["specs"], 55)
-        self.assertEqual(index["counts"]["wired_tools"], 8)
-        self.assertEqual(index["counts"]["unwired_tools"], 20)
+        self.assertEqual(index["counts"]["wired_tools"], 13)
+        self.assertEqual(index["counts"]["unwired_tools"], 15)
         self.assertEqual(len(index["skills"]), 27)
         self.assertEqual(len(index["tools"]), 28)
 

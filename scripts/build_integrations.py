@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the integration gate index from integrations/source.json.
 
-The 20 unwired tools are grouped by what they need: credentials, owner approval,
+The 15 unwired tools are grouped by what they need: credentials, owner approval,
 or both. This is a read-only readiness manifest; it does not call external services.
 """
 

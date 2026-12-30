@@ -10,11 +10,17 @@ so the core runs as one executable: python ai-jarvis.py ...
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
+import os
+import re
 import sqlite3
 import sys
 import threading
+import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from dataclasses import dataclass
@@ -674,6 +680,329 @@ def plan_preview(fleet, audit_path=None, goal="", **kwargs):
     return {"ok": True, "kind": "plan_preview", "plan": planner.build_plan(fleet, goal)}
 
 
+REDACT_KEYS = frozenset({"password", "passwd", "secret", "token", "api_key", "apikey", "authorization"})
+
+
+def _redact(value: Any, depth: int = 0) -> Any:
+    if depth > 8:
+        return "<truncated>"
+    if isinstance(value, dict):
+        return {
+            key: ("<redacted>" if str(key).lower() in REDACT_KEYS else _redact(item, depth + 1))
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_redact(item, depth + 1) for item in value[:200]]
+    return value
+
+
+def _analytics_rows(text: str, suffix: str) -> list[dict]:
+    try:
+        if suffix == ".csv":
+            rows = list(csv.DictReader(io.StringIO(text)))
+        else:
+            payload = json.loads(text)
+            if isinstance(payload, list):
+                rows = payload
+            elif isinstance(payload, dict) and isinstance(payload.get("rows"), list):
+                rows = payload["rows"]
+            elif isinstance(payload, dict) and isinstance(payload.get("data"), list):
+                rows = payload["data"]
+            else:
+                return []
+    except (json.JSONDecodeError, csv.Error):
+        return []
+    cleaned = []
+    for row in rows:
+        if isinstance(row, dict):
+            cleaned.append({str(key): value for key, value in row.items()})
+    return cleaned
+
+
+def _numeric_values(values: list[Any]) -> list[float] | None:
+    numbers = []
+    for value in values:
+        try:
+            numbers.append(float(value))
+        except (TypeError, ValueError):
+            return None
+    return numbers
+
+
+def agent_inspect(fleet, audit_path=None, agent_id="", **kwargs):
+    """List agents or inspect one; never activates or changes an agent."""
+    agents = fleet.get("agents", [])
+    if agent_id:
+        needle = str(agent_id).strip().lower()
+        matches = [
+            agent for agent in agents
+            if needle in str(agent.get("id", "")).lower()
+            or needle in str(agent.get("name", "")).lower()
+        ]
+        if not matches:
+            return {
+                "ok": False,
+                "kind": "agent_inspect",
+                "error": "agent not found",
+                "agent_id": str(agent_id),
+            }
+        return {
+            "ok": True,
+            "kind": "agent_inspect",
+            "read_only": True,
+            "count": len(matches),
+            "agents": matches,
+        }
+    return {
+        "ok": True,
+        "kind": "agent_inspect",
+        "read_only": True,
+        "count": len(agents),
+        "agents": agents,
+    }
+
+
+def github_read(fleet, audit_path=None, repo="", section="repos", query="", limit=20, **kwargs):
+    """Read public GitHub repository data. No write/push and no secret output."""
+    repo = str(repo or "").strip()
+    if not repo:
+        return {"ok": False, "kind": "github_read", "error": "repo is required (owner/name)"}
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        return {"ok": False, "kind": "github_read", "error": "repo must be owner/name"}
+    section = str(section or "repos").strip().lower()
+    allowed = {"repos", "issues", "pulls", "commits", "readme", "branches"}
+    if section not in allowed:
+        return {
+            "ok": False,
+            "kind": "github_read",
+            "error": f"section must be one of: {', '.join(sorted(allowed))}",
+        }
+    try:
+        limit = max(1, min(100, int(limit)))
+    except (TypeError, ValueError):
+        return {"ok": False, "kind": "github_read", "error": "limit must be an integer"}
+
+    path = f"/repos/{repo}"
+    if section == "issues":
+        path += f"/issues?state=all&per_page={limit}"
+    elif section == "pulls":
+        path += f"/pulls?state=all&per_page={limit}"
+    elif section == "commits":
+        path += f"/commits?per_page={limit}"
+    elif section == "branches":
+        path += f"/branches?per_page={limit}"
+    elif section == "readme":
+        path += "/readme"
+    if query and section in {"issues", "pulls", "commits"}:
+        separator = "&" if "?" in path else "?"
+        path += f"{separator}q={urllib.parse.quote(str(query))}"
+
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request("https://api.github.com" + path, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            raw = response.read()
+            rate_remaining = response.headers.get("X-RateLimit-Remaining")
+            rate_limit = response.headers.get("X-RateLimit-Limit")
+        data = json.loads(raw) if raw else None
+    except urllib.error.HTTPError as exc:
+        return {
+            "ok": False,
+            "kind": "github_read",
+            "error": f"GitHub HTTP {exc.code}: {exc.reason}",
+            "repo": repo,
+            "section": section,
+        }
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        return {
+            "ok": False,
+            "kind": "github_read",
+            "error": f"GitHub request failed: {exc}",
+            "repo": repo,
+            "section": section,
+        }
+    return {
+        "ok": True,
+        "kind": "github_read",
+        "read_only": True,
+        "repo": repo,
+        "section": section,
+        "data": _redact(data),
+        "rate_limit": {
+            "remaining": rate_remaining,
+            "limit": rate_limit,
+        },
+    }
+
+
+def analytics_read(fleet, audit_path=None, source="", chart="bar", limit=1000, **kwargs):
+    """Aggregate a local CSV/JSON dataset and return chart-ready data."""
+    if not source:
+        return {"ok": False, "kind": "analytics_read", "error": "source is required"}
+    chart = str(chart or "bar").strip().lower()
+    if chart not in {"bar", "line", "pie"}:
+        return {"ok": False, "kind": "analytics_read", "error": "chart must be bar, line, or pie"}
+    try:
+        limit = max(1, min(1000, int(limit)))
+    except (TypeError, ValueError):
+        return {"ok": False, "kind": "analytics_read", "error": "limit must be an integer"}
+    read = file_reader(fleet, path=source, max_bytes=2_000_000)
+    if not read.get("ok"):
+        return {"ok": False, "kind": "analytics_read", "error": read.get("error", "file not readable")}
+    suffix = Path(read["path"]).suffix.lower()
+    if suffix not in {".csv", ".json"}:
+        return {"ok": False, "kind": "analytics_read", "error": "source must be a .csv or .json file"}
+    rows = _analytics_rows(read["text"], suffix)
+    if not rows:
+        return {"ok": False, "kind": "analytics_read", "error": "source contains no rows"}
+    rows = rows[:limit]
+    columns = list(rows[0].keys())
+    if not columns:
+        return {"ok": False, "kind": "analytics_read", "error": "source has no columns"}
+    summary: dict[str, Any] = {}
+    numeric_columns = []
+    for column in columns:
+        values = [row.get(column) for row in rows]
+        numbers = _numeric_values(values)
+        if numbers is not None and values:
+            numeric_columns.append(column)
+            summary[column] = {
+                "kind": "numeric",
+                "min": min(numbers),
+                "max": max(numbers),
+                "mean": round(sum(numbers) / len(numbers), 6),
+            }
+        else:
+            counts: dict[str, int] = {}
+            for value in values:
+                key = str(value)
+                counts[key] = counts.get(key, 0) + 1
+            summary[column] = {
+                "kind": "text",
+                "counts": dict(sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:10]),
+            }
+    if numeric_columns:
+        value_column = numeric_columns[0]
+        labels = [str(row.get(columns[0], "")) for row in rows]
+        values = [float(row[value_column]) for row in rows]
+    else:
+        value_column = columns[0]
+        counts: dict[str, int] = {}
+        for row in rows:
+            key = str(row.get(value_column, ""))
+            counts[key] = counts.get(key, 0) + 1
+        labels = list(counts)
+        values = list(counts.values())
+    return {
+        "ok": True,
+        "kind": "analytics_read",
+        "read_only": True,
+        "source": read["path"],
+        "row_count": len(rows),
+        "columns": columns,
+        "summary": summary,
+        "chart": {
+            "type": chart,
+            "column": value_column,
+            "labels": labels[:limit],
+            "values": values[:limit],
+        },
+    }
+
+
+def report_preview(fleet, audit_path=None, data="", template="summary", audience="", **kwargs):
+    """Build a local report draft from approved data; never publishes."""
+    if len(str(data or "")) > 100_000:
+        return {"ok": False, "kind": "report_preview", "error": "data is too large"}
+    source = "registry/fleet.json"
+    if data:
+        raw = str(data).strip()
+        try:
+            payload = json.loads(raw) if raw.startswith(("{", "[")) else {"text": raw}
+        except json.JSONDecodeError as exc:
+            return {"ok": False, "kind": "report_preview", "error": f"data is not valid JSON: {exc}"}
+    else:
+        payload = {
+            "title": "Registry report draft",
+            "metrics": [
+                {"name": "agents_live", "value": fleet["counts"]["agents_live"]},
+                {"name": "skills_live", "value": fleet["counts"]["skills_live"]},
+                {"name": "tools_ready", "value": fleet["counts"]["tools_ready"]},
+            ],
+        }
+        source = "registry/fleet.json"
+    if not isinstance(payload, dict):
+        payload = {"text": str(payload)}
+    metrics = payload.get("metrics")
+    if not isinstance(metrics, list):
+        metrics = []
+    lines = ["# " + str(payload.get("title") or "Report draft"), ""]
+    if audience:
+        lines.append(f"Audience: {audience}")
+    lines.append("")
+    if metrics:
+        for item in metrics[:200]:
+            if isinstance(item, dict):
+                name = item.get("name") or item.get("metric") or "metric"
+                value = item.get("value", "")
+                lines.append(f"- {name}: {value}")
+            else:
+                lines.append(f"- {item}")
+    elif "text" in payload:
+        lines.append(str(payload["text"]))
+    else:
+        lines.append("No metrics supplied.")
+    gaps = []
+    if not metrics and "text" not in payload:
+        gaps.append("No metrics supplied; attach approved data or registry counts.")
+    if not source:
+        gaps.append("No source recorded; claims need a source.")
+    return {
+        "ok": True,
+        "kind": "report_preview",
+        "read_only": True,
+        "template": template,
+        "report": "\n".join(lines),
+        "gaps": gaps,
+        "sources": [source],
+    }
+
+
+def sdk_surface(fleet, audit_path=None, api="jarvis", client="python", **kwargs):
+    """Expose the local SDK/integration surface without creating a client."""
+    api = str(api or "jarvis").strip().lower()
+    client = str(client or "python").strip().lower()
+    if api not in {"jarvis", "local"}:
+        return {"ok": False, "kind": "sdk_surface", "error": "api must be jarvis or local"}
+    if client not in {"python", "json"}:
+        return {"ok": False, "kind": "sdk_surface", "error": "client must be python or json"}
+    counts = {
+        "agents_listed": len(fleet.get("agents", [])),
+        "agents_live": sum(1 for agent in fleet.get("agents", []) if agent.get("status") == "live"),
+        "skills_live": len(fleet.get("skills", [])),
+        "tools_ready": len(fleet.get("tools", [])),
+        "skills_proposed": fleet.get("counts", {}).get("skills_proposed", 0),
+    }
+    return {
+        "ok": True,
+        "kind": "sdk_surface",
+        "read_only": True,
+        "api": api,
+        "client": client,
+        "counts": counts,
+        "mcp_methods": list(fleet.get("mcp", {}).get("tools", [])),
+        "endpoints": ["/status", "/plan", "/run", "/audit"],
+        "notes": "Read-only surface; no client creation or writes; secrets excluded.",
+    }
+
+
 EXECUTORS = {
     "registry.counts": registry_counts,
     "backend.status": backend_status,
@@ -684,6 +1013,11 @@ EXECUTORS = {
     "mcp_status": mcp_status,
     "audit_verify": audit_verify,
     "plan_preview": plan_preview,
+    "agent_inspect": agent_inspect,
+    "github_read": github_read,
+    "analytics_read": analytics_read,
+    "report_preview": report_preview,
+    "sdk_surface": sdk_surface,
 }
 
 # ---------------------------------------------------------------- ENGINE
@@ -704,6 +1038,11 @@ READ_ONLY_EXECUTORS = frozenset(
         "mcp_status",
         "audit_verify",
         "plan_preview",
+        "agent_inspect",
+        "github_read",
+        "analytics_read",
+        "report_preview",
+        "sdk_surface",
     }
 )
 

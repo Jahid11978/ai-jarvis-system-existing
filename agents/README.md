@@ -24,8 +24,8 @@ MCP: the `jahid-fleet` server is `ai-jarvis.py mcp` (read-only JSON-RPC; smoke
 Validation: `python scripts/validate_fleet.py` — counts, ids, YES invariants,
 agent specs, generated page drift, registry and CI agreement.
 
-Skill/tool specs: 55/55 generated (0/0 undefined); 8/28 tools wired/read-only,
-20 unwired; see `skills-tools/index.json`.
+Skill/tool specs: 55/55 generated (0/0 undefined); 13/28 tools wired/read-only,
+15 unwired; see `skills-tools/index.json`.
 
 Build status/gaps: `npm run audit` (read-only) and `BUILD_GAPS.md`.
 

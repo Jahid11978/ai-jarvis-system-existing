@@ -4,24 +4,27 @@
     "Chart CPU",
     "Compare time ranges"
   ],
-  "execution": "not wired",
+  "execution": "analytics_read",
   "id": "TL-08",
   "inputs": [
-    "metrics",
-    "time range"
+    "source",
+    "chart",
+    "limit"
   ],
   "name": "Analytics chart",
   "outputs": [
     "series",
+    "summary",
     "chart data"
   ],
   "owner": null,
   "permissions": [
-    "approval_required"
+    "read_registry",
+    "read_audit"
   ],
-  "purpose": "Aggregate metrics and render chart data.",
-  "read_only": false,
+  "purpose": "Aggregate local metrics and render chart data.",
+  "read_only": true,
   "status": "ready",
-  "validation": "Read-only aggregation; no secrets; source explicit.",
-  "wired": false
+  "validation": "Read-only local CSV/JSON aggregation; no secrets; source explicit.",
+  "wired": true
 }

@@ -2,9 +2,9 @@
   "source": "jahid11978-pc-system tool specs",
   "updated": "2026-12-30",
   "counts": {
-    "total": 20,
-    "wired": 0,
-    "gated": 20
+    "total": 15,
+    "wired": 5,
+    "gated": 15
   },
   "entries": [
     {
@@ -30,44 +30,6 @@
       ],
       "executor": null,
       "note": "External speech provider; no audio is captured or sent without an approved executor."
-    },
-    {
-      "id": "TL-03",
-      "name": "Agent control",
-      "status": "needs_approval",
-      "approval": "owner",
-      "credentials": [],
-      "scopes": [],
-      "executor": null,
-      "note": "Select/inspect/control agents; control actions require owner YES."
-    },
-    {
-      "id": "TL-07",
-      "name": "GitHub live data",
-      "status": "needs_credentials",
-      "approval": "none for read; owner for write",
-      "credentials": [
-        "GitHub token or OAuth app"
-      ],
-      "scopes": [
-        "repo:read (public read may work)"
-      ],
-      "executor": null,
-      "note": "Read repo/issue/PR data; private data and Actions writes need credentials/approval."
-    },
-    {
-      "id": "TL-08",
-      "name": "Analytics chart",
-      "status": "needs_credentials",
-      "approval": "owner for writes",
-      "credentials": [
-        "analytics provider key or local dataset"
-      ],
-      "scopes": [
-        "metrics:read"
-      ],
-      "executor": null,
-      "note": "Aggregate/render chart data; external analytics needs a credential."
     },
     {
       "id": "TL-09",
@@ -208,16 +170,6 @@
       "note": "Fill/submit forms; submission requires owner approval and a target scope."
     },
     {
-      "id": "TL-22",
-      "name": "Report builder",
-      "status": "needs_approval",
-      "approval": "owner for external delivery",
-      "credentials": [],
-      "scopes": [],
-      "executor": null,
-      "note": "Build reports from approved data; local preview is read-only, delivery needs approval."
-    },
-    {
       "id": "TL-23",
       "name": "Design generator",
       "status": "needs_credentials",
@@ -230,16 +182,6 @@
       ],
       "executor": null,
       "note": "Generate design variants; generation/approval and provider credentials required."
-    },
-    {
-      "id": "TL-27",
-      "name": "SDK",
-      "status": "needs_approval",
-      "approval": "owner",
-      "credentials": [],
-      "scopes": [],
-      "executor": null,
-      "note": "Expose an SDK/integration surface; client creation/side effects need approval."
     },
     {
       "id": "TL-28",
@@ -256,5 +198,5 @@
       "note": "Inspect/trigger CI/CD; deploys/triggers require owner approval."
     }
   ],
-  "note": "Read-only gate for the 20 unwired tools; no external call is made until credentials/approval and an executor exist."
+  "note": "Read-only gate for the 15 unwired tools; no external call is made until credentials/approval and an executor exist. TL-03, TL-07, TL-08, TL-22 and TL-27 are wired read-only executors."
 }
