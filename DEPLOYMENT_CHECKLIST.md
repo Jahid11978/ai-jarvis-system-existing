@@ -32,7 +32,9 @@ deploy command.
   `missing_root_layout` (`npm run build` exited 1); `jahids-ai-all` failed with
   `module_not_found` (`npm install` exited 1). Both report `nextjs` and are not
   this repository's Vite/Python core; build/project alignment and a rollback
-  point are required before redeploying.
+  point are required before redeploying. Vercel's git deployment context shows
+  neither project linked to a repository, so the source/build configuration is
+  not available to patch from here.
 
 ## PC actions
 
