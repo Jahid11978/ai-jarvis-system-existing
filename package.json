@@ -17,6 +17,7 @@
     "jarvis:preview": "npm --prefix jarvis run preview",
     "build": "python scripts/build_index.py && python scripts/build_agents.py && python scripts/build_skills_tools.py && python scripts/build_catalogs.py && python scripts/build_collections.py && python scripts/build_proposed.py && python scripts/build_integrations.py",
     "audit": "python scripts/audit_build.py",
+    "security": "npm --prefix jarvis audit --omit=dev --audit-level=high",
     "agents:activate": "python scripts/activate_agents.py"
   }
 }

@@ -24,7 +24,7 @@ Last audited: 2026-12-30 (local). `npm run audit` re-runs the read-only check.
   TL-11 file reader, TL-12 SQLite read-only query, TL-22 local report draft,
   TL-24 backend status, TL-25 MCP status, TL-26 CLI plan preview, and TL-27
   local SDK surface. The other 14 are explicitly unwired.
-- `index.html` current (unified control dashboard: 20 agents, 27 skills, 28 tools), MCP 17/17, 97 tests passing, JARVIS build passing.
+- `index.html` current (unified control dashboard: 20 agents, 27 skills, 28 tools), MCP 17/17, 97 tests passing, JARVIS build passing, Dependabot 0 open / 72 closed, and `jarvis` audit 0 high/critical.
 - 198/198 catalog entries are cataloged from catalogs/source.json (90 capabilities,
   48 protocols, 60 system parts); 0 are live. The entries name the architecture
   components, but they are not promoted as live capabilities.

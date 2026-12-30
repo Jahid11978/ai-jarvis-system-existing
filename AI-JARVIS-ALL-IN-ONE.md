@@ -151,7 +151,8 @@ credentials/links.
   0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog entries cataloged
   0 live, 120/120 proposed entries cataloged (0 live); 97 tests; MCP 17/17;
   single-file core executes read-only; JARVIS
-  dashboard builds; no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
+  dashboard builds; no deploy. Dependabot: 0 open / 72 closed; `jarvis` audit
+  0 high/critical. Remaining build gaps are in `BUILD_GAPS.md`.
 
 ## 9. Build prerequisites / blocked / external
 
@@ -160,7 +161,7 @@ Local build prerequisites: Python 3.12+, Node 20.19+ / npm 9+, and git. Run
 `npm run verify` for the full gate, and `npm run jarvis:build` for the dashboard.
 
 Remaining build gaps: 55/55 skill/tool specs are generated (0/0 undefined) but
-15/28 tools are unwired; 198/198 catalog entries are cataloged (0 live);
+14/28 tools are unwired; 198/198 catalog entries are cataloged (0 live);
 0/20 agents are planned (all 20 live); 120 proposed entries are not live.
 See `BUILD_GAPS.md` for the table. The local build is not blocked by these; they
 need source data or owner approval.

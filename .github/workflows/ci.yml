@@ -67,6 +67,10 @@ jobs:
         working-directory: jarvis
         run: npm ci
 
+      - name: Audit dashboard dependencies (high/critical gate)
+        working-directory: jarvis
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build dashboard
         working-directory: jarvis
         run: npm run build
