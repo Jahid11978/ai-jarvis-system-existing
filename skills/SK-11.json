@@ -1,0 +1,27 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Build a task list",
+    "Draft a follow-up"
+  ],
+  "execution": "capability",
+  "id": "SK-11",
+  "inputs": [
+    "approved items",
+    "owners",
+    "due"
+  ],
+  "name": "Tasks",
+  "outputs": [
+    "task list",
+    "updates",
+    "follow-ups"
+  ],
+  "owner": "Tasks assistant",
+  "permissions": [],
+  "purpose": "Create/track/follow up tasks from approved context; no external writes without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No external write; ownership/due explicit; approval flagged.",
+  "wired": false
+}

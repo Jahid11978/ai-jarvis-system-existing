@@ -1,0 +1,12 @@
+{
+  "description": "Twenty live agents with roles, scopes, permissions, and activation state.",
+  "group": "Agents",
+  "id": "CAP-011",
+  "index": 11,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Fleet registry",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

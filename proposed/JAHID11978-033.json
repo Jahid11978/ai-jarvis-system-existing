@@ -1,0 +1,18 @@
+{
+  "category": "Tool wiring",
+  "category_index": 4,
+  "description": "Identify the account, scopes, and approval needed.",
+  "id": "JAHID11978-033",
+  "index": 33,
+  "live": false,
+  "name": "Request a credential scope",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

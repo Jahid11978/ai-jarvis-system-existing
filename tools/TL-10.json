@@ -1,0 +1,28 @@
+{
+  "category": "Data",
+  "examples": [
+    "Search a query",
+    "Return citations"
+  ],
+  "execution": "not wired",
+  "id": "TL-10",
+  "inputs": [
+    "query",
+    "filters"
+  ],
+  "name": "Web search",
+  "outputs": [
+    "results",
+    "urls",
+    "snippets"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Search the web and return citations.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No fetch/write; citations; provider credentials/approval.",
+  "wired": false
+}

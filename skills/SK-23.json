@@ -1,0 +1,26 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Triage chat",
+    "Draft a reply"
+  ],
+  "execution": "capability",
+  "id": "SK-23",
+  "inputs": [
+    "approved messages",
+    "policy"
+  ],
+  "name": "Chat bot",
+  "outputs": [
+    "intent",
+    "reply draft",
+    "missing info"
+  ],
+  "owner": "Chat bot",
+  "permissions": [],
+  "purpose": "Classify/draft chat replies from approved context; no send.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No send; context cited; intent explicit.",
+  "wired": false
+}

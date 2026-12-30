@@ -1,0 +1,18 @@
+{
+  "category": "Security review",
+  "category_index": 9,
+  "description": "Exercise a safe security check and report results.",
+  "id": "JAHID11978-086",
+  "index": 86,
+  "live": false,
+  "name": "Run a security test",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

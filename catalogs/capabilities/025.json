@@ -1,0 +1,12 @@
+{
+  "description": "Tracks skill manifest revisions and stale references.",
+  "group": "Skills",
+  "id": "CAP-025",
+  "index": 25,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Versions",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

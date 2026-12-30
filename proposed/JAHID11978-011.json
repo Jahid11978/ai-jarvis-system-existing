@@ -1,0 +1,18 @@
+{
+  "category": "Agent lifecycle",
+  "category_index": 2,
+  "description": "Record owner-approved activation without starting runtime execution.",
+  "id": "JAHID11978-011",
+  "index": 11,
+  "live": false,
+  "name": "Activate a live agent",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

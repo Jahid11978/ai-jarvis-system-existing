@@ -1,0 +1,18 @@
+{
+  "category": "Skill curation",
+  "category_index": 3,
+  "description": "Archive an unused skill with provenance.",
+  "id": "JAHID11978-030",
+  "index": 30,
+  "live": false,
+  "name": "Archive a skill",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

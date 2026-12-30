@@ -91,17 +91,36 @@ def check_release(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     paths = {
         "registry.json": root / "registry.json",
-        "CHANGELOG.md": root / "CHANGELOG.md",
         "registry/fleet.json": root / "registry" / "fleet.json",
         "registry/aom-source.json": root / "registry" / "aom-source.json",
         "registry/proposed.json": root / "registry" / "proposed.json",
-        "mcp/fleet_server.py": root / "mcp" / "fleet_server.py",
-        "web/package.json": root / "web" / "package.json",
+        "ai-jarvis.py": root / "ai-jarvis.py",
+        "scripts/build_agents.py": root / "scripts" / "build_agents.py",
+        "scripts/build_skills_tools.py": root / "scripts" / "build_skills_tools.py",
+        "scripts/build_catalogs.py": root / "scripts" / "build_catalogs.py",
+        "scripts/build_collections.py": root / "scripts" / "build_collections.py",
+        "scripts/build_proposed.py": root / "scripts" / "build_proposed.py",
+        "proposed/index.json": root / "proposed" / "index.json",
+        "collections/index.json": root / "collections" / "index.json",
+        "assistants/index.json": root / "assistants" / "index.json",
+        "workers/index.json": root / "workers" / "index.json",
+        "bots/index.json": root / "bots" / "index.json",
+        "agents/skills/index.json": root / "agents" / "skills" / "index.json",
+        "scripts/activate_agents.py": root / "scripts" / "activate_agents.py",
+        "skills-tools/index.json": root / "skills-tools" / "index.json",
+        "catalogs/index.json": root / "catalogs" / "index.json",
+        "DEPLOYMENT_CHECKLIST.md": root / "DEPLOYMENT_CHECKLIST.md",
+        "integrations/index.json": root / "integrations" / "index.json",
+        "integrations/source.json": root / "integrations" / "source.json",
+        "scripts/build_integrations.py": root / "scripts" / "build_integrations.py",
+        "scripts/audit_build.py": root / "scripts" / "audit_build.py",
+        "BUILD_GAPS.md": root / "BUILD_GAPS.md",
+        "agents/index.json": root / "agents" / "index.json",
+        "jarvis/package.json": root / "jarvis" / "package.json",
+        "jarvis/src/App.tsx": root / "jarvis" / "src" / "App.tsx",
+        "jarvis/README.md": root / "jarvis" / "README.md",
         ".github/workflows/deploy.yml": root / ".github" / "workflows" / "deploy.yml",
-        "system/cli.py": root / "system" / "cli.py",
-        "system/engine.py": root / "system" / "engine.py",
-        "SYSTEM.md": root / "SYSTEM.md",
-        "STRUCTURE.md": root / "STRUCTURE.md",
+        "AI-JARVIS-ALL-IN-ONE.md": root / "AI-JARVIS-ALL-IN-ONE.md",
     }
     for label, path in paths.items():
         if not path.exists():
@@ -111,7 +130,7 @@ def check_release(root: Path = ROOT) -> list[str]:
         return errors
 
     registry = json.loads(paths["registry.json"].read_text(encoding="utf-8"))
-    changelog = paths["CHANGELOG.md"].read_text(encoding="utf-8")
+    changelog = paths["AI-JARVIS-ALL-IN-ONE.md"].read_text(encoding="utf-8")
     errors += check_version(registry, changelog)
 
     errors += check_secrets(paths.values())
@@ -130,14 +149,10 @@ def check_release(root: Path = ROOT) -> list[str]:
     if proposed.get("total_proposed_skills") != 120 or proposed.get("categories") != 12:
         errors.append("proposed catalog must be 120 skills across 12 categories")
 
-    mcp_text = paths["mcp/fleet_server.py"].read_text(encoding="utf-8")
+    mcp_text = paths["ai-jarvis.py"].read_text(encoding="utf-8")
     for tool in fleet.get("mcp", {}).get("tools", []):
         if tool not in mcp_text:
-            errors.append(f"mcp/fleet_server.py does not expose {tool}")
-
-    web_pkg = json.loads(paths["web/package.json"].read_text(encoding="utf-8"))
-    if "vite build" not in web_pkg.get("scripts", {}).get("build", ""):
-        errors.append("web/package.json build script does not run vite build")
+            errors.append(f"ai-jarvis.py does not expose {tool}")
 
     deploy = paths[".github/workflows/deploy.yml"].read_text(encoding="utf-8")
     if "workflow_dispatch" not in deploy:

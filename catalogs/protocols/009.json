@@ -1,0 +1,12 @@
+{
+  "description": "Secret reference instead of an inline value.",
+  "group": "Auth",
+  "id": "PRT-009",
+  "index": 9,
+  "kind": "protocols",
+  "live": false,
+  "name": "API key",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

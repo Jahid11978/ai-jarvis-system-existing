@@ -1,0 +1,18 @@
+{
+  "category": "Integration onboarding",
+  "category_index": 6,
+  "description": "Define the approval trigger and rollback for writes.",
+  "id": "JAHID11978-055",
+  "index": 55,
+  "live": false,
+  "name": "Draft a write approval",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

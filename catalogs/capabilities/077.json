@@ -1,0 +1,12 @@
+{
+  "description": "Read-only JSON-RPC method list and smoke status.",
+  "group": "UI",
+  "id": "CAP-077",
+  "index": 77,
+  "kind": "capabilities",
+  "live": false,
+  "name": "MCP console",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

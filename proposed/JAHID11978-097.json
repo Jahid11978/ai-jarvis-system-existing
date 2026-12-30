@@ -1,0 +1,18 @@
+{
+  "category": "Reporting",
+  "category_index": 10,
+  "description": "Produce a portable report without secrets.",
+  "id": "JAHID11978-097",
+  "index": 97,
+  "live": false,
+  "name": "Export a report",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

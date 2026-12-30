@@ -1,0 +1,64 @@
+{
+  "category": "Bots",
+  "counts": {
+    "skills": 6
+  },
+  "note": "Canonical specs live in skills/<id>.json; this manifest is generated.",
+  "skills": [
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-22",
+      "name": "Voice bot",
+      "owner": "Voice bot",
+      "spec": "skills/SK-22.json",
+      "status": "ready"
+    },
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-23",
+      "name": "Chat bot",
+      "owner": "Chat bot",
+      "spec": "skills/SK-23.json",
+      "status": "ready"
+    },
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-24",
+      "name": "Reminder bot",
+      "owner": "Reminder bot",
+      "spec": "skills/SK-24.json",
+      "status": "ready"
+    },
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-25",
+      "name": "Notification bot",
+      "owner": "Alerts bot",
+      "spec": "skills/SK-25.json",
+      "status": "ready"
+    },
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-26",
+      "name": "GitHub bot",
+      "owner": "Repo bot",
+      "spec": "skills/SK-26.json",
+      "status": "ready"
+    },
+    {
+      "category": "Bots",
+      "fields_undefined": [],
+      "id": "SK-27",
+      "name": "Form bot",
+      "owner": "Forms bot",
+      "spec": "skills/SK-27.json",
+      "status": "ready"
+    }
+  ],
+  "source": "registry/fleet.json"
+}

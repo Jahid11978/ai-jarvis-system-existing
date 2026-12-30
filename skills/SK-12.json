@@ -1,0 +1,26 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Summarize notes",
+    "List actions"
+  ],
+  "execution": "capability",
+  "id": "SK-12",
+  "inputs": [
+    "approved notes",
+    "participants"
+  ],
+  "name": "Meetings",
+  "outputs": [
+    "summary",
+    "actions",
+    "decisions"
+  ],
+  "owner": "Meetings assistant",
+  "permissions": [],
+  "purpose": "Summarize approved notes and extract decisions/actions/owners; no scheduling.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Every action has evidence; no scheduling; ambiguity flagged.",
+  "wired": false
+}

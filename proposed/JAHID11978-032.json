@@ -1,0 +1,18 @@
+{
+  "category": "Tool wiring",
+  "category_index": 4,
+  "description": "Register a bounded executor and update the tool spec.",
+  "id": "JAHID11978-032",
+  "index": 32,
+  "live": false,
+  "name": "Add a read-only executor",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

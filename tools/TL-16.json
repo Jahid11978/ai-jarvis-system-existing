@@ -1,0 +1,28 @@
+{
+  "category": "Communication",
+  "examples": [
+    "Draft an alert",
+    "Send after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-16",
+  "inputs": [
+    "channel",
+    "event",
+    "message"
+  ],
+  "name": "Notifications",
+  "outputs": [
+    "sent",
+    "status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Send notifications/alerts.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No send without approval; dedupe/privacy; external.",
+  "wired": false
+}

@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Given a goal, produce a step plan",
+    "Identify blocked steps"
+  ],
+  "execution": "capability",
+  "id": "SK-01",
+  "inputs": [
+    "goal",
+    "registry context"
+  ],
+  "name": "Orchestration",
+  "outputs": [
+    "plan",
+    "routing",
+    "risks"
+  ],
+  "owner": "Core agent",
+  "permissions": [],
+  "purpose": "Coordinate agents, tasks, and steps into a read-only plan.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Every step maps to an agent/tool or is blocked; no consequential action without YES.",
+  "wired": false
+}

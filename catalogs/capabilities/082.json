@@ -1,0 +1,12 @@
+{
+  "description": "Runs unit, integration, MCP smoke, release, and core execution checks.",
+  "group": "Operations",
+  "id": "CAP-082",
+  "index": 82,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Test",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,29 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Inspect a pipeline",
+    "Trigger after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-28",
+  "inputs": [
+    "repo",
+    "pipeline",
+    "ref"
+  ],
+  "name": "CI/CD",
+  "outputs": [
+    "status",
+    "logs",
+    "actions"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Inspect/trigger CI/CD.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No deploy/write without approval; approval/external; read-only inspection.",
+  "wired": false
+}

@@ -1,0 +1,18 @@
+{
+  "category": "PC operations",
+  "category_index": 8,
+  "description": "Require explicit approval and scope before autorun.",
+  "id": "JAHID11978-078",
+  "index": 78,
+  "live": false,
+  "name": "Enable autorun with approval",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

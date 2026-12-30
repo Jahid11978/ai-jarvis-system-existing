@@ -1,0 +1,26 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Fill a form draft",
+    "Check required fields"
+  ],
+  "execution": "capability",
+  "id": "SK-27",
+  "inputs": [
+    "approved form/data",
+    "rules"
+  ],
+  "name": "Form bot",
+  "outputs": [
+    "fields",
+    "validation",
+    "submission draft"
+  ],
+  "owner": "Forms bot",
+  "permissions": [],
+  "purpose": "Read/fill forms from approved data; no submission without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No submit; validation errors explicit; approval flagged.",
+  "wired": false
+}

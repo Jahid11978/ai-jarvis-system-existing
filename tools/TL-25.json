@@ -1,0 +1,29 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Call a read-only tool",
+    "Send a malformed request"
+  ],
+  "execution": "mcp_status",
+  "id": "TL-25",
+  "inputs": [
+    "JSON-RPC request",
+    "registry"
+  ],
+  "name": "MCP server",
+  "outputs": [
+    "response",
+    "error"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "search_registry",
+    "read_audit"
+  ],
+  "purpose": "Expose read-only MCP tools.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only tools; malformed requests fail closed; no writes.",
+  "wired": true
+}

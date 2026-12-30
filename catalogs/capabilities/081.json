@@ -1,0 +1,12 @@
+{
+  "description": "Regenerates index, agents, specs, catalogs, proposed, and collections.",
+  "group": "Operations",
+  "id": "CAP-081",
+  "index": 81,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Build",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

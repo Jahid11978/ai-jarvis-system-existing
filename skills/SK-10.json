@@ -1,0 +1,27 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Outline a doc",
+    "Review a draft"
+  ],
+  "execution": "capability",
+  "id": "SK-10",
+  "inputs": [
+    "approved source",
+    "doc type",
+    "checklist"
+  ],
+  "name": "Documents",
+  "outputs": [
+    "outline",
+    "review",
+    "gaps"
+  ],
+  "owner": "Docs assistant",
+  "permissions": [],
+  "purpose": "Create/review outlines, summaries, and doc checklists; no publish without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No claim without source; no publish; checklist complete.",
+  "wired": false
+}

@@ -11,7 +11,12 @@
   "os": "Windows 11",
   "mode": "report-only",
   "yes_gate": true,
-  "agents": {"listed": 20, "live": 7, "planned": 13, "active": "7 of 7"},
+  "agents": {
+    "listed": 20,
+    "live": 20,
+    "planned": 0,
+    "active": "20 of 20"
+  },
   "fleet_file": "registry/fleet.json",
   "mcp_server": "mcp/fleet_server.py",
   "skills_live": 27,
@@ -20,7 +25,19 @@
   "capabilities": 90,
   "protocols": 48,
   "system_parts": 60,
-  "sections": ["agents", "assistants", "workers", "bots", "skills-tools", "protocols", "capabilities", "system", "pc-autorun", "skydrive-jahid", "audit"],
+  "sections": [
+    "agents",
+    "assistants",
+    "workers",
+    "bots",
+    "skills-tools",
+    "protocols",
+    "capabilities",
+    "system",
+    "pc-autorun",
+    "skydrive-jahid",
+    "audit"
+  ],
   "backend": "https://jahids-jarvis-api.mdjahid11978.workers.dev",
-  "checked": "2026-12-23"
+  "checked": "2026-12-26"
 }

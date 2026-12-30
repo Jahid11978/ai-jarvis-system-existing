@@ -1,54 +1,47 @@
-# Deployment checklist
+# Deployment checklist — jahid11978 PC System
 
-Owner: Jahid · Private · Status: NOT DEPLOYED
+Status: **local build ready; no deployment performed.** This file is a gate, not a
+deploy command.
 
-No deployment has been performed. This file is the gate that must be completed
-before any deployment, and every step needs the owner's explicit YES.
+## Required before any deploy
 
-## 1. Pre-flight
+- [ ] Target/environment named (preview, staging, or production).
+- [ ] Rollback point identified (previous deployment/state and verification path).
+- [ ] Owner YES recorded for this specific deploy.
+- [ ] `npm run verify` passes locally.
+- [ ] `npm run audit` shows no local build failures.
+- [ ] Production secrets/environment configured without committing values.
+- [ ] Post-deploy health check and incident owner defined.
 
-- [ ] `python scripts/release_policy.py` passes
-- [ ] `python scripts/validate_fleet.py` passes
-- [ ] `python scripts/smoke_mcp.py` passes
-- [ ] `python -m unittest discover -s tests -v` passes
-- [ ] `npm run build` in `web/` passes
-- [ ] If deploying the static frontend: Vercel Root Directory = `web`, Node 24, build `npm run build`, output `dist`
-- [ ] `python -m system run "check registry" --execute` exits 0
-- [ ] `python -m system run "deploy the app" --execute` exits 2 (needs YES)
-- [ ] `python -c "from system.audit import verify; print(verify())"` reports ok
-- [ ] Registry version and CHANGELOG entry match (`registry.json`)
-- [ ] No secrets, `.env`, `node_modules`, `dist` or shortcuts are tracked
-- [ ] Backup/export of the current registry and app exists
+## Current local state
 
-## 2. Approval
+- 20/20 agents live, 27 skills, 28 tools; 8/28 tools wired/read-only.
+- 198/198 catalog entries cataloged, 0 live; 120/120 proposals cataloged, 0 live.
+- 87 tests passing; MCP smoke 17/17; release policy passes.
+- Build artifacts generated; no deploy command is bundled.
 
-- [ ] Owner reviews the diff and says YES explicitly
-- [ ] Deployment target and environment are named
-- [ ] Rollback target is named
+## External status observed 2026-12-30
 
-## 3. Deploy (only after approval)
+- GitHub: `origin` is `https://github.com/Jahid11978/ai-jarvis-system.git` and
+  read/auth access works. Rename/privacy/transfer/repoint still require explicit
+  owner intent; the feature branch `feat/desktop-console-customize` (`8a354665`) was pushed, and main merge is pending review.
+- Supabase: OAuth connection is active, but a project ref is required for
+  read-only SQL. Do not guess a ref.
+- Vercel: two projects (`jahids-ai-agent`, `jahids-ai-all`) were found; their
+  latest production deployments are in `ERROR`. Build/project alignment is
+  required before redeploying. This repository is a single-file Vite/Python core,
+  not the Next.js framework those projects report.
 
-- [ ] Run the approved deploy command in the approved environment
-- [ ] Confirm the release gate ran in the deploy workflow
-- [ ] Record the commit SHA and timestamp
+## PC actions
 
-## 4. Verify
+- Report-only by default: process/service/disk/status checks do not change anything.
+- Stop, disable, autorun, restore, or any PC change requires item-level owner YES,
+  a rollback plan, and an audit entry. No silent background operation.
 
-- [ ] Registry and counts load from the deployed origin
-- [ ] MCP server responds to `fleet.list`, `fleet.get`, `backend.status`, `registry.search`, `activity.log`, `audit.verify`, and `plan.preview`
-- [ ] Backend status endpoint responds read-only
-- [ ] Frontend build is served and the browser shows 20/27/28
-- [ ] No error logs in the first minutes
+## Deploy order
 
-## 5. Rollback
-
-- [ ] Previous artifact/commit is retained
-- [ ] Rollback command is known and tested in a non-production setting
-- [ ] If verification fails: stop, roll back, report; do not patch live
-
-## Rules
-
-- Report-only on the PC; stop nothing.
-- No production changes without explicit owner approval.
-- No secrets in the repository, logs or chat.
-- A failed check is a stop, not a warning.
+1. Confirm target/environment/rollback and owner YES.
+2. Run `npm run verify` and `npm run audit`.
+3. Build/preview the intended target; verify health.
+4. Promote only if the preview passes and the rollback point is recorded.
+5. Verify production, then record the result and any rollback need.

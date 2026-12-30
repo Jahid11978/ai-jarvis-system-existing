@@ -1,0 +1,12 @@
+{
+  "description": "Wiring, executor, read-only, and approval state.",
+  "group": "UI",
+  "id": "CAP-074",
+  "index": 74,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Tool inspector",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

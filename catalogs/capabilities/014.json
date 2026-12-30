@@ -1,0 +1,12 @@
+{
+  "description": "Live, planned, active, and retired states with explicit transitions.",
+  "group": "Agents",
+  "id": "CAP-014",
+  "index": 14,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Lifecycle",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

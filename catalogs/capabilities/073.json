@@ -1,0 +1,12 @@
+{
+  "description": "Category filter and skill details.",
+  "group": "UI",
+  "id": "CAP-073",
+  "index": 73,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Skill browser",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "Registry triage",
+  "category_index": 1,
+  "description": "Compare catalog/proposed files with counts and index metadata.",
+  "id": "JAHID11978-005",
+  "index": 5,
+  "live": false,
+  "name": "Check catalog slot drift",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

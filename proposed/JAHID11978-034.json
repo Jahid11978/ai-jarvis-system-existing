@@ -1,0 +1,18 @@
+{
+  "category": "Tool wiring",
+  "category_index": 4,
+  "description": "Define the YES trigger, scope, and rollback for a write tool.",
+  "id": "JAHID11978-034",
+  "index": 34,
+  "live": false,
+  "name": "Draft an approval policy",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

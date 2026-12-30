@@ -1,0 +1,12 @@
+{
+  "description": "Deterministic steps, risks, and YES requirements.",
+  "group": "UI",
+  "id": "CAP-075",
+  "index": 75,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Plan preview",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

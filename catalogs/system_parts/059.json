@@ -1,0 +1,12 @@
+{
+  "description": "Restores a backup or rollback point.",
+  "group": "Operations",
+  "id": "SYS-059",
+  "index": 59,
+  "kind": "system_parts",
+  "live": false,
+  "name": "Restore",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

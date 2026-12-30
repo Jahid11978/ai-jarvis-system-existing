@@ -1,0 +1,26 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Draft a voice prompt",
+    "Summarize a transcript"
+  ],
+  "execution": "capability",
+  "id": "SK-22",
+  "inputs": [
+    "approved voice data",
+    "transcripts"
+  ],
+  "name": "Voice bot",
+  "outputs": [
+    "prompts",
+    "summaries",
+    "gaps"
+  ],
+  "owner": "Voice bot",
+  "permissions": [],
+  "purpose": "Build/read-only voice prompts and transcript summaries; no audio send.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No audio/send; approved data; no execution.",
+  "wired": false
+}

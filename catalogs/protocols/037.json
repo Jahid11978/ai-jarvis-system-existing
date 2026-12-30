@@ -1,0 +1,12 @@
+{
+  "description": "Reproducible dashboard and asset build.",
+  "group": "Build/Deploy",
+  "id": "PRT-037",
+  "index": 37,
+  "kind": "protocols",
+  "live": false,
+  "name": "npm build",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

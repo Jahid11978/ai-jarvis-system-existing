@@ -1,0 +1,18 @@
+{
+  "category": "Tool wiring",
+  "category_index": 4,
+  "description": "Align tools/tools index and generated specs.",
+  "id": "JAHID11978-040",
+  "index": 40,
+  "live": false,
+  "name": "Reconcile tool specs",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

@@ -1,0 +1,28 @@
+{
+  "category": "Data",
+  "examples": [
+    "Read a namespace",
+    "Write a redacted entry"
+  ],
+  "execution": "not wired",
+  "id": "TL-09",
+  "inputs": [
+    "namespace",
+    "entry",
+    "query"
+  ],
+  "name": "Memory store",
+  "outputs": [
+    "entries",
+    "write status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Read/write memory entries with redaction.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No secrets/personal data; write requires approval; redaction.",
+  "wired": false
+}

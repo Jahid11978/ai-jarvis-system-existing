@@ -1,0 +1,18 @@
+{
+  "category": "Catalog source",
+  "category_index": 5,
+  "description": "Produce a portable JSON/CSV view without secrets.",
+  "id": "JAHID11978-048",
+  "index": 48,
+  "live": false,
+  "name": "Export a catalog",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

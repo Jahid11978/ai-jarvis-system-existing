@@ -1,0 +1,12 @@
+{
+  "description": "Twenty-eight tool specs with purpose, permissions, and wiring state.",
+  "group": "Tools",
+  "id": "CAP-031",
+  "index": 31,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Tool registry",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

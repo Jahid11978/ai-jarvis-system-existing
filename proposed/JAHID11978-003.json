@@ -1,0 +1,18 @@
+{
+  "category": "Registry triage",
+  "category_index": 1,
+  "description": "Find duplicate ids, names, or near-duplicate skill manifests.",
+  "id": "JAHID11978-003",
+  "index": 3,
+  "live": false,
+  "name": "Detect duplicate skills",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

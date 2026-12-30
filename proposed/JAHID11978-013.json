@@ -1,0 +1,18 @@
+{
+  "category": "Agent lifecycle",
+  "category_index": 2,
+  "description": "Map skill, tool, and agent dependencies for the selected agent.",
+  "id": "JAHID11978-013",
+  "index": 13,
+  "live": false,
+  "name": "Review agent dependencies",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

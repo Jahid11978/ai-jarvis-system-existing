@@ -1,0 +1,27 @@
+{
+  "category": "Data",
+  "examples": [
+    "Chart CPU",
+    "Compare time ranges"
+  ],
+  "execution": "not wired",
+  "id": "TL-08",
+  "inputs": [
+    "metrics",
+    "time range"
+  ],
+  "name": "Analytics chart",
+  "outputs": [
+    "series",
+    "chart data"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Aggregate metrics and render chart data.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "Read-only aggregation; no secrets; source explicit.",
+  "wired": false
+}

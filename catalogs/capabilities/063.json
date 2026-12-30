@@ -1,0 +1,12 @@
+{
+  "description": "Detects keys, tokens, and private keys without printing values.",
+  "group": "Security",
+  "id": "CAP-063",
+  "index": 63,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Secret scan",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "UX/accessibility",
+  "category_index": 11,
+  "description": "Check text/control contrast against the theme.",
+  "id": "JAHID11978-105",
+  "index": 105,
+  "live": false,
+  "name": "Verify color contrast",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

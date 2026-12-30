@@ -1,0 +1,18 @@
+{
+  "category": "Registry triage",
+  "category_index": 1,
+  "description": "Separate proposed proposals from live skills and tools.",
+  "id": "JAHID11978-006",
+  "index": 6,
+  "live": false,
+  "name": "Compare proposed vs live",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

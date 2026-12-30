@@ -1,0 +1,29 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Fill a draft",
+    "Submit after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-21",
+  "inputs": [
+    "form",
+    "data",
+    "rules"
+  ],
+  "name": "Form filler",
+  "outputs": [
+    "filled form",
+    "validation",
+    "submit status"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Fill/submit forms.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No submit without approval; validation; external.",
+  "wired": false
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Accessible names and roles for controls.",
+  "group": "UI",
+  "id": "PRT-021",
+  "index": 21,
+  "kind": "protocols",
+  "live": false,
+  "name": "ARIA labels",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

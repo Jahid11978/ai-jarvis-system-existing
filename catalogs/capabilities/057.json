@@ -1,0 +1,12 @@
+{
+  "description": "Human-readable status, audit, and gap reports.",
+  "group": "Data",
+  "id": "CAP-057",
+  "index": 57,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Reports",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

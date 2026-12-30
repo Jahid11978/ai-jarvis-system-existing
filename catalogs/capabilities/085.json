@@ -1,0 +1,12 @@
+{
+  "description": "Restores the previous deployment or state and verifies health.",
+  "group": "Operations",
+  "id": "CAP-085",
+  "index": 85,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Rollback",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

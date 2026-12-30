@@ -1,0 +1,12 @@
+{
+  "description": "Bounded, allowlisted text/JSON file exchange.",
+  "group": "Communication",
+  "id": "PRT-006",
+  "index": 6,
+  "kind": "protocols",
+  "live": false,
+  "name": "File transfer",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Routes goals to the least-privileged capable agent.",
+  "group": "Agents",
+  "id": "CAP-020",
+  "index": 20,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Delegation",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

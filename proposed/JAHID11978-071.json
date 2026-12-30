@@ -1,0 +1,18 @@
+{
+  "category": "PC operations",
+  "category_index": 8,
+  "description": "Collect read-only PC status and drift data.",
+  "id": "JAHID11978-071",
+  "index": 71,
+  "live": false,
+  "name": "Report PC status",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

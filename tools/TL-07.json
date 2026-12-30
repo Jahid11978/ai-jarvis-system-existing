@@ -1,0 +1,29 @@
+{
+  "category": "Data",
+  "examples": [
+    "Read an issue",
+    "List PRs"
+  ],
+  "execution": "not wired",
+  "id": "TL-07",
+  "inputs": [
+    "repo",
+    "query",
+    "token scope"
+  ],
+  "name": "GitHub live data",
+  "outputs": [
+    "data",
+    "rate limit",
+    "errors"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Read GitHub repo/issue/PR data.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No write/push; token scope/approval; no secrets in output.",
+  "wired": false
+}

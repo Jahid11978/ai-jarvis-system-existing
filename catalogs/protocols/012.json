@@ -1,0 +1,12 @@
+{
+  "description": "Non-interactive identity with minimal roles.",
+  "group": "Auth",
+  "id": "PRT-012",
+  "index": 12,
+  "kind": "protocols",
+  "live": false,
+  "name": "Service account",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "Deployment",
+  "category_index": 7,
+  "description": "Record impact, evidence, and the safe next step.",
+  "id": "JAHID11978-070",
+  "index": 70,
+  "live": false,
+  "name": "Open a deployment incident",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

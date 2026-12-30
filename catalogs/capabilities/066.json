@@ -1,0 +1,12 @@
+{
+  "description": "Explicit YES and per-item authorization.",
+  "group": "Security",
+  "id": "CAP-066",
+  "index": 66,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Approval gate",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

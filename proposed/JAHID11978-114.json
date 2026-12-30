@@ -1,0 +1,18 @@
+{
+  "category": "Maintenance",
+  "category_index": 12,
+  "description": "Run verify/build/tests and report real results.",
+  "id": "JAHID11978-114",
+  "index": 114,
+  "live": false,
+  "name": "Run the full test suite",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

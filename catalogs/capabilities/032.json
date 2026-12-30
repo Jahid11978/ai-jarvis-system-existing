@@ -1,0 +1,12 @@
+{
+  "description": "Finds tools by id, name, category, permission, and executor.",
+  "group": "Tools",
+  "id": "CAP-032",
+  "index": 32,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Tool search",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

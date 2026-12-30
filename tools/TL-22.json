@@ -1,0 +1,28 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Draft a report",
+    "Review gaps"
+  ],
+  "execution": "not wired",
+  "id": "TL-22",
+  "inputs": [
+    "data",
+    "template",
+    "audience"
+  ],
+  "name": "Report builder",
+  "outputs": [
+    "report",
+    "gaps"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Build reports from approved data.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No claim without source; no publish; external/write approval.",
+  "wired": false
+}

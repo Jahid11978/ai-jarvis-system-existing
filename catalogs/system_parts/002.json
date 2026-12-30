@@ -1,0 +1,12 @@
+{
+  "description": "Decides read-only vs consequential and the YES requirement.",
+  "group": "Core",
+  "id": "SYS-002",
+  "index": 2,
+  "kind": "system_parts",
+  "live": false,
+  "name": "Policy",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

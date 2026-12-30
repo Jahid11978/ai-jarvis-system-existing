@@ -1,0 +1,12 @@
+{
+  "description": "Owner YES before consequential actions.",
+  "group": "Security",
+  "id": "PRT-033",
+  "index": 33,
+  "kind": "protocols",
+  "live": false,
+  "name": "Approval gate",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "One JSON object per audit or state line.",
+  "group": "Data",
+  "id": "PRT-013",
+  "index": 13,
+  "kind": "protocols",
+  "live": false,
+  "name": "JSONL",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

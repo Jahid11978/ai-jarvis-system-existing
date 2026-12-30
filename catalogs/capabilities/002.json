@@ -1,0 +1,12 @@
+{
+  "description": "Converts a goal into a deterministic recon, act, and verify plan.",
+  "group": "Core",
+  "id": "CAP-002",
+  "index": 2,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Planner",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

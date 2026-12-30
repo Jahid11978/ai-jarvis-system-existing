@@ -1,0 +1,18 @@
+{
+  "category": "PC operations",
+  "category_index": 8,
+  "description": "Remove autorun and record the change.",
+  "id": "JAHID11978-079",
+  "index": 79,
+  "live": false,
+  "name": "Disable autorun",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

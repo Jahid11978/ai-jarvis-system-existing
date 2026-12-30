@@ -1,0 +1,18 @@
+{
+  "category": "Integration onboarding",
+  "category_index": 6,
+  "description": "Explain credentials, scopes, and safe next steps.",
+  "id": "JAHID11978-060",
+  "index": 60,
+  "live": false,
+  "name": "Document integration handoff",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

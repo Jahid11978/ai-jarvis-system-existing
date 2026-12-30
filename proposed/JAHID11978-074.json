@@ -1,0 +1,18 @@
+{
+  "category": "PC operations",
+  "category_index": 8,
+  "description": "Snapshot the target state before a change.",
+  "id": "JAHID11978-074",
+  "index": 74,
+  "live": false,
+  "name": "Create a backup",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

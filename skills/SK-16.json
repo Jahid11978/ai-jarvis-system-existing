@@ -1,0 +1,26 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Propose grouping",
+    "Find duplicates"
+  ],
+  "execution": "capability",
+  "id": "SK-16",
+  "inputs": [
+    "file inventory",
+    "policy"
+  ],
+  "name": "File organization",
+  "outputs": [
+    "proposals",
+    "risks",
+    "dry-run checks"
+  ],
+  "owner": "Files worker",
+  "permissions": [],
+  "purpose": "Review inventory/policy and propose organization; no moves/writes.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No move/delete/write; every proposal has a dry-run check.",
+  "wired": false
+}

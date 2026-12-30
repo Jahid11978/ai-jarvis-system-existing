@@ -1,0 +1,18 @@
+{
+  "category": "UX/accessibility",
+  "category_index": 11,
+  "description": "Check progress/empty/error states.",
+  "id": "JAHID11978-107",
+  "index": 107,
+  "live": false,
+  "name": "Inspect loading states",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

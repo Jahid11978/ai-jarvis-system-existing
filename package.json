@@ -6,21 +6,17 @@
     "node": ">=20.19",
     "npm": ">=9"
   },
-  "description": "Consolidated agent fleet registry, MCP server, orchestration system, generated dashboard and frontend",
+  "description": "Consolidated agent fleet registry, MCP server, and single-file core",
   "scripts": {
-    "setup": "node scripts/web.mjs install",
-    "build": "node scripts/web.mjs build",
-    "dev": "node scripts/web.mjs dev",
-    "preview": "node scripts/web.mjs preview",
-    "system": "python -m system",
     "validate": "python scripts/validate_fleet.py",
     "release": "python scripts/release_policy.py",
     "test": "python -m unittest discover -s tests -v",
-    "devtools": "npm --prefix devtools run dev",
-    "devtools:build": "npm --prefix devtools run build",
-    "devdesktop": "npm --prefix devdesktop start",
-    "devdesktop:build": "npm --prefix devdesktop run build",
-    "smoke:devtools": "node devdesktop/smoke.mjs",
-    "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && python -m system run \"check registry\" --execute && node scripts/web.mjs build"
+    "verify": "python scripts/validate_fleet.py && python scripts/smoke_mcp.py && python scripts/release_policy.py && python -m unittest discover -s tests -v && python ai-jarvis.py run \"check registry\" --execute",
+    "jarvis:build": "npm --prefix jarvis run build",
+    "jarvis:dev": "npm --prefix jarvis run dev",
+    "jarvis:preview": "npm --prefix jarvis run preview",
+    "build": "python scripts/build_index.py && python scripts/build_agents.py && python scripts/build_skills_tools.py && python scripts/build_catalogs.py && python scripts/build_collections.py && python scripts/build_proposed.py && python scripts/build_integrations.py",
+    "audit": "python scripts/audit_build.py",
+    "agents:activate": "python scripts/activate_agents.py"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "description": "Live/planned status, scope, tools, and permissions.",
+  "group": "UI",
+  "id": "CAP-072",
+  "index": 72,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Agent grid",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Draft a status report",
+    "Review a report"
+  ],
+  "execution": "capability",
+  "id": "SK-17",
+  "inputs": [
+    "approved data",
+    "audience",
+    "format"
+  ],
+  "name": "Report generation",
+  "outputs": [
+    "outline",
+    "draft",
+    "gaps"
+  ],
+  "owner": "Reports worker",
+  "permissions": [],
+  "purpose": "Draft reports from approved inputs; no publish.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No claim without source; no publish; gaps explicit.",
+  "wired": false
+}

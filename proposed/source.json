@@ -1,0 +1,1694 @@
+{
+  "source": "jahid11978-pc-system workflow catalog",
+  "updated": "2026-12-30",
+  "counts": {
+    "total": 120,
+    "categories": 12,
+    "per_category": 10,
+    "named": 120,
+    "live": 0
+  },
+  "items": [
+    {
+      "id": "JAHID11978-001",
+      "name": "Reconcile registry counts",
+      "description": "Compare agent, skill, tool, catalog, and proposed counts against the registry and index.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-002",
+      "name": "Find stale agent specs",
+      "description": "Detect agent specs that disagree with fleet.json or generated output.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-003",
+      "name": "Detect duplicate skills",
+      "description": "Find duplicate ids, names, or near-duplicate skill manifests.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-004",
+      "name": "Validate tool executors",
+      "description": "Check every tool wiring against registered read-only executors.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-005",
+      "name": "Check catalog slot drift",
+      "description": "Compare catalog/proposed files with counts and index metadata.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-006",
+      "name": "Compare proposed vs live",
+      "description": "Separate proposed proposals from live skills and tools.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-007",
+      "name": "Audit missing fields",
+      "description": "Find undefined or empty spec fields across skills, tools, and agents.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-008",
+      "name": "Review pending approvals",
+      "description": "List approval-required actions and their current gate state.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-009",
+      "name": "Refresh index consistency",
+      "description": "Rebuild and verify the dashboard against the registry.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-010",
+      "name": "Prepare registry diff",
+      "description": "Produce a before/after summary of proposed registry changes.",
+      "category": "Registry triage",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-011",
+      "name": "Activate a live agent",
+      "description": "Record owner-approved activation without starting runtime execution.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-012",
+      "name": "Inspect agent permissions",
+      "description": "Review tools, scopes, and read-only/approval requirements.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-013",
+      "name": "Review agent dependencies",
+      "description": "Map skill, tool, and agent dependencies for the selected agent.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-014",
+      "name": "Handoff between agents",
+      "description": "Package context, evidence, and the next safe step.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-015",
+      "name": "Rebuild agent specs",
+      "description": "Regenerate agent JSON from fleet.json and verify drift.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-016",
+      "name": "Rotate agent credentials",
+      "description": "Identify credential references and rotation requirements.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-017",
+      "name": "Archive an inactive agent",
+      "description": "Archive state with provenance and an audit note.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-018",
+      "name": "Promote a planned agent",
+      "description": "Move a planned agent to live only after review and approval.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-019",
+      "name": "Demote a live agent",
+      "description": "Mark an agent inactive while preserving its audit history.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-020",
+      "name": "Document agent ownership",
+      "description": "Record owner, scope, and review responsibility.",
+      "category": "Agent lifecycle",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-021",
+      "name": "Discover duplicate skills",
+      "description": "Compare skill ids, names, categories, and outputs.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-022",
+      "name": "Compare skill versions",
+      "description": "Diff manifests and identify stale references.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-023",
+      "name": "Test a skill collection",
+      "description": "Run collection/count checks without executing side effects.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-024",
+      "name": "Merge overlapping skills",
+      "description": "Consolidate near-duplicate skills and preserve provenance.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-025",
+      "name": "Deprecate a skill",
+      "description": "Mark a skill deprecated with a replacement and audit note.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-026",
+      "name": "Document skill inputs/outputs",
+      "description": "Fill purpose, inputs, outputs, and validation fields.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-027",
+      "name": "Assign skill categories",
+      "description": "Place skills in the four expected categories.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-028",
+      "name": "Validate skill manifests",
+      "description": "Check required fields, ids, categories, and spec paths.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-029",
+      "name": "Promote a skill",
+      "description": "Move a proposal to live after review and tests.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-030",
+      "name": "Archive a skill",
+      "description": "Archive an unused skill with provenance.",
+      "category": "Skill curation",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-031",
+      "name": "Classify a tool as read-only",
+      "description": "Confirm the tool cannot write, send, deploy, or spend.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-032",
+      "name": "Add a read-only executor",
+      "description": "Register a bounded executor and update the tool spec.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-033",
+      "name": "Request a credential scope",
+      "description": "Identify the account, scopes, and approval needed.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-034",
+      "name": "Draft an approval policy",
+      "description": "Define the YES trigger, scope, and rollback for a write tool.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-035",
+      "name": "Run a tool smoke test",
+      "description": "Exercise the read-only path and report failures.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-036",
+      "name": "Audit tool permissions",
+      "description": "Compare permissions, executor, and tool spec.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-037",
+      "name": "Roll back a tool wiring",
+      "description": "Restore the prior tool/spec/build state.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-038",
+      "name": "Disable a risky tool",
+      "description": "Mark a tool blocked/unwired without deleting its spec.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-039",
+      "name": "Document tool inputs/outputs",
+      "description": "Fill purpose, permissions, and validation details.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-040",
+      "name": "Reconcile tool specs",
+      "description": "Align tools/tools index and generated specs.",
+      "category": "Tool wiring",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-041",
+      "name": "Intake catalog source",
+      "description": "Load a catalog source and validate its shape.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-042",
+      "name": "Validate catalog schema",
+      "description": "Check ids, counts, kinds, statuses, and required fields.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-043",
+      "name": "Deduplicate catalog entries",
+      "description": "Find duplicate ids or repeated names.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-044",
+      "name": "Normalize catalog names",
+      "description": "Apply consistent naming and ordering.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-045",
+      "name": "Assign catalog status",
+      "description": "Set cataloged/proposed/live without implying execution.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-046",
+      "name": "Review catalog entries",
+      "description": "Check descriptions, groups, and source provenance.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-047",
+      "name": "Promote a catalog entry",
+      "description": "Move a source-required slot to cataloged after review.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-048",
+      "name": "Export a catalog",
+      "description": "Produce a portable JSON/CSV view without secrets.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-049",
+      "name": "Diff two catalogs",
+      "description": "Compare entries and report additions/removals.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-050",
+      "name": "Archive a catalog version",
+      "description": "Preserve a prior catalog snapshot with provenance.",
+      "category": "Catalog source",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-051",
+      "name": "List connected accounts",
+      "description": "Inventory available connector accounts and states.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-052",
+      "name": "Request required scopes",
+      "description": "Define the minimum scopes for each integration.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-053",
+      "name": "Store credential reference",
+      "description": "Keep secrets out of the repo and use references.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-054",
+      "name": "Run a read-only smoke",
+      "description": "Exercise a safe read path before any write.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-055",
+      "name": "Draft a write approval",
+      "description": "Define the approval trigger and rollback for writes.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-056",
+      "name": "Verify rate limits",
+      "description": "Check quota/throttling behavior for the integration.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-057",
+      "name": "Add a fallback path",
+      "description": "Define a safe read-only or manual fallback.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-058",
+      "name": "Audit integration usage",
+      "description": "Record calls, scope, result, and audit link.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-059",
+      "name": "Revoke a credential",
+      "description": "Remove access and record the revocation.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-060",
+      "name": "Document integration handoff",
+      "description": "Explain credentials, scopes, and safe next steps.",
+      "category": "Integration onboarding",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-061",
+      "name": "Run deploy preflight",
+      "description": "Check release policy, build, target, environment, and rollback.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-062",
+      "name": "Build the target app",
+      "description": "Produce a reproducible build artifact.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-063",
+      "name": "Create a preview deployment",
+      "description": "Deploy a non-production candidate.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-064",
+      "name": "Verify preview health",
+      "description": "Check the preview URL, errors, and key routes.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-065",
+      "name": "Promote to production",
+      "description": "Move a verified preview only with explicit approval.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-066",
+      "name": "Capture a rollback point",
+      "description": "Record the prior deployment/state before promotion.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-067",
+      "name": "Roll back a deployment",
+      "description": "Restore the prior target and verify health.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-068",
+      "name": "Rotate deployment secrets",
+      "description": "Rotate environment secrets without exposing values.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-069",
+      "name": "Check production health",
+      "description": "Compare production status with expectations.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-070",
+      "name": "Open a deployment incident",
+      "description": "Record impact, evidence, and the safe next step.",
+      "category": "Deployment",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-071",
+      "name": "Report PC status",
+      "description": "Collect read-only PC status and drift data.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-072",
+      "name": "Inspect running processes",
+      "description": "List process/state facts without stopping anything.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-073",
+      "name": "Check disk and memory",
+      "description": "Report capacity/usage facts without changes.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-074",
+      "name": "Create a backup",
+      "description": "Snapshot the target state before a change.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-075",
+      "name": "Restore a backup",
+      "description": "Restore a backup with verification and audit.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-076",
+      "name": "Plan a safe change",
+      "description": "Draft a per-item change plan and rollback.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-077",
+      "name": "Stop a process with approval",
+      "description": "Require item-level YES before any stop.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-078",
+      "name": "Enable autorun with approval",
+      "description": "Require explicit approval and scope before autorun.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-079",
+      "name": "Disable autorun",
+      "description": "Remove autorun and record the change.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-080",
+      "name": "Generate a PC report",
+      "description": "Produce a read-only summary of facts and recommendations.",
+      "category": "PC operations",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-081",
+      "name": "Scan for secrets",
+      "description": "Detect secret patterns and report redacted findings.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-082",
+      "name": "Audit dependencies",
+      "description": "Check manifests for undeclared/outdated dependencies.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-083",
+      "name": "Review file permissions",
+      "description": "Inspect permissions and unsafe paths.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-084",
+      "name": "Build a threat model",
+      "description": "Map trust boundaries, data flows, and abuse cases.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-085",
+      "name": "Diff a security change",
+      "description": "Compare security-relevant changes before/after.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-086",
+      "name": "Run a security test",
+      "description": "Exercise a safe security check and report results.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-087",
+      "name": "Record sign-off",
+      "description": "Capture reviewer, scope, and approval state.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-088",
+      "name": "Handle a security incident",
+      "description": "Triage, contain, and document the incident.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-089",
+      "name": "Restore from a rollback",
+      "description": "Restore prior state and verify recovery.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-090",
+      "name": "Schedule a recurrence review",
+      "description": "Set a follow-up review with evidence.",
+      "category": "Security review",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-091",
+      "name": "Build a status report",
+      "description": "Assemble counts, health, gaps, and next checks.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-092",
+      "name": "Collect registry metrics",
+      "description": "Read counts and status from the registry.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-093",
+      "name": "Summarize audit entries",
+      "description": "Summarize audit events without exposing secrets.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-094",
+      "name": "List open gaps",
+      "description": "Report missing source, credentials, approvals, or tests.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-095",
+      "name": "Cite data sources",
+      "description": "Attach ids/links to every claim.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-096",
+      "name": "Diff two reports",
+      "description": "Compare status/gaps between builds.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-097",
+      "name": "Export a report",
+      "description": "Produce a portable report without secrets.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-098",
+      "name": "Review a report",
+      "description": "Check accuracy, scope, and next steps.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-099",
+      "name": "Archive a report",
+      "description": "Preserve the report with provenance.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-100",
+      "name": "Publish a status summary",
+      "description": "Share a concise, evidence-backed summary.",
+      "category": "Reporting",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-101",
+      "name": "Review dashboard layout",
+      "description": "Check hierarchy, spacing, and information density.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-102",
+      "name": "Apply a theme",
+      "description": "Switch display theme without changing data.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-103",
+      "name": "Check keyboard navigation",
+      "description": "Verify tab order and focus visibility.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-104",
+      "name": "Test screen reader labels",
+      "description": "Check accessible names/roles for controls.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-105",
+      "name": "Verify color contrast",
+      "description": "Check text/control contrast against the theme.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-106",
+      "name": "Check responsive layout",
+      "description": "Test narrow and wide viewports.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-107",
+      "name": "Inspect loading states",
+      "description": "Check progress/empty/error states.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-108",
+      "name": "Review error messages",
+      "description": "Make errors specific, safe, and actionable.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-109",
+      "name": "Add internationalization",
+      "description": "Prepare text/labels for translation without data changes.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-110",
+      "name": "Test touch targets",
+      "description": "Verify tap targets and spacing on touch devices.",
+      "category": "UX/accessibility",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-111",
+      "name": "Update dependencies",
+      "description": "Check update candidates and compatibility.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-112",
+      "name": "Refresh backups",
+      "description": "Verify backup freshness and restore readiness.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-113",
+      "name": "Clean build artifacts",
+      "description": "Remove generated artifacts without losing source.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-114",
+      "name": "Run the full test suite",
+      "description": "Run verify/build/tests and report real results.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-115",
+      "name": "Prepare a release",
+      "description": "Check version, changelog, and release policy.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-116",
+      "name": "Monitor service health",
+      "description": "Compare health/status with expectations.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-117",
+      "name": "Update documentation",
+      "description": "Keep setup, policy, and gap docs current.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-118",
+      "name": "Deprecate a component",
+      "description": "Mark a component deprecated with a replacement.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-119",
+      "name": "Archive old data",
+      "description": "Archive old data with retention/provenance.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    },
+    {
+      "id": "JAHID11978-120",
+      "name": "Run a health check",
+      "description": "Confirm the system is within expected bounds.",
+      "category": "Maintenance",
+      "status": "proposed — not live",
+      "live": false,
+      "promotion_requires": [
+        "owner review",
+        "source validation",
+        "tests",
+        "approval for any side effect"
+      ]
+    }
+  ],
+  "note": "Source proposals authored from real workflows; all are proposed and not live."
+}

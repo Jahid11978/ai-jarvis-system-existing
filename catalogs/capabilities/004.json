@@ -1,0 +1,12 @@
+{
+  "description": "Runs steps in order and stops at the first gate, block, or failure.",
+  "group": "Core",
+  "id": "CAP-004",
+  "index": 4,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Execution engine",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

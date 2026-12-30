@@ -1,0 +1,12 @@
+{
+  "description": "Moves a proposed skill into the live catalog only after review.",
+  "group": "Skills",
+  "id": "CAP-027",
+  "index": 27,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Promotion",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

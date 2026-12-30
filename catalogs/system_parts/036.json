@@ -1,0 +1,12 @@
+{
+  "description": "Small deterministic test data without secrets.",
+  "group": "Testing",
+  "id": "SYS-036",
+  "index": 36,
+  "kind": "system_parts",
+  "live": false,
+  "name": "Fixtures",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

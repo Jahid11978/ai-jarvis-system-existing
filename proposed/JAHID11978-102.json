@@ -1,0 +1,18 @@
+{
+  "category": "UX/accessibility",
+  "category_index": 11,
+  "description": "Switch display theme without changing data.",
+  "id": "JAHID11978-102",
+  "index": 102,
+  "live": false,
+  "name": "Apply a theme",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

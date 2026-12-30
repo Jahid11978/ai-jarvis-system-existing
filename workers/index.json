@@ -1,0 +1,73 @@
+{
+  "category": "Workers",
+  "counts": {
+    "skills": 7
+  },
+  "note": "Canonical specs live in skills/<id>.json; this manifest is generated.",
+  "skills": [
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-15",
+      "name": "Inbox triage",
+      "owner": "Triage worker",
+      "spec": "skills/SK-15.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-16",
+      "name": "File organization",
+      "owner": "Files worker",
+      "spec": "skills/SK-16.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-17",
+      "name": "Report generation",
+      "owner": "Reports worker",
+      "spec": "skills/SK-17.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-18",
+      "name": "Design batches",
+      "owner": "Design worker",
+      "spec": "skills/SK-18.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-19",
+      "name": "Data entry",
+      "owner": "Data worker",
+      "spec": "skills/SK-19.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-20",
+      "name": "Follow-ups",
+      "owner": "Follow-up worker",
+      "spec": "skills/SK-20.json",
+      "status": "ready"
+    },
+    {
+      "category": "Workers",
+      "fields_undefined": [],
+      "id": "SK-21",
+      "name": "Storage discovery",
+      "owner": "Storage worker",
+      "spec": "skills/SK-21.json",
+      "status": "ready"
+    }
+  ],
+  "source": "registry/fleet.json"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Analytics read context and approval-gated writes.",
+  "group": "Integrations",
+  "id": "CAP-048",
+  "index": 48,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Amplitude",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

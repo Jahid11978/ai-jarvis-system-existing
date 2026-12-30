@@ -1,0 +1,12 @@
+{
+  "description": "Tamper-evident audit ordering and verification.",
+  "group": "Security",
+  "id": "CAP-067",
+  "index": 67,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Hash chain",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Marks a tool unwired or blocked without deleting its spec.",
+  "group": "Tools",
+  "id": "CAP-040",
+  "index": 40,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Disable",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

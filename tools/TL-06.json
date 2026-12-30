@@ -1,0 +1,30 @@
+{
+  "category": "Core",
+  "examples": [
+    "Find a tool",
+    "Limit results"
+  ],
+  "execution": "registry_search",
+  "id": "TL-06",
+  "inputs": [
+    "query",
+    "collection",
+    "limit"
+  ],
+  "name": "Tool search",
+  "outputs": [
+    "matches",
+    "total"
+  ],
+  "owner": null,
+  "permissions": [
+    "read_registry",
+    "search_registry",
+    "read_audit"
+  ],
+  "purpose": "Search tools by text/collection.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only registry search; invalid collection fails closed.",
+  "wired": true
+}

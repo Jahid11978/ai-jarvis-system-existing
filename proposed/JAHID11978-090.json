@@ -1,0 +1,18 @@
+{
+  "category": "Security review",
+  "category_index": 9,
+  "description": "Set a follow-up review with evidence.",
+  "id": "JAHID11978-090",
+  "index": 90,
+  "live": false,
+  "name": "Schedule a recurrence review",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

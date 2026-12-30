@@ -1,0 +1,73 @@
+{
+  "category": "Assistants",
+  "counts": {
+    "skills": 7
+  },
+  "note": "Canonical specs live in skills/<id>.json; this manifest is generated.",
+  "skills": [
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-08",
+      "name": "Email",
+      "owner": "Inbox assistant",
+      "spec": "skills/SK-08.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-09",
+      "name": "Calendar",
+      "owner": "Schedule assistant",
+      "spec": "skills/SK-09.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-10",
+      "name": "Documents",
+      "owner": "Docs assistant",
+      "spec": "skills/SK-10.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-11",
+      "name": "Tasks",
+      "owner": "Tasks assistant",
+      "spec": "skills/SK-11.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-12",
+      "name": "Meetings",
+      "owner": "Meetings assistant",
+      "spec": "skills/SK-12.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-13",
+      "name": "Contacts",
+      "owner": "Contacts assistant",
+      "spec": "skills/SK-13.json",
+      "status": "ready"
+    },
+    {
+      "category": "Assistants",
+      "fields_undefined": [],
+      "id": "SK-14",
+      "name": "Notes",
+      "owner": "Notes assistant",
+      "spec": "skills/SK-14.json",
+      "status": "ready"
+    }
+  ],
+  "source": "registry/fleet.json"
+}

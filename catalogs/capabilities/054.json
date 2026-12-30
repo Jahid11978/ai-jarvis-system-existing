@@ -1,0 +1,12 @@
+{
+  "description": "Itemized capabilities, protocols, and system parts.",
+  "group": "Data",
+  "id": "CAP-054",
+  "index": 54,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Catalog JSON",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

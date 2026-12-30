@@ -1,0 +1,12 @@
+{
+  "description": "Agents, skills, tools, catalogs, and system status in one view.",
+  "group": "UI",
+  "id": "CAP-071",
+  "index": 71,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Dashboard",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

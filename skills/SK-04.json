@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Compare reported counts",
+    "Flag drift"
+  ],
+  "execution": "capability",
+  "id": "SK-04",
+  "inputs": [
+    "endpoint/status",
+    "expected"
+  ],
+  "name": "System monitoring",
+  "outputs": [
+    "status",
+    "drift",
+    "next checks"
+  ],
+  "owner": "Monitor agent",
+  "permissions": [],
+  "purpose": "Watch backend/service health and report drift; no changes.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Read-only observations; no restart/write; drift quantified.",
+  "wired": false
+}

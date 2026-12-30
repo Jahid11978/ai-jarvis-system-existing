@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Smoke test the read-only MCP server over stdio JSON-RPC 2.0.
 
-Sends 12 requests: initialize, tools/list, fleet.list, fleet.get (found),
+Sends 17 request/behaviour checks: initialize, tools/list, fleet.list, fleet.get (found),
 fleet.get (missing), unknown tool, unknown method, backend.status, registry.search,
-activity.log, audit.verify and plan.preview.
-Exits 0 when all protocol behaviours are correct; the backend check is reported
-separately because the live service may be offline.
+activity.log, audit.verify, plan.preview, invalid JSON, missing method, non-object
+params, tools/call without a name, and non-object arguments. Exits 0 when all
+protocol behaviours are correct; the backend check is reported separately
+because the live service may be offline.
 """
 
 from __future__ import annotations
@@ -16,13 +17,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVER = ROOT / "mcp" / "fleet_server.py"
+SERVER = ROOT / "ai-jarvis.py"
+ARGS = ["mcp"]
 
 
 class Client:
     def __init__(self) -> None:
         self.proc = subprocess.Popen(
-            [sys.executable, str(SERVER)],
+            [sys.executable, str(SERVER), *ARGS],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -34,13 +36,16 @@ class Client:
         request: dict = {"jsonrpc": "2.0", "id": request_id, "method": method}
         if params is not None:
             request["params"] = params
-        self.proc.stdin.write(json.dumps(request) + "\n")
+        return self.send_raw(json.dumps(request))
+
+    def send_raw(self, line: str) -> dict:
+        self.proc.stdin.write(line + "\n")
         self.proc.stdin.flush()
-        line = self.proc.stdout.readline()
-        if not line:
+        response_line = self.proc.stdout.readline()
+        if not response_line:
             stderr = self.proc.stderr.read()
-            raise RuntimeError(f"server closed the stream for {method}: {stderr[:400]}")
-        return json.loads(line)
+            raise RuntimeError(f"server closed the stream: {stderr[:400]}")
+        return json.loads(response_line)
 
     def notify(self, method: str, params: dict | None = None) -> None:
         request: dict = {"jsonrpc": "2.0", "method": method}
@@ -164,6 +169,39 @@ def main() -> int:
             or len(preview_payload.get("plan", {}).get("steps", [])) != 3
         ):
             failures.append("plan.preview did not return a 3-step plan")
+
+        bad_json = client.send_raw("this is not json")
+        if bad_json.get("error", {}).get("code") != -32700:
+            failures.append("invalid JSON should return -32700")
+
+        missing_method = client.send_raw(json.dumps({"jsonrpc": "2.0", "id": 100}))
+        if missing_method.get("error", {}).get("code") != -32600:
+            failures.append("missing method should return -32600")
+
+        non_object_params = client.send_raw(
+            json.dumps({"jsonrpc": "2.0", "id": 101, "method": "tools/list", "params": []})
+        )
+        if non_object_params.get("error", {}).get("code") != -32600:
+            failures.append("non-object params should return -32600")
+
+        missing_name = client.send_raw(
+            json.dumps({"jsonrpc": "2.0", "id": 102, "method": "tools/call", "params": {}})
+        )
+        if missing_name.get("error", {}).get("code") != -32602:
+            failures.append("tools/call without a name should return -32602")
+
+        bad_arguments = client.send_raw(
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 103,
+                    "method": "tools/call",
+                    "params": {"name": "fleet.list", "arguments": []},
+                }
+            )
+        )
+        if bad_arguments.get("error", {}).get("code") != -32602:
+            failures.append("non-object arguments should return -32602")
     except Exception as exc:  # noqa: BLE001 - report any client/protocol failure
         failures.append(f"exception: {exc}")
     finally:
@@ -175,7 +213,7 @@ def main() -> int:
             print(f"  - {failure}")
         return 1
 
-    print("SMOKE MCP: PASS (12/12 JSON-RPC behaviours; backend reported separately)")
+    print("SMOKE MCP: PASS (17/17 JSON-RPC behaviours; backend reported separately)")
     return 0
 
 

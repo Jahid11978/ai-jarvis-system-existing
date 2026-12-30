@@ -1,0 +1,26 @@
+{
+  "category": "Agents",
+  "examples": [
+    "Review a change",
+    "List missing tests"
+  ],
+  "execution": "capability",
+  "id": "SK-03",
+  "inputs": [
+    "change request",
+    "repo/test context"
+  ],
+  "name": "Code & GitHub",
+  "outputs": [
+    "proposal",
+    "test plan",
+    "risks"
+  ],
+  "owner": "Code agent",
+  "permissions": [],
+  "purpose": "Inspect code/repos and propose focused changes/tests; no writes/pushes without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "Every proposal cites context; no edit/push; risks explicit.",
+  "wired": false
+}

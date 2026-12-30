@@ -1,0 +1,26 @@
+{
+  "category": "Assistants",
+  "examples": [
+    "Triage an inbox message",
+    "Draft a reply"
+  ],
+  "execution": "capability",
+  "id": "SK-08",
+  "inputs": [
+    "approved message/thread",
+    "context"
+  ],
+  "name": "Email",
+  "outputs": [
+    "classification",
+    "draft",
+    "missing info"
+  ],
+  "owner": "Inbox assistant",
+  "permissions": [],
+  "purpose": "Read/classify/draft email replies; no send without approval.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No send; draft cites context; approval flagged.",
+  "wired": false
+}

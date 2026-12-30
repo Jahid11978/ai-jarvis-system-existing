@@ -1,0 +1,12 @@
+{
+  "description": "Keyboard, labels, contrast, and readable focus states.",
+  "group": "UI",
+  "id": "CAP-080",
+  "index": 80,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Accessibility",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

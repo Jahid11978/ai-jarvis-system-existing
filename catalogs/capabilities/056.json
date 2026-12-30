@@ -1,0 +1,12 @@
+{
+  "description": "Durable notes for decisions, tests, and incidents.",
+  "group": "Data",
+  "id": "CAP-056",
+  "index": 56,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Memory",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "Security review",
+  "category_index": 9,
+  "description": "Check manifests for undeclared/outdated dependencies.",
+  "id": "JAHID11978-082",
+  "index": 82,
+  "live": false,
+  "name": "Audit dependencies",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

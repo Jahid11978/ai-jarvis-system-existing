@@ -1,0 +1,12 @@
+{
+  "description": "Hashes each entry with the previous hash.",
+  "group": "Data",
+  "id": "PRT-014",
+  "index": 14,
+  "kind": "protocols",
+  "live": false,
+  "name": "SHA-256 chain",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

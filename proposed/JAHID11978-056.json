@@ -1,0 +1,18 @@
+{
+  "category": "Integration onboarding",
+  "category_index": 6,
+  "description": "Check quota/throttling behavior for the integration.",
+  "id": "JAHID11978-056",
+  "index": 56,
+  "live": false,
+  "name": "Verify rate limits",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

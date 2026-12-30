@@ -1,0 +1,12 @@
+{
+  "description": "Append-only decision, action, and verification log.",
+  "group": "Data",
+  "id": "CAP-052",
+  "index": 52,
+  "kind": "capabilities",
+  "live": false,
+  "name": "Audit JSONL",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "PC operations",
+  "category_index": 8,
+  "description": "Produce a read-only summary of facts and recommendations.",
+  "id": "JAHID11978-080",
+  "index": 80,
+  "live": false,
+  "name": "Generate a PC report",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

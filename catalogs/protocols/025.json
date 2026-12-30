@@ -1,0 +1,12 @@
+{
+  "description": "Repository, branch, and Actions reads with approval-gated writes.",
+  "group": "Integration",
+  "id": "PRT-025",
+  "index": 25,
+  "kind": "protocols",
+  "live": false,
+  "name": "GitHub API",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "Registry triage",
+  "category_index": 1,
+  "description": "Check every tool wiring against registered read-only executors.",
+  "id": "JAHID11978-004",
+  "index": 4,
+  "live": false,
+  "name": "Validate tool executors",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

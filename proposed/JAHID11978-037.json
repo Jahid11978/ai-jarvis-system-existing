@@ -1,0 +1,18 @@
+{
+  "category": "Tool wiring",
+  "category_index": 4,
+  "description": "Restore the prior tool/spec/build state.",
+  "id": "JAHID11978-037",
+  "index": 37,
+  "live": false,
+  "name": "Roll back a tool wiring",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

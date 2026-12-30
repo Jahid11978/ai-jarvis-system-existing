@@ -1,0 +1,26 @@
+{
+  "category": "Bots",
+  "examples": [
+    "Draft a reminder",
+    "Find due items"
+  ],
+  "execution": "capability",
+  "id": "SK-24",
+  "inputs": [
+    "approved tasks",
+    "timing"
+  ],
+  "name": "Reminder bot",
+  "outputs": [
+    "reminder drafts",
+    "timing",
+    "approval"
+  ],
+  "owner": "Reminder bot",
+  "permissions": [],
+  "purpose": "Draft reminders from approved tasks; no scheduling.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No schedule; timing grounded; approval flagged.",
+  "wired": false
+}

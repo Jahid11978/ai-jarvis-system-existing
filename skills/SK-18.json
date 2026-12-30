@@ -1,0 +1,27 @@
+{
+  "category": "Workers",
+  "examples": [
+    "Generate variants",
+    "Review a batch"
+  ],
+  "execution": "capability",
+  "id": "SK-18",
+  "inputs": [
+    "brief",
+    "constraints",
+    "variants"
+  ],
+  "name": "Design batches",
+  "outputs": [
+    "variants",
+    "rationale",
+    "next checks"
+  ],
+  "owner": "Design worker",
+  "permissions": [],
+  "purpose": "Generate/iterate design variants from approved direction; no publish.",
+  "read_only": true,
+  "status": "ready",
+  "validation": "No claim without brief; no publish; variant rationale.",
+  "wired": false
+}

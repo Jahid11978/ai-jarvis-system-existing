@@ -10,25 +10,29 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import build  # noqa: E402
+from build_agents import check as check_agent_build  # noqa: E402
+from build_skills_tools import check as check_skills_tools  # noqa: E402
+from build_catalogs import check as check_catalog_slots  # noqa: E402
+from build_collections import check as check_collections  # noqa: E402
+from build_proposed import check as check_proposed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
 INDEX = ROOT / "index.html"
 REGISTRY = ROOT / "registry.json"
 CI = ROOT / ".github" / "workflows" / "ci.yml"
-MCP = ROOT / "mcp" / "fleet_server.py"
+MCP = ROOT / "ai-jarvis.py"
 AOM = ROOT / "registry" / "aom-source.json"
 PROPOSED = ROOT / "registry" / "proposed.json"
 
 EXPECTED = {
     "agents_total": 20,
-    "agents_live": 7,
-    "agents_planned": 13,
+    "agents_live": 20,
+    "agents_planned": 0,
     "skills": 27,
     "tools": 28,
 }
 LIVE_STATES = {"working", "online", "idle"}
-UNDEFINED_FIELDS = {"inputs", "outputs", "validation", "reliability", "examples", "usage_history"}
 
 
 def load(path):
@@ -75,11 +79,16 @@ def main():
         check(agent.get("requires_yes") is True, f"agent {agent.get('id')}: planned agent must require YES")
         check(agent.get("live_status") in (None, ""), f"agent {agent.get('id')}: planned agent has a live status")
 
+    errors += check_agent_build(fleet)
+
     for collection, label in ((skills, "skill"), (tools, "tool")):
         for item in collection:
             check(item.get("status") == "ready", f"{label} {item.get('id')}: status is not ready")
-            missing = UNDEFINED_FIELDS - set(item.get("fields_undefined") or [])
-            check(not missing, f"{label} {item.get('id')}: fields_undefined missing {sorted(missing)}")
+
+    errors += check_skills_tools(fleet)
+    errors += check_catalog_slots(fleet)
+    errors += check_collections(fleet)
+    errors += check_proposed(load(PROPOSED))
 
     check(counts.get("agents_listed") == len(agents), "counts.agents_listed does not match the agents array")
     check(counts.get("agents_live") == len(live), "counts.agents_live does not match the agents array")
@@ -112,8 +121,9 @@ def main():
         check("scripts/release_policy.py" in ci_text, "CI does not run scripts/release_policy.py")
         check("unittest" in ci_text, "CI does not run the unit tests")
         check("deploy" in ci_text.lower(), "CI has no deploy guard note")
+        check("ai-jarvis.py" in ci_text, "CI does not run the single-file core")
 
-    check(MCP.exists(), "mcp/fleet_server.py is missing")
+    check(MCP.exists(), "ai-jarvis.py is missing")
     if MCP.exists():
         mcp_text = MCP.read_text(encoding="utf-8")
         for tool in fleet.get("mcp", {}).get("tools", []):
@@ -147,32 +157,24 @@ def main():
     for required in (
         "scripts/release_policy.py",
         "scripts/smoke_mcp.py",
-        "DEPLOYMENT_CHECKLIST.md",
+        "scripts/build_agents.py",
+        "scripts/build_skills_tools.py",
+        "scripts/build_catalogs.py",
+        "scripts/build_collections.py",
+        "skills-tools/index.json",
+        "catalogs/index.json",
+        "collections/index.json",
+        "proposed/index.json",
+        "agents/skills/index.json",
+        "assistants/index.json",
+        "workers/index.json",
+        "bots/index.json",
+        "agents/index.json",
         ".github/workflows/deploy.yml",
-        "system/cli.py",
-        "system/engine.py",
-        "SYSTEM.md",
+        "AI-JARVIS-ALL-IN-ONE.md",
+        "ai-jarvis.py",
     ):
         check((ROOT / required).exists(), f"{required} is missing")
-
-    web_dir = ROOT / "web"
-    check((ROOT / "scripts" / "sync_fleet.mjs").exists(), "scripts/sync_fleet.mjs is missing")
-    if (web_dir / "package.json").exists():
-        web_pkg = json.loads((web_dir / "package.json").read_text(encoding="utf-8"))
-        build_script = web_pkg.get("scripts", {}).get("build", "")
-        check("build" in web_pkg.get("scripts", {}), "web/package.json has no build script")
-        check("vite build" in build_script, "web build does not run vite build")
-        check((web_dir / "tsconfig.json").exists(), "web/tsconfig.json is missing")
-        check((web_dir / ".gitignore").exists(), "web/.gitignore is missing")
-        synced = web_dir / "src" / "fleet.json"
-        check(synced.exists(), "web/src/fleet.json is missing (run scripts/sync_fleet.mjs or npm run build)")
-        if synced.exists():
-            check(
-                synced.read_text(encoding="utf-8") == FLEET.read_text(encoding="utf-8"),
-                "web/src/fleet.json is stale (run scripts/sync_fleet.py)",
-            )
-    else:
-        errors.append("web/ (frontend) is missing")
 
     if errors:
         print("FAIL")
@@ -184,7 +186,7 @@ def main():
         "PASS: "
         f"{len(agents)} agents ({len(live)} live / {len(planned)} planned), "
         f"{len(skills)} skills, {len(tools)} tools, "
-        "index.html is current, registry.json and CI agree"
+        "index.html is current, agent/tool/catalog/collection/proposed specs current, registry.json and CI agree"
     )
     return 0
 

@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "capabilities": 90,
+    "live": 0,
+    "named": 198,
+    "protocols": 48,
+    "scaffolded": 198,
+    "system_parts": 60,
+    "total": 198
+  },
+  "kinds": {
+    "capabilities": "catalogs/capabilities",
+    "protocols": "catalogs/protocols",
+    "system_parts": "catalogs/system_parts"
+  },
+  "note": "Catalog entries come from catalogs/source.json; none are live.",
+  "source": "registry/fleet.json + catalogs/source.json"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "Maintenance",
+  "category_index": 12,
+  "description": "Compare health/status with expectations.",
+  "id": "JAHID11978-116",
+  "index": 116,
+  "live": false,
+  "name": "Monitor service health",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}

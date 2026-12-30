@@ -1,0 +1,27 @@
+{
+  "category": "Automation",
+  "examples": [
+    "Inspect a run",
+    "Trigger after approval"
+  ],
+  "execution": "not wired",
+  "id": "TL-20",
+  "inputs": [
+    "repo",
+    "workflow",
+    "ref"
+  ],
+  "name": "GitHub actions",
+  "outputs": [
+    "run status/logs"
+  ],
+  "owner": null,
+  "permissions": [
+    "approval_required"
+  ],
+  "purpose": "Trigger/inspect GitHub Actions.",
+  "read_only": false,
+  "status": "ready",
+  "validation": "No write/secret exposure; approval; external.",
+  "wired": false
+}

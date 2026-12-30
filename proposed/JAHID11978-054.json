@@ -1,0 +1,18 @@
+{
+  "category": "Integration onboarding",
+  "category_index": 6,
+  "description": "Exercise a safe read path before any write.",
+  "id": "JAHID11978-054",
+  "index": 54,
+  "live": false,
+  "name": "Run a read-only smoke",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
+  "status": "proposed — not live"
+}
