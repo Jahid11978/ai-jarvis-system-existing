@@ -59,4 +59,4 @@ Last audited: 2026-12-30 (local). `npm run audit` re-runs the read-only check.
 - GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
 - Supabase: project/ref or reconnect.
 - Vercel: project link / ownership confirmation.
-- No credentials are guessed; no deploy/rename/transfer has been performed. Remote `main` was backed up to `backup/remote-main-4d736465` and force-rebuilt at `928c2679`; this commit records the rebuild.
+- No credentials are guessed; no deploy/rename/transfer has been performed. Remote `main` was backed up to `backup/remote-main-4d736465` and force-rebuilt from `928c2679`; this commit records the rebuild.

@@ -170,6 +170,6 @@ need source data or owner approval.
 - Supabase: OAuth connected; project ref is still required for read-only SQL.
 - Vercel: connected account and projects found; two production deployments are ERROR, so build/project alignment is needed before redeploy.
 - Integration gates: 15 unwired tools are documented as 10 credential, 4 approval, and 1 blocked-no-executor gates.
-- No credentials are guessed; no deploy/rename/transfer has been performed. Remote `main` was backed up to `backup/remote-main-4d736465` and force-rebuilt at `928c2679`; this commit records the rebuild.
+- No credentials are guessed; no deploy/rename/transfer has been performed. Remote `main` was backed up to `backup/remote-main-4d736465` and force-rebuilt from `928c2679`; this commit records the rebuild.
 
 ---
