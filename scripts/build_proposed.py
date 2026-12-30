@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Materialize the 120-slot proposed catalog from registry/proposed.json.
 
-The source defines 120 proposed skills across 12 categories but does not itemize
-names/details. This creates deterministic source-required slots (no invented
-names) and a manifest; every slot stays proposed/not live. `--check` verifies
-the committed build.
+The source defines 120 proposed skills across 12 categories with names and
+details. This materializes those proposals and a manifest; every proposal stays
+not live. `--check` verifies the committed build.
 """
 
 from __future__ import annotations
@@ -17,6 +16,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 PROPOSED = ROOT / "registry" / "proposed.json"
 INDEX = ROOT / "proposed" / "index.json"
+SOURCE = ROOT / "proposed" / "source.json"
 
 
 def load_source(path: Path = PROPOSED) -> dict[str, Any]:
@@ -28,6 +28,31 @@ def load_source(path: Path = PROPOSED) -> dict[str, Any]:
         raise ValueError(f"proposed source is not valid JSON: {path}: {exc}") from exc
 
 
+def load_proposal_source() -> dict[str, Any] | None:
+    try:
+        return json.loads(SOURCE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"proposed source is not valid JSON: {SOURCE}: {exc}") from exc
+
+
+def source_items(source: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    if not source:
+        return {}
+    rows = source.get("items")
+    if not isinstance(rows, list):
+        raise ValueError("proposed source must contain an items array")
+    result: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            raise ValueError("proposed source entries require string ids")
+        if row["id"] in result:
+            raise ValueError(f"duplicate proposed source id: {row['id']}")
+        result[row["id"]] = row
+    return result
+
+
 def build(spec: dict[str, Any]) -> dict[str, str]:
     total = int(spec.get("total_proposed_skills", 0))
     category_count = int(spec.get("categories", 0))
@@ -37,43 +62,98 @@ def build(spec: dict[str, Any]) -> dict[str, str]:
         raise ValueError("proposed skills must divide evenly across categories")
 
     per_category = total // category_count
-    files: dict[str, str] = {}
-    for index in range(1, total + 1):
-        category_index = (index - 1) // per_category + 1
-        rel = f"proposed/JAHID11978-{index:03d}.json"
-        payload = {
-            "id": f"JAHID11978-{index:03d}",
-            "category": f"Proposed Category {category_index:02d}",
-            "category_index": category_index,
-            "index": index,
-            "status": "proposed — not live",
-            "name": None,
-            "live": False,
-            "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
-        }
-        files[rel] = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    source = load_proposal_source()
+    items = source_items(source)
+    if source:
+        expected_categories = len({row.get("category") for row in items.values() if isinstance(row, dict)})
+        if expected_categories != category_count:
+            raise ValueError(
+                f"proposed source has {expected_categories} categories, registry says {category_count}"
+            )
 
-    categories = [
-        {
-            "name": f"Proposed Category {index:02d}",
-            "count": per_category,
-            "first": f"JAHID11978-{(index - 1) * per_category + 1:03d}",
-            "last": f"JAHID11978-{index * per_category:03d}",
-        }
-        for index in range(1, category_count + 1)
-    ]
+    category_order: list[str] = []
+    for row in items.values():
+        category = row.get("category")
+        if isinstance(category, str) and category.strip() and category not in category_order:
+            category_order.append(category)
+    category_index_by_name = {category: index + 1 for index, category in enumerate(category_order)}
+
+    files: dict[str, str] = {}
+    named = 0
+    for index in range(1, total + 1):
+        entry_id = f"JAHID11978-{index:03d}"
+        entry = items.get(entry_id)
+        if entry:
+            name = entry.get("name")
+            description = entry.get("description")
+            category = entry.get("category")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f"proposed source entry lacks a name: {entry_id}")
+            if not isinstance(description, str) or not description.strip():
+                raise ValueError(f"proposed source entry lacks a description: {entry_id}")
+            if not isinstance(category, str) or not category.strip():
+                raise ValueError(f"proposed source entry lacks a category: {entry_id}")
+            payload = {
+                "id": entry_id,
+                "category": category,
+                "category_index": category_index_by_name.get(category),
+                "index": index,
+                "status": "proposed — not live",
+                "name": name,
+                "description": description,
+                "live": False,
+                "source": "proposed/source.json",
+                "promotion_requires": entry.get("promotion_requires", [
+                    "owner review",
+                    "source validation",
+                    "tests",
+                    "approval for any side effect",
+                ]),
+                "note": "Proposed catalog entry from the source; not live.",
+            }
+            named += 1
+        else:
+            payload = {
+                "id": entry_id,
+                "category": f"Proposed Category {((index - 1) // per_category) + 1:02d}",
+                "category_index": (index - 1) // per_category + 1,
+                "index": index,
+                "status": "proposed — not live",
+                "name": None,
+                "description": None,
+                "live": False,
+                "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+            }
+        files[f"proposed/{entry_id}.json"] = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+    category_counts: dict[str, int] = {}
+    for row in items.values():
+        category = row.get("category")
+        if isinstance(category, str) and category.strip():
+            category_counts[category] = category_counts.get(category, 0) + 1
+    categories = []
+    for category, count in category_counts.items():
+        matching = [row for row in items.values() if row.get("category") == category]
+        ids = sorted(str(row.get("id")) for row in matching)
+        categories.append({
+            "name": category,
+            "count": count,
+            "first": ids[0] if ids else "",
+            "last": ids[-1] if ids else "",
+        })
+    categories.sort(key=lambda item: item["name"])
     index = {
-        "source": "registry/proposed.json",
+        "source": "registry/proposed.json + proposed/source.json",
         "counts": {
             "total": total,
             "scaffolded": total,
-            "named": 0,
+            "named": named,
             "live": 0,
-            "categories": category_count,
-            "per_category": per_category,
+            "categories": len(categories),
+            "per_category": total // len(categories) if categories else 0,
         },
         "categories": categories,
-        "note": "Slots are deterministic placeholders, not invented catalog entries.",
+        "note": "Proposed entries come from proposed/source.json; none are live.",
     }
     files["proposed/index.json"] = json.dumps(index, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     return files
@@ -108,10 +188,13 @@ def check(spec: dict[str, Any]) -> list[str]:
                 continue
             if payload.get("id") != f"JAHID11978-{index:03d}":
                 errors.append(f"proposed id mismatch: {rel}")
-            if payload.get("status") != "proposed — not live" or payload.get("name") is not None:
-                errors.append(f"proposed slot is not source-required: {rel}")
             if payload.get("live") is not False:
                 errors.append(f"proposed slot is live: {rel}")
+            if payload.get("status") != "proposed — not live":
+                errors.append(f"proposed slot has the wrong status: {rel}")
+            if payload.get("status") == "proposed — not live" and payload.get("name") is not None:
+                if not isinstance(payload.get("description"), str) or not payload["description"].strip():
+                    errors.append(f"proposed cataloged entry lacks a description: {rel}")
     return errors
 
 
@@ -138,7 +221,12 @@ def main(argv: list[str]) -> int:
             if len(errors) > 20:
                 print(f"  ... {len(errors) - 20} more")
             return 1
-        print("PROPOSED BUILD: PASS (120 source-required slots, 0 named)")
+        index = json.loads((ROOT / "proposed" / "index.json").read_text(encoding="utf-8"))
+        counts_index = index.get("counts", {})
+        print(
+            f"PROPOSED BUILD: PASS ({counts_index.get('named', 0)} proposed, "
+            f"{counts_index.get('live', 0)} live)"
+        )
         return 0
 
     files = build(spec)

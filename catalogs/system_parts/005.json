@@ -1,9 +1,12 @@
 {
+  "description": "Appends a hash-linked entry after each step.",
+  "group": "Core",
   "id": "SYS-005",
   "index": 5,
   "kind": "system_parts",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Audit writer",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

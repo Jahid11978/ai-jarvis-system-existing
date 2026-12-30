@@ -1,9 +1,12 @@
 {
+  "description": "Success, blocked, needs-YES, and error semantics.",
+  "group": "UI",
   "id": "PRT-023",
   "index": 23,
   "kind": "protocols",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Status code",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

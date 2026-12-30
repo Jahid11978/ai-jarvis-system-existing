@@ -1,0 +1,1603 @@
+{
+  "source": "jahid11978-pc-system architecture and registry",
+  "updated": "2026-12-30",
+  "counts": {
+    "capabilities": 90,
+    "protocols": 48,
+    "system_parts": 60,
+    "total": 198
+  },
+  "items": {
+    "capabilities": [
+      {
+        "id": "CAP-001",
+        "name": "Registry",
+        "description": "Single source of truth for agents, skills, and tools with stable ids and counts.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-002",
+        "name": "Planner",
+        "description": "Converts a goal into a deterministic recon, act, and verify plan.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-003",
+        "name": "Policy gate",
+        "description": "Enforces read-only defaults and explicit YES before consequential steps.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-004",
+        "name": "Execution engine",
+        "description": "Runs steps in order and stops at the first gate, block, or failure.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-005",
+        "name": "Audit chain",
+        "description": "Append-only JSONL with SHA-256 links and tamper-evident ordering.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-006",
+        "name": "CLI/API",
+        "description": "Loopback command and HTTP surface for status, plan, run, and audit.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-007",
+        "name": "MCP server",
+        "description": "Read-only JSON-RPC tools for registry, status, activity, and plan preview.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-008",
+        "name": "Configuration",
+        "description": "Environment and file configuration without secrets in the repository.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-009",
+        "name": "Release/version",
+        "description": "Semver, changelog, and release policy checks before any promotion.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-010",
+        "name": "Error model",
+        "description": "Explicit blocked, needs-YES, validation, and not-found error semantics.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-011",
+        "name": "Fleet registry",
+        "description": "Twenty live agents with roles, scopes, permissions, and activation state.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-012",
+        "name": "Agent specs",
+        "description": "Generated per-agent prompts, tools, permissions, outputs, and validation.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-013",
+        "name": "Activation",
+        "description": "Records owner-approved live activation without bundling runtime execution.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-014",
+        "name": "Lifecycle",
+        "description": "Live, planned, active, and retired states with explicit transitions.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-015",
+        "name": "Permissions",
+        "description": "Read-only vs consequential permissions per agent and tool.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-016",
+        "name": "Dependencies",
+        "description": "Agent, skill, and tool dependencies with missing-link checks.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-017",
+        "name": "Handoff",
+        "description": "Clear handoff context and evidence between agents.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-018",
+        "name": "Review",
+        "description": "Focused review of proposals, risks, and test coverage.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-019",
+        "name": "Retirement",
+        "description": "Safe archive of inactive agents with audit context.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-020",
+        "name": "Delegation",
+        "description": "Routes goals to the least-privileged capable agent.",
+        "group": "Agents",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-021",
+        "name": "Skill discovery",
+        "description": "Finds relevant skills by id, name, category, owner, and status.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-022",
+        "name": "Skill routing",
+        "description": "Routes a task to a skill or agent without executing side effects.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-023",
+        "name": "Collections",
+        "description": "Groups the 27 skills into Agents, Assistants, Workers, and Bots.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-024",
+        "name": "Categories",
+        "description": "Four-category indexing and counts for the live skill set.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-025",
+        "name": "Versions",
+        "description": "Tracks skill manifest revisions and stale references.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-026",
+        "name": "Tests",
+        "description": "Validates skill manifests and generated specs.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-027",
+        "name": "Promotion",
+        "description": "Moves a proposed skill into the live catalog only after review.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-028",
+        "name": "Retirement",
+        "description": "Archives unused skills with provenance and an audit note.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-029",
+        "name": "Documentation",
+        "description": "Keeps purpose, inputs, outputs, and validation current.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-030",
+        "name": "Review",
+        "description": "Checks skill quality, duplication, and owner clarity.",
+        "group": "Skills",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-031",
+        "name": "Tool registry",
+        "description": "Twenty-eight tool specs with purpose, permissions, and wiring state.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-032",
+        "name": "Tool search",
+        "description": "Finds tools by id, name, category, permission, and executor.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-033",
+        "name": "Wiring",
+        "description": "Records explicit executor/read-only state for every tool.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-034",
+        "name": "Read-only gate",
+        "description": "Blocks non-read-only executors by default.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-035",
+        "name": "Approval gate",
+        "description": "Requires owner approval before any consequential execution.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-036",
+        "name": "Credential check",
+        "description": "Identifies missing credentials and scopes without exposing values.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-037",
+        "name": "Scope review",
+        "description": "Maps required scopes to connected accounts and policies.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-038",
+        "name": "Smoke tests",
+        "description": "Exercises read-only executors and MCP methods.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-039",
+        "name": "Rollback",
+        "description": "Restores tool/spec/index state from a known build.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-040",
+        "name": "Disable",
+        "description": "Marks a tool unwired or blocked without deleting its spec.",
+        "group": "Tools",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-041",
+        "name": "GitHub",
+        "description": "Repository, branch, and Actions data with read-only defaults.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-042",
+        "name": "Supabase",
+        "description": "Read-only SQL against a project with schema-qualified queries.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-043",
+        "name": "Vercel",
+        "description": "Project and deployment inspection with controlled deployment.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-044",
+        "name": "Slack",
+        "description": "Read-only message context and approval-gated sends.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-045",
+        "name": "Notion",
+        "description": "Read-only page/database context and approval-gated writes.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-046",
+        "name": "Airtable",
+        "description": "Read-only record context and approval-gated updates.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-047",
+        "name": "Cloudflare",
+        "description": "Zone and worker status with approval-gated changes.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-048",
+        "name": "Amplitude",
+        "description": "Analytics read context and approval-gated writes.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-049",
+        "name": "Canva",
+        "description": "Design context and approval-gated variant generation.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-050",
+        "name": "Plaid",
+        "description": "Read-only financial data context with approval-gated actions.",
+        "group": "Integrations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-051",
+        "name": "Fleet JSON",
+        "description": "Canonical counts and agent, skill, and tool arrays.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-052",
+        "name": "Audit JSONL",
+        "description": "Append-only decision, action, and verification log.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-053",
+        "name": "State",
+        "description": "Runtime and plan state kept separate from the registry.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-054",
+        "name": "Catalog JSON",
+        "description": "Itemized capabilities, protocols, and system parts.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-055",
+        "name": "Proposed JSON",
+        "description": "One hundred twenty non-live proposals across twelve categories.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-056",
+        "name": "Memory",
+        "description": "Durable notes for decisions, tests, and incidents.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-057",
+        "name": "Reports",
+        "description": "Human-readable status, audit, and gap reports.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-058",
+        "name": "Backups",
+        "description": "Pre-change snapshots and rollback points.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-059",
+        "name": "Import/export",
+        "description": "Portable registry and catalog data without secrets.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-060",
+        "name": "Schema validation",
+        "description": "Counts, ids, enums, and reference checks.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-061",
+        "name": "Fail closed",
+        "description": "Missing executor, credential, or approval blocks instead of guessing.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-062",
+        "name": "Allowlist",
+        "description": "Project-relative paths and explicit allowed roots.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-063",
+        "name": "Secret scan",
+        "description": "Detects keys, tokens, and private keys without printing values.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-064",
+        "name": "Least privilege",
+        "description": "Read-only by default; writes need an explicit scope and approval.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-065",
+        "name": "Read-only enforcement",
+        "description": "Registered read-only executors only.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-066",
+        "name": "Approval gate",
+        "description": "Explicit YES and per-item authorization.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-067",
+        "name": "Hash chain",
+        "description": "Tamper-evident audit ordering and verification.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-068",
+        "name": "Rollback",
+        "description": "Restores prior state and records the recovery.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-069",
+        "name": "Threat model",
+        "description": "Identifies trust boundaries, data flows, and abuse cases.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-070",
+        "name": "Sign-off",
+        "description": "Owner or security review before promotion or deployment.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-071",
+        "name": "Dashboard",
+        "description": "Agents, skills, tools, catalogs, and system status in one view.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-072",
+        "name": "Agent grid",
+        "description": "Live/planned status, scope, tools, and permissions.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-073",
+        "name": "Skill browser",
+        "description": "Category filter and skill details.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-074",
+        "name": "Tool inspector",
+        "description": "Wiring, executor, read-only, and approval state.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-075",
+        "name": "Plan preview",
+        "description": "Deterministic steps, risks, and YES requirements.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-076",
+        "name": "Audit viewer",
+        "description": "Hash-chain entries and verification status.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-077",
+        "name": "MCP console",
+        "description": "Read-only JSON-RPC method list and smoke status.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-078",
+        "name": "Settings",
+        "description": "Display and filter preferences, never secrets.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-079",
+        "name": "Responsive",
+        "description": "Layout that works from desktop to narrow screens.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-080",
+        "name": "Accessibility",
+        "description": "Keyboard, labels, contrast, and readable focus states.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-081",
+        "name": "Build",
+        "description": "Regenerates index, agents, specs, catalogs, proposed, and collections.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-082",
+        "name": "Test",
+        "description": "Runs unit, integration, MCP smoke, release, and core execution checks.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-083",
+        "name": "Release",
+        "description": "Checks version, secrets, forbidden files, counts, and the manual deploy gate.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-084",
+        "name": "Deploy preflight",
+        "description": "Verifies target, environment, rollback, and build before any deploy.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-085",
+        "name": "Rollback",
+        "description": "Restores the previous deployment or state and verifies health.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-086",
+        "name": "PC report",
+        "description": "Read-only process, service, disk, and status checks.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-087",
+        "name": "Scheduler",
+        "description": "Deferred checks and reminders with explicit approval.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-088",
+        "name": "Logging",
+        "description": "Structured events, audit links, and redaction.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-089",
+        "name": "Maintenance",
+        "description": "Updates, backups, cleanup, and health checks.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "CAP-090",
+        "name": "Health check",
+        "description": "Compares reported counts and status with expectations.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      }
+    ],
+    "protocols": [
+      {
+        "id": "PRT-001",
+        "name": "MCP JSON-RPC",
+        "description": "Stdio or HTTP JSON-RPC with method, params, result, and error.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-002",
+        "name": "HTTP/REST",
+        "description": "Request/response with status codes and JSON bodies.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-003",
+        "name": "Webhook",
+        "description": "Signed event delivery with retry and idempotency.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-004",
+        "name": "Server-Sent Events",
+        "description": "Streaming one-way updates from server to client.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-005",
+        "name": "CLI stdio",
+        "description": "Piped JSON requests and responses over stdin/stdout.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-006",
+        "name": "File transfer",
+        "description": "Bounded, allowlisted text/JSON file exchange.",
+        "group": "Communication",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-007",
+        "name": "OAuth2",
+        "description": "Authorization code flow with scoped access tokens.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-008",
+        "name": "JWT",
+        "description": "Signed claims with expiry and audience checks.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-009",
+        "name": "API key",
+        "description": "Secret reference instead of an inline value.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-010",
+        "name": "Bearer token",
+        "description": "Authorization header with expiry and rotation.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-011",
+        "name": "Workspace scope",
+        "description": "Project or team-scoped access.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-012",
+        "name": "Service account",
+        "description": "Non-interactive identity with minimal roles.",
+        "group": "Auth",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-013",
+        "name": "JSONL",
+        "description": "One JSON object per audit or state line.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-014",
+        "name": "SHA-256 chain",
+        "description": "Hashes each entry with the previous hash.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-015",
+        "name": "CSV",
+        "description": "Bounded tabular import/export with header checks.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-016",
+        "name": "SQLite read-only",
+        "description": "Mode=ro queries with no writes.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-017",
+        "name": "HTTP response",
+        "description": "Status, headers, body, and error envelope.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-018",
+        "name": "Queue message",
+        "description": "Idempotent, ordered, ack/nack semantics.",
+        "group": "Data",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-019",
+        "name": "HTML",
+        "description": "Semantic single-page dashboard markup.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-020",
+        "name": "JSON payload",
+        "description": "Machine-readable tool, plan, and audit data.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-021",
+        "name": "ARIA labels",
+        "description": "Accessible names and roles for controls.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-022",
+        "name": "Form schema",
+        "description": "Validated fields, types, and required rules.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-023",
+        "name": "Status code",
+        "description": "Success, blocked, needs-YES, and error semantics.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-024",
+        "name": "Error envelope",
+        "description": "Code, message, id, and safe next step.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-025",
+        "name": "GitHub API",
+        "description": "Repository, branch, and Actions reads with approval-gated writes.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-026",
+        "name": "Supabase SQL",
+        "description": "Schema-qualified read-only SQL queries.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-027",
+        "name": "Vercel deployment",
+        "description": "Project/deployment inspection and controlled deployment.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-028",
+        "name": "Slack message",
+        "description": "Channel/message context with approval-gated sends.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-029",
+        "name": "Notion page",
+        "description": "Page/database context with approval-gated writes.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-030",
+        "name": "Cloudflare API",
+        "description": "Zone/worker status with approval-gated changes.",
+        "group": "Integration",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-031",
+        "name": "Path allowlist",
+        "description": "Project-relative paths and denied roots.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-032",
+        "name": "Read-only enforcement",
+        "description": "Executor allowlist and no write tools.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-033",
+        "name": "Approval gate",
+        "description": "Owner YES before consequential actions.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-034",
+        "name": "Least privilege",
+        "description": "Minimal scopes and per-item approval.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-035",
+        "name": "Secret scan",
+        "description": "Pattern detection and redacted reporting.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-036",
+        "name": "Rollback point",
+        "description": "Prior state captured before changes.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-037",
+        "name": "npm build",
+        "description": "Reproducible dashboard and asset build.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-038",
+        "name": "unittest",
+        "description": "Discovers and runs unit/integration tests.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-039",
+        "name": "MCP smoke",
+        "description": "Seventeen JSON-RPC behavior checks.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-040",
+        "name": "Release gate",
+        "description": "Version, secrets, forbidden files, and counts.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-041",
+        "name": "Preview deploy",
+        "description": "Non-production deployment candidate.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-042",
+        "name": "Production rollback",
+        "description": "Restores the prior deployment and verifies health.",
+        "group": "Build/Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-043",
+        "name": "Loopback HTTP",
+        "description": "127.0.0.1-only API and UI.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-044",
+        "name": "Stdio transport",
+        "description": "MCP JSON-RPC over stdin/stdout.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-045",
+        "name": "Process handle",
+        "description": "Read-only process status with stop approval.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-046",
+        "name": "File watch",
+        "description": "Bounded change detection without auto-writes.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-047",
+        "name": "Schedule",
+        "description": "Deferred checks with explicit approval.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "PRT-048",
+        "name": "Audit log",
+        "description": "Append-only event record with a hash chain.",
+        "group": "Runtime/Observability",
+        "status": "cataloged",
+        "live": false
+      }
+    ],
+    "system_parts": [
+      {
+        "id": "SYS-001",
+        "name": "Planner",
+        "description": "Builds the deterministic recon/act/verify plan.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-002",
+        "name": "Policy",
+        "description": "Decides read-only vs consequential and the YES requirement.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-003",
+        "name": "Engine",
+        "description": "Executes steps sequentially and stops at the first gate.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-004",
+        "name": "Executor",
+        "description": "Runs a registered read-only executor with bounded input.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-005",
+        "name": "Audit writer",
+        "description": "Appends a hash-linked entry after each step.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-006",
+        "name": "CLI/API",
+        "description": "Exposes status, plan, run, and audit on loopback.",
+        "group": "Core",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-007",
+        "name": "Fleet",
+        "description": "Canonical agent, skill, tool, and count data.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-008",
+        "name": "Skills",
+        "description": "Live skill records and categories.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-009",
+        "name": "Tools",
+        "description": "Tool specs, executors, and wiring.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-010",
+        "name": "Agents",
+        "description": "Agent specs and activation state.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-011",
+        "name": "Collections",
+        "description": "Category grouping for the 27 skills.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-012",
+        "name": "Catalogs",
+        "description": "Capabilities, protocols, system parts, and proposals.",
+        "group": "Registry",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-013",
+        "name": "Index",
+        "description": "Single-file dashboard generated from the registry.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-014",
+        "name": "Agent specs",
+        "description": "Generated per-agent JSON.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-015",
+        "name": "Skills/tools index",
+        "description": "Generated skill/tool spec index.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-016",
+        "name": "Catalog index",
+        "description": "Generated catalog counts and entries.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-017",
+        "name": "Proposed index",
+        "description": "Generated proposal counts and categories.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-018",
+        "name": "Collections index",
+        "description": "Generated skill collection manifest.",
+        "group": "Generated",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-019",
+        "name": "JSON-RPC",
+        "description": "Structured request/response and error codes.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-020",
+        "name": "Method registry",
+        "description": "Read-only methods and their permissions.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-021",
+        "name": "Smoke suite",
+        "description": "Seventeen behavior checks for the MCP server.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-022",
+        "name": "Server",
+        "description": "Read-only stdio/JSON-RPC endpoint.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-023",
+        "name": "Tool list",
+        "description": "Exposed fleet, registry, status, activity, and plan methods.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-024",
+        "name": "Error codes",
+        "description": "Invalid, malformed, not-found, and internal errors.",
+        "group": "MCP",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-025",
+        "name": "Dashboard",
+        "description": "Unified control view for the fleet and catalogs.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-026",
+        "name": "Agent view",
+        "description": "Agent cards, status, scope, and permissions.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-027",
+        "name": "Skill view",
+        "description": "Skill list by category and owner.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-028",
+        "name": "Tool view",
+        "description": "Tool cards with wiring and read-only state.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-029",
+        "name": "Audit view",
+        "description": "Audit entries and verification status.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-030",
+        "name": "Settings",
+        "description": "Display and filter preferences.",
+        "group": "UI",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-031",
+        "name": "Unit",
+        "description": "Fast isolated tests for executors and builders.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-032",
+        "name": "Integration",
+        "description": "Cross-module build and behavior tests.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-033",
+        "name": "MCP smoke",
+        "description": "JSON-RPC behavior checks.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-034",
+        "name": "Release gate",
+        "description": "Release policy and forbidden-file checks.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-035",
+        "name": "Deploy preflight",
+        "description": "Target, environment, rollback, and build checks.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-036",
+        "name": "Fixtures",
+        "description": "Small deterministic test data without secrets.",
+        "group": "Testing",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-037",
+        "name": "Index build",
+        "description": "Generates the single-file dashboard.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-038",
+        "name": "Agent build",
+        "description": "Generates per-agent specs and the index.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-039",
+        "name": "Spec build",
+        "description": "Generates skill/tool specs from the source.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-040",
+        "name": "Catalog build",
+        "description": "Materializes catalog entries from source.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-041",
+        "name": "Proposed build",
+        "description": "Materializes proposed skills from source.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-042",
+        "name": "Collections build",
+        "description": "Regenerates skill collections.",
+        "group": "Build",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-043",
+        "name": "Secret scan",
+        "description": "Tracks secret patterns and reports redacted findings.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-044",
+        "name": "Allowlist",
+        "description": "Restricts reads/writes to allowed paths.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-045",
+        "name": "Read-only gate",
+        "description": "Prevents unsafe executors from running.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-046",
+        "name": "Approval gate",
+        "description": "Requires explicit owner approval for consequential steps.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-047",
+        "name": "Hash chain",
+        "description": "Keeps the audit log tamper-evident.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-048",
+        "name": "Rollback",
+        "description": "Restores a prior known state.",
+        "group": "Security",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-049",
+        "name": "Preflight",
+        "description": "Runs release, build, and safety checks.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-050",
+        "name": "Target config",
+        "description": "Records the target, environment, and owner.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-051",
+        "name": "Environment",
+        "description": "Separates preview, staging, and production settings.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-052",
+        "name": "Rollback plan",
+        "description": "Defines the restore path and verification.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-053",
+        "name": "Manual gate",
+        "description": "Requires workflow dispatch and owner approval.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-054",
+        "name": "Production check",
+        "description": "Verifies health and blocks silent failure.",
+        "group": "Deploy",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-055",
+        "name": "PC report",
+        "description": "Read-only PC status and drift report.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-056",
+        "name": "Scheduler",
+        "description": "Schedules deferred checks with approval.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-057",
+        "name": "Logger",
+        "description": "Records structured events without secrets.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-058",
+        "name": "Backup",
+        "description": "Snapshots state before changes.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-059",
+        "name": "Restore",
+        "description": "Restores a backup or rollback point.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      },
+      {
+        "id": "SYS-060",
+        "name": "Health check",
+        "description": "Compares observed status with expectations.",
+        "group": "Operations",
+        "status": "cataloged",
+        "live": false
+      }
+    ]
+  },
+  "note": "Source catalog authored from the project architecture; entries are cataloged but not live."
+}

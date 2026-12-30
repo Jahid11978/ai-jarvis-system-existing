@@ -147,8 +147,8 @@ TEMPLATE = """<!doctype html>
     <div class="hero-status">
       <span class="pill good"><strong>20/20</strong> agents live</span>
       <span class="pill"><strong>27</strong> skills · 7/7/7/6</span>
-      <span class="pill"><strong>6/28</strong> tools wired</span>
-      <span class="pill"><strong>198</strong> catalog slots</span>
+      <span class="pill"><strong>8/28</strong> tools wired</span>
+      <span class="pill"><strong>198</strong> cataloged</span>
     </div>
   </header>
 
@@ -276,8 +276,8 @@ function renderStats() {
     ["Agents", c.agents_listed ?? FLEET.agents.length, `${c.agents_live ?? 0} live / ${c.agents_planned ?? 0} planned`],
     ["Skills", skills.length, `Agents ${byCategory.Agents} · Assistants ${byCategory.Assistants} · Workers ${byCategory.Workers} · Bots ${byCategory.Bots}`],
     ["Tools", FLEET.tools.length, `${wired} wired / ${unwired} unwired`],
-    ["Catalog slots", (FLEET.unitemized_catalogs && FLEET.unitemized_catalogs.total) || 198, "source-required · 0 named"],
-    ["Proposed skills", c.skills_proposed ?? 120, "explicitly not live"],
+    ["Catalog slots", (FLEET.unitemized_catalogs && FLEET.unitemized_catalogs.total) || 198, "198 cataloged · 0 live"],
+    ["Proposed skills", c.skills_proposed ?? 120, "120 proposed · 0 live"],
   ];
   const wrap = $("stats");
   wrap.replaceChildren();
@@ -380,6 +380,10 @@ function renderSlots() {
 
   const u = FLEET.unitemized_catalogs || {};
   const c = u.counts || u;
+  const catalogEntries = (FLEET.catalog_entries || []).reduce((map, entry) => {
+    map[entry.id] = entry;
+    return map;
+  }, {});
   const groups = [
     ["Capabilities", "CAP", c.capabilities ?? 90],
     ["Protocols", "PRT", c.protocols ?? 48],
@@ -388,16 +392,22 @@ function renderSlots() {
   groups.forEach(([label, prefix, count]) => {
     const details = el("details");
     const last = String(count).padStart(3, "0");
-    details.appendChild(el("summary", null, `${label} · ${prefix}-001…${prefix}-${last} · ${count} slots`));
+    details.appendChild(el("summary", null, `${label} · ${prefix}-001…${prefix}-${last} · ${count} cataloged`));
     const box = el("div", "rows");
     for (let i = 1; i <= count; i += 1) {
-      box.appendChild(row(`${prefix}-${String(i).padStart(3, "0")}`, "source-required"));
+      const id = `${prefix}-${String(i).padStart(3, "0")}`;
+      const entry = catalogEntries[id];
+      box.appendChild(row(id, entry ? `${entry.name} · cataloged` : "source-required"));
     }
     details.appendChild(box);
     wrap.appendChild(details);
   });
 
-  const p = FLEET.proposed?.counts || {};
+  const proposedEntries = (FLEET.proposed_entries || []).reduce((map, entry) => {
+    map[entry.id] = entry;
+    return map;
+  }, {});
+  const p = FLEET.proposed_index?.counts || FLEET.proposed?.counts || {};
   const total = p.total ?? 120;
   const categoryCount = p.categories ?? 12;
   const per = p.per_category ?? 10;
@@ -405,16 +415,18 @@ function renderSlots() {
     const first = (category - 1) * per + 1;
     const last = category * per;
     const details = el("details");
-    details.appendChild(el("summary", null, `Proposed Category ${String(category).padStart(2, "0")} · ${first}…${last} · ${per} slots`));
+    details.appendChild(el("summary", null, `Proposed ${String(category).padStart(2, "0")} · ${first}…${last} · ${per} proposals`));
     const box = el("div", "rows");
     for (let index = first; index <= last; index += 1) {
-      box.appendChild(row(`JAHID11978-${String(index).padStart(3, "0")}`, "proposed — not live"));
+      const id = `JAHID11978-${String(index).padStart(3, "0")}`;
+      const entry = proposedEntries[id];
+      box.appendChild(row(id, entry ? `${entry.name} · proposed — not live` : "proposed — not live"));
     }
     details.appendChild(box);
     wrap.appendChild(details);
   }
   const catalogTotal = (c.capabilities ?? 90) + (c.protocols ?? 48) + (c.system_parts ?? 60);
-  $("slotsCount").textContent = `${total + catalogTotal} total slots`;
+  $("slotsCount").textContent = `${total + catalogTotal} total slots · ${total} proposed · ${catalogTotal} cataloged`;
 }
 
 function renderCatalogs() {
@@ -422,12 +434,13 @@ function renderCatalogs() {
   wrap.replaceChildren();
   const c = FLEET.unitemized_catalogs || {};
   const counts = c.counts || {};
+  const catalogCounts = (FLEET.catalog_index?.counts || counts);
   const boxes = [
-    ["Capabilities", counts.capabilities ?? 90, "catalog slots"],
-    ["Protocols", counts.protocols ?? 48, "catalog slots"],
-    ["System parts", counts.system_parts ?? 60, "catalog slots"],
-    ["Scaffolded", counts.scaffolded ?? 198, "source-required"],
-    ["Named / live", `${counts.named ?? 0} / ${counts.live ?? 0}`, "no invented data"],
+    ["Capabilities", catalogCounts.capabilities ?? 90, "cataloged"],
+    ["Protocols", catalogCounts.protocols ?? 48, "cataloged"],
+    ["System parts", catalogCounts.system_parts ?? 60, "cataloged"],
+    ["Cataloged", catalogCounts.named ?? 198, "not live"],
+    ["Live", catalogCounts.live ?? 0, "none live"],
   ];
   const grid = el("div", "catalog-grid");
   boxes.forEach(([label, value, note]) => {
@@ -440,12 +453,12 @@ function renderCatalogs() {
   wrap.appendChild(grid);
   const rows = el("div", "rows");
   rows.appendChild(row("Proposed skills (not live)", FLEET.counts?.skills_proposed ?? 120));
-  const proposed = FLEET.proposed || {counts: {}};
-  rows.appendChild(row("Proposed slots", `${proposed.counts?.scaffolded ?? 0}/${proposed.counts?.total ?? 0} scaffolded · ${proposed.counts?.named ?? 0} named`));
-  rows.appendChild(row("Catalog note", c.note || "Slots are deterministic placeholders, not invented entries."));
+  const proposed = FLEET.proposed_index || FLEET.proposed || {counts: {}};
+  rows.appendChild(row("Proposed slots", `${proposed.counts?.named ?? 0}/120 proposed · ${proposed.counts?.live ?? 0} live`));
+  rows.appendChild(row("Catalog note", c.note || "Catalog entries come from catalogs/source.json; none are live."));
   rows.appendChild(row("Registry counts", JSON.stringify(FLEET.counts || {})));
   wrap.appendChild(rows);
-  $("catalogsCount").textContent = `${counts.scaffolded ?? 198} slots · ${counts.named ?? 0} named`;
+  $("catalogsCount").textContent = `${catalogCounts.named ?? 198} cataloged · ${catalogCounts.live ?? 0} live`;
 }
 
 function renderSystem() {
@@ -512,7 +525,44 @@ render();
 """
 
 
+def _catalog_entries() -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    for folder, prefix, count in (
+        ("capabilities", "CAP", 90),
+        ("protocols", "PRT", 48),
+        ("system_parts", "SYS", 60),
+    ):
+        for index in range(1, count + 1):
+            path = ROOT / "catalogs" / folder / f"{index:03d}.json"
+            if path.exists():
+                entry = json.loads(path.read_text(encoding="utf-8"))
+                entries.append({
+                    "id": entry.get("id", f"{prefix}-{index:03d}"),
+                    "name": entry.get("name"),
+                    "status": entry.get("status"),
+                    "group": entry.get("group"),
+                    "description": entry.get("description"),
+                })
+    return entries
+
+
+def _proposed_entries() -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    for path in sorted((ROOT / "proposed").glob("JAHID11978-*.json")):
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        entries.append({
+            "id": entry.get("id"),
+            "name": entry.get("name"),
+            "status": entry.get("status"),
+            "category": entry.get("category"),
+            "description": entry.get("description"),
+        })
+    return entries
+
+
 def build(fleet: dict[str, Any]) -> str:
+    catalog_index_path = ROOT / "catalogs" / "index.json"
+    proposed_index_path = ROOT / "proposed" / "index.json"
     data = {
         "updated": fleet["updated"],
         "agents": fleet["agents"],
@@ -520,6 +570,10 @@ def build(fleet: dict[str, Any]) -> str:
         "tools": fleet["tools"],
         "counts": fleet["counts"],
         "unitemized_catalogs": fleet["unitemized_catalogs"],
+        "catalog_index": (lambda path: json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"counts": {}})(catalog_index_path),
+        "proposed_index": (lambda path: json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"counts": {}})(proposed_index_path),
+        "catalog_entries": _catalog_entries(),
+        "proposed_entries": _proposed_entries(),
         "mcp": fleet["mcp"],
         "ci": fleet["ci"],
         "backend": fleet["backend"],

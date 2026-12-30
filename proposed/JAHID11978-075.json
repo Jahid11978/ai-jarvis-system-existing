@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 08",
+  "category": "PC operations",
   "category_index": 8,
+  "description": "Restore a backup with verification and audit.",
   "id": "JAHID11978-075",
   "index": 75,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Restore a backup",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

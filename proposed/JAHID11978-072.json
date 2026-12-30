@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 08",
+  "category": "PC operations",
   "category_index": 8,
+  "description": "List process/state facts without stopping anything.",
   "id": "JAHID11978-072",
   "index": 72,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Inspect running processes",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

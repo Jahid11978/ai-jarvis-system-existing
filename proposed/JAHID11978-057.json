@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 06",
+  "category": "Integration onboarding",
   "category_index": 6,
+  "description": "Define a safe read-only or manual fallback.",
   "id": "JAHID11978-057",
   "index": 57,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Add a fallback path",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

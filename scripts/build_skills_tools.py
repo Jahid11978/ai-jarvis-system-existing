@@ -30,13 +30,15 @@ READ_ONLY_PERMISSIONS = frozenset(
 )
 APPROVAL_ONLY = frozenset({"approval_required"})
 
-# The six tool executors that are actually wired and read-only in the core.
+# The eight tool executors that are actually wired and read-only in the core.
 WIRED_TOOLS = {
     "TL-04": "activity_log",
     "TL-05": "registry_search",
     "TL-06": "registry_search",
     "TL-11": "file_reader",
+    "TL-12": "db_query",
     "TL-24": "backend.status",
+    "TL-25": "mcp_status",
     "TL-26": "plan_preview",
 }
 
@@ -407,9 +409,9 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "Run read-only SQL queries.",
         ["query", "connection scope"],
         ["rows", "schema", "errors"],
-        "Read-only/allowlist; no writes; credentials/approval.",
+        "Read-only/allowlist; no writes; local SQLite.",
         ["Run a SELECT", "Reject a write"],
-        wired=False, read_only=True, execution="not wired", permissions=["read_registry", "read_audit"],
+        wired=True, read_only=True, execution="db_query", permissions=["read_registry", "read_audit"],
     ),
     "TL-13": _tool_spec(
         "Send/receive email.",
@@ -514,7 +516,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         ["response", "error"],
         "Read-only tools; malformed requests fail closed; no writes.",
         ["Call a read-only tool", "Send a malformed request"],
-        wired=False, read_only=True, execution="mcp (read-only)",
+        wired=True, read_only=True, execution="mcp_status",
         permissions=["read_registry", "search_registry", "read_audit"],
     ),
     "TL-26": _tool_spec(
@@ -665,7 +667,7 @@ def main(argv: list[str]) -> int:
             for error in errors:
                 print(f"  - {error}")
             return 1
-        print(f"SKILLS/TOOLS BUILD: PASS ({len(fleet['skills']) + len(fleet['tools'])} specs, 6 wired tools)")
+        print(f"SKILLS/TOOLS BUILD: PASS ({len(fleet['skills']) + len(fleet['tools'])} specs, 8 wired tools)")
         return 0
 
     files = build(fleet)

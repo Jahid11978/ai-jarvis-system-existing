@@ -1,0 +1,260 @@
+{
+  "source": "jahid11978-pc-system tool specs",
+  "updated": "2026-12-30",
+  "counts": {
+    "total": 20,
+    "wired": 0,
+    "gated": 20
+  },
+  "entries": [
+    {
+      "id": "TL-01",
+      "name": "Command console",
+      "status": "blocked_no_executor",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Local command surface; no executor registered and no execute action is bundled."
+    },
+    {
+      "id": "TL-02",
+      "name": "Voice input",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "speech-to-text provider key"
+      ],
+      "scopes": [
+        "audio:input"
+      ],
+      "executor": null,
+      "note": "External speech provider; no audio is captured or sent without an approved executor."
+    },
+    {
+      "id": "TL-03",
+      "name": "Agent control",
+      "status": "needs_approval",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Select/inspect/control agents; control actions require owner YES."
+    },
+    {
+      "id": "TL-07",
+      "name": "GitHub live data",
+      "status": "needs_credentials",
+      "approval": "none for read; owner for write",
+      "credentials": [
+        "GitHub token or OAuth app"
+      ],
+      "scopes": [
+        "repo:read (public read may work)"
+      ],
+      "executor": null,
+      "note": "Read repo/issue/PR data; private data and Actions writes need credentials/approval."
+    },
+    {
+      "id": "TL-08",
+      "name": "Analytics chart",
+      "status": "needs_credentials",
+      "approval": "owner for writes",
+      "credentials": [
+        "analytics provider key or local dataset"
+      ],
+      "scopes": [
+        "metrics:read"
+      ],
+      "executor": null,
+      "note": "Aggregate/render chart data; external analytics needs a credential."
+    },
+    {
+      "id": "TL-09",
+      "name": "Memory store",
+      "status": "needs_approval",
+      "approval": "owner for writes",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Read/write memory entries with redaction; writes need owner approval."
+    },
+    {
+      "id": "TL-10",
+      "name": "Web search",
+      "status": "needs_credentials",
+      "approval": "owner for external fetch",
+      "credentials": [
+        "search provider key"
+      ],
+      "scopes": [
+        "search:read"
+      ],
+      "executor": null,
+      "note": "Search the web and return citations; provider credentials required."
+    },
+    {
+      "id": "TL-13",
+      "name": "Email send/receive",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "Gmail OAuth or app password"
+      ],
+      "scopes": [
+        "gmail.readwrite"
+      ],
+      "executor": null,
+      "note": "Send/receive email; no send without explicit owner approval."
+    },
+    {
+      "id": "TL-14",
+      "name": "Calendar booking",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "Google Calendar OAuth"
+      ],
+      "scopes": [
+        "calendar.events"
+      ],
+      "executor": null,
+      "note": "Book/propose calendar events; no booking without owner approval."
+    },
+    {
+      "id": "TL-15",
+      "name": "Chat messaging",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "Slack/chat OAuth or bot token"
+      ],
+      "scopes": [
+        "chat:read chat:write"
+      ],
+      "executor": null,
+      "note": "Send/receive chat; Slack may be connected, but sending still needs approval."
+    },
+    {
+      "id": "TL-16",
+      "name": "Notifications",
+      "status": "needs_approval",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Send notifications/alerts; delivery requires owner approval."
+    },
+    {
+      "id": "TL-17",
+      "name": "Reminders",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "calendar/tasks OAuth"
+      ],
+      "scopes": [
+        "calendar.events tasks:read"
+      ],
+      "executor": null,
+      "note": "Create/schedule reminders; scheduling requires owner approval."
+    },
+    {
+      "id": "TL-18",
+      "name": "Meeting notes",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "meeting/transcript provider"
+      ],
+      "scopes": [
+        "meeting:read"
+      ],
+      "executor": null,
+      "note": "Transcribe/summarize meetings; no secret/personal data without approval."
+    },
+    {
+      "id": "TL-19",
+      "name": "Scheduler",
+      "status": "needs_approval",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Schedule/plan jobs; execution requires owner approval and a registered executor."
+    },
+    {
+      "id": "TL-20",
+      "name": "GitHub actions",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "GitHub token or OAuth app"
+      ],
+      "scopes": [
+        "actions:write"
+      ],
+      "executor": null,
+      "note": "Trigger/inspect Actions; inspection may be read-only, triggering needs approval."
+    },
+    {
+      "id": "TL-21",
+      "name": "Form filler",
+      "status": "needs_approval",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Fill/submit forms; submission requires owner approval and a target scope."
+    },
+    {
+      "id": "TL-22",
+      "name": "Report builder",
+      "status": "needs_approval",
+      "approval": "owner for external delivery",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Build reports from approved data; local preview is read-only, delivery needs approval."
+    },
+    {
+      "id": "TL-23",
+      "name": "Design generator",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "Canva/design provider"
+      ],
+      "scopes": [
+        "design:write"
+      ],
+      "executor": null,
+      "note": "Generate design variants; generation/approval and provider credentials required."
+    },
+    {
+      "id": "TL-27",
+      "name": "SDK",
+      "status": "needs_approval",
+      "approval": "owner",
+      "credentials": [],
+      "scopes": [],
+      "executor": null,
+      "note": "Expose an SDK/integration surface; client creation/side effects need approval."
+    },
+    {
+      "id": "TL-28",
+      "name": "CI/CD",
+      "status": "needs_credentials",
+      "approval": "owner",
+      "credentials": [
+        "Vercel/Cloudflare/GitHub tokens"
+      ],
+      "scopes": [
+        "ci:read ci:write"
+      ],
+      "executor": null,
+      "note": "Inspect/trigger CI/CD; deploys/triggers require owner approval."
+    }
+  ],
+  "note": "Read-only gate for the 20 unwired tools; no external call is made until credentials/approval and an executor exist."
+}

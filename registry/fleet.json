@@ -912,7 +912,9 @@
       "owner": null,
       "status": "ready",
       "fields_undefined": [],
-      "spec": "tools/TL-12.json"
+      "spec": "tools/TL-12.json",
+      "read_only": true,
+      "executor": "db_query"
     },
     {
       "id": "TL-13",
@@ -1031,7 +1033,9 @@
       "owner": null,
       "status": "ready",
       "fields_undefined": [],
-      "spec": "tools/TL-25.json"
+      "spec": "tools/TL-25.json",
+      "read_only": true,
+      "executor": "mcp_status"
     },
     {
       "id": "TL-26",

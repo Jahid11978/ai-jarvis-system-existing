@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 07",
+  "category": "Deployment",
   "category_index": 7,
+  "description": "Deploy a non-production candidate.",
   "id": "JAHID11978-063",
   "index": 63,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Create a preview deployment",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

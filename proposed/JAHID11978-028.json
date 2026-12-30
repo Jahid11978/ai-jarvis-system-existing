@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 03",
+  "category": "Skill curation",
   "category_index": 3,
+  "description": "Check required fields, ids, categories, and spec paths.",
   "id": "JAHID11978-028",
   "index": 28,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Validate skill manifests",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

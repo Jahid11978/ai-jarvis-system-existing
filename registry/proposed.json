@@ -4,6 +4,6 @@
   "categories": 12,
   "id_range": "JAHID11978-001 to JAHID11978-120",
   "status": "proposed — not live",
-  "note": "Catalog defined, execution unverified. Not counted in the 55 live records. The source registry defines the catalog but does not itemize names or details, so none were invented here.",
+  "note": "120 named proposals across 12 categories; all proposed and not live. Source manifest: proposed/source.json.",
   "source": "registry/aom-source.json"
 }

@@ -1,9 +1,12 @@
 {
+  "description": "Project-relative paths and explicit allowed roots.",
+  "group": "Security",
   "id": "CAP-062",
   "index": 62,
   "kind": "capabilities",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Allowlist",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

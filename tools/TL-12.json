@@ -4,7 +4,7 @@
     "Run a SELECT",
     "Reject a write"
   ],
-  "execution": "not wired",
+  "execution": "db_query",
   "id": "TL-12",
   "inputs": [
     "query",
@@ -24,6 +24,6 @@
   "purpose": "Run read-only SQL queries.",
   "read_only": true,
   "status": "ready",
-  "validation": "Read-only/allowlist; no writes; credentials/approval.",
-  "wired": false
+  "validation": "Read-only/allowlist; no writes; local SQLite.",
+  "wired": true
 }

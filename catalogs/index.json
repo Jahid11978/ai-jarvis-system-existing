@@ -2,7 +2,7 @@
   "counts": {
     "capabilities": 90,
     "live": 0,
-    "named": 0,
+    "named": 198,
     "protocols": 48,
     "scaffolded": 198,
     "system_parts": 60,
@@ -13,6 +13,6 @@
     "protocols": "catalogs/protocols",
     "system_parts": "catalogs/system_parts"
   },
-  "note": "Slots are deterministic placeholders, not invented catalog entries.",
-  "source": "registry/fleet.json"
+  "note": "Catalog entries come from catalogs/source.json; none are live.",
+  "source": "registry/fleet.json + catalogs/source.json"
 }

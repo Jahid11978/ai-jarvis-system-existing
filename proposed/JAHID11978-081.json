@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 09",
+  "category": "Security review",
   "category_index": 9,
+  "description": "Detect secret patterns and report redacted findings.",
   "id": "JAHID11978-081",
   "index": 81,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Scan for secrets",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Materialize source-required catalog slots from registry/fleet.json.
+"""Materialize catalog entries from catalogs/source.json and fleet counts.
 
-The registry has counts for capabilities/protocols/system parts but no itemized
-source data. This creates deterministic slots (no invented names/details) so the
-catalog has a stable manifest; every slot stays source-required and not live.
-`--check` verifies the committed build.
+The registry defines 90 capabilities, 48 protocols, and 60 system parts.
+`catalogs/source.json` supplies the names/descriptions; every entry is cataloged
+but not live. `--check` verifies the committed build.
 """
 
 from __future__ import annotations
@@ -18,12 +17,41 @@ ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "registry" / "fleet.json"
 CATALOG_DIR = ROOT / "catalogs"
 INDEX = CATALOG_DIR / "index.json"
+SOURCE = CATALOG_DIR / "source.json"
 
 KINDS = (
     ("capabilities", "CAP", "capabilities"),
     ("protocols", "PRT", "protocols"),
     ("system_parts", "SYS", "system_parts"),
 )
+
+
+def load_source() -> dict[str, Any] | None:
+    try:
+        return json.loads(SOURCE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"catalog source is not valid JSON: {SOURCE}: {exc}") from exc
+
+
+def source_items(source: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    if not source:
+        return {}
+    items = source.get("items")
+    if not isinstance(items, dict):
+        raise ValueError("catalog source must contain an items object")
+    result: dict[str, dict[str, Any]] = {}
+    for kind, rows in items.items():
+        if not isinstance(rows, list):
+            raise ValueError(f"catalog source items.{kind} must be an array")
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+                raise ValueError("catalog source entries require string ids")
+            if row["id"] in result:
+                raise ValueError(f"duplicate catalog source id: {row['id']}")
+            result[row["id"]] = row
+    return result
 
 
 def build(fleet: dict[str, Any]) -> dict[str, str]:
@@ -36,36 +64,71 @@ def build(fleet: dict[str, Any]) -> dict[str, str]:
     if any(value < 0 for value in counts.values()):
         raise ValueError("catalog counts must be non-negative")
 
+    source = load_source()
+    items = source_items(source)
+    if source:
+        expected_counts = {
+            "capabilities": sum(1 for row in items.values() if str(row.get("id", "")).startswith("CAP-")),
+            "protocols": sum(1 for row in items.values() if str(row.get("id", "")).startswith("PRT-")),
+            "system_parts": sum(1 for row in items.values() if str(row.get("id", "")).startswith("SYS-")),
+        }
+        if expected_counts != counts:
+            raise ValueError(f"catalog source counts {expected_counts} != registry counts {counts}")
+
     files: dict[str, str] = {}
-    slots: dict[str, int] = {}
+    named = 0
     for key, prefix, folder in KINDS:
         count = counts[key]
-        slots[key] = count
         for index in range(1, count + 1):
             rel = f"catalogs/{folder}/{index:03d}.json"
-            payload = {
-                "id": f"{prefix}-{index:03d}",
-                "kind": key,
-                "index": index,
-                "status": "source-required",
-                "name": None,
-                "live": False,
-                "note": "Catalog slot only; no source data; not counted as live.",
-            }
+            entry_id = f"{prefix}-{index:03d}"
+            entry = items.get(entry_id)
+            if entry:
+                name = entry.get("name")
+                description = entry.get("description")
+                if not isinstance(name, str) or not name.strip():
+                    raise ValueError(f"catalog source entry lacks a name: {entry_id}")
+                if not isinstance(description, str) or not description.strip():
+                    raise ValueError(f"catalog source entry lacks a description: {entry_id}")
+                payload = {
+                    "id": entry_id,
+                    "kind": key,
+                    "index": index,
+                    "status": "cataloged",
+                    "name": name,
+                    "description": description,
+                    "group": entry.get("group"),
+                    "live": False,
+                    "source": "catalogs/source.json",
+                    "note": "Catalog entry from the approved source; not live.",
+                }
+                named += 1
+            else:
+                payload = {
+                    "id": entry_id,
+                    "kind": key,
+                    "index": index,
+                    "status": "source-required",
+                    "name": None,
+                    "description": None,
+                    "group": None,
+                    "live": False,
+                    "note": "Catalog slot only; no source data; not counted as live.",
+                }
             files[rel] = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
     total = sum(counts.values())
     index = {
-        "source": "registry/fleet.json",
+        "source": "registry/fleet.json + catalogs/source.json",
         "counts": {
             **counts,
             "total": total,
             "scaffolded": total,
-            "named": 0,
+            "named": named,
             "live": 0,
         },
         "kinds": {key: f"catalogs/{folder}" for key, _prefix, folder in KINDS},
-        "note": "Slots are deterministic placeholders, not invented catalog entries.",
+        "note": "Catalog entries come from catalogs/source.json; none are live.",
     }
     files["catalogs/index.json"] = json.dumps(index, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     return files
@@ -100,8 +163,15 @@ def check(fleet: dict[str, Any]) -> list[str]:
                 continue
             if payload.get("id") != f"{prefix}-{index:03d}":
                 errors.append(f"catalog id mismatch: {rel}")
-            if payload.get("status") != "source-required" or payload.get("name") is not None:
-                errors.append(f"catalog slot is not source-required: {rel}")
+            if payload.get("live") is not False:
+                errors.append(f"catalog slot is live: {rel}")
+            if payload.get("status") == "cataloged":
+                if not isinstance(payload.get("name"), str) or not payload["name"].strip():
+                    errors.append(f"cataloged slot lacks a name: {rel}")
+                if not isinstance(payload.get("description"), str) or not payload["description"].strip():
+                    errors.append(f"cataloged slot lacks a description: {rel}")
+            elif payload.get("status") != "source-required" or payload.get("name") is not None:
+                errors.append(f"catalog slot is not source-required or cataloged: {rel}")
     return errors
 
 
@@ -139,7 +209,12 @@ def main(argv: list[str]) -> int:
             return 1
         catalogs = fleet.get("unitemized_catalogs", {})
         total = sum(int(catalogs.get(key, 0)) for key, _prefix, _folder in KINDS)
-        print(f"CATALOG BUILD: PASS ({total} source-required slots, 0 named)")
+        index = json.loads((ROOT / "catalogs" / "index.json").read_text(encoding="utf-8"))
+        counts_index = index.get("counts", {})
+        print(
+            f"CATALOG BUILD: PASS ({counts_index.get('named', 0)} cataloged, "
+            f"{counts_index.get('live', 0)} live)"
+        )
         return 0
 
     files = build(fleet)

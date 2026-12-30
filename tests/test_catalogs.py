@@ -1,4 +1,4 @@
-"""Catalog slot tests: 198 source-required placeholders, no invented names."""
+"""Catalog tests: 198 source-backed entries, none live."""
 
 from __future__ import annotations
 
@@ -26,10 +26,10 @@ class CatalogSlotTests(unittest.TestCase):
         self.assertEqual(counts["system_parts"], 60)
         self.assertEqual(self.index["counts"]["total"], 198)
         self.assertEqual(self.index["counts"]["scaffolded"], 198)
-        self.assertEqual(self.index["counts"]["named"], 0)
+        self.assertEqual(self.index["counts"]["named"], 198)
         self.assertEqual(self.index["counts"]["live"], 0)
 
-    def test_every_slot_is_source_required(self) -> None:
+    def test_every_slot_is_cataloged_not_live(self) -> None:
         for key, prefix, folder in build_catalogs.KINDS:
             expected_count = int(self.fleet["unitemized_catalogs"][key])
             files = sorted((ROOT / "catalogs" / folder).glob("*.json"))
@@ -40,19 +40,25 @@ class CatalogSlotTests(unittest.TestCase):
                     self.assertEqual(payload["id"], f"{prefix}-{index:03d}")
                     self.assertEqual(payload["kind"], key)
                     self.assertEqual(payload["index"], index)
-                    self.assertEqual(payload["status"], "source-required")
-                    self.assertIsNone(payload["name"])
+                    self.assertEqual(payload["status"], "cataloged")
+                    self.assertIsInstance(payload["name"], str)
+                    self.assertTrue(payload["name"].strip())
+                    self.assertIsInstance(payload["description"], str)
+                    self.assertTrue(payload["description"].strip())
+                    self.assertEqual(payload["source"], "catalogs/source.json")
                     self.assertFalse(payload["live"])
 
     def test_generated_slots_are_current(self) -> None:
         self.assertEqual(build_catalogs.check(self.fleet), [])
 
-    def test_no_named_or_live_slots(self) -> None:
+    def test_cataloged_entries_are_not_live(self) -> None:
         for key, _prefix, folder in build_catalogs.KINDS:
             for path in (ROOT / "catalogs" / folder).glob("*.json"):
                 with self.subTest(kind=key, path=path.name):
                     payload = json.loads(path.read_text(encoding="utf-8"))
-                    self.assertIsNone(payload["name"])
+                    self.assertEqual(payload["status"], "cataloged")
+                    self.assertIsInstance(payload["name"], str)
+                    self.assertTrue(payload["name"].strip())
                     self.assertFalse(payload["live"])
 
 

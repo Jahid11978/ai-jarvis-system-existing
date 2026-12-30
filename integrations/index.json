@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "blocked_no_executor": 1,
+    "gated": 20,
+    "needs_approval": 7,
+    "needs_both": 12,
+    "needs_credentials": 12,
+    "total": 20,
+    "wired": 0
+  },
+  "note": "Read-only gate for unwired tools; no external call is made until credentials/approval and an executor exist.",
+  "source": "integrations/source.json"
+}

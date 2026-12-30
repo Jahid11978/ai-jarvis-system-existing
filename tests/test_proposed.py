@@ -1,4 +1,4 @@
-"""Proposed catalog tests: 120 source-required slots across 12 groups, none live."""
+"""Proposed catalog tests: 120 source-backed proposals across 12 groups, none live."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class ProposedCatalogTests(unittest.TestCase):
         counts = self.index["counts"]
         self.assertEqual(counts["total"], 120)
         self.assertEqual(counts["scaffolded"], 120)
-        self.assertEqual(counts["named"], 0)
+        self.assertEqual(counts["named"], 120)
         self.assertEqual(counts["live"], 0)
         self.assertEqual(counts["categories"], 12)
         self.assertEqual(counts["per_category"], 10)
@@ -37,9 +37,14 @@ class ProposedCatalogTests(unittest.TestCase):
                 self.assertEqual(payload["id"], f"JAHID11978-{index:03d}")
                 self.assertEqual(payload["index"], index)
                 self.assertEqual(payload["status"], "proposed — not live")
-                self.assertIsNone(payload["name"])
+                self.assertIsInstance(payload["name"], str)
+                self.assertTrue(payload["name"].strip())
+                self.assertIsInstance(payload["description"], str)
+                self.assertTrue(payload["description"].strip())
+                self.assertNotEqual(payload["category"], f"Proposed Category {(index - 1) // 10 + 1:02d}")
                 self.assertFalse(payload["live"])
                 self.assertEqual(payload["category_index"], (index - 1) // 10 + 1)
+                self.assertTrue(payload["promotion_requires"])
 
     def test_index_categories_and_ranges(self) -> None:
         self.assertEqual(len(self.index["categories"]), 12)
@@ -51,6 +56,13 @@ class ProposedCatalogTests(unittest.TestCase):
 
     def test_generated_slots_are_current(self) -> None:
         self.assertEqual(build_proposed.check(self.spec), [])
+
+    def test_categories_are_named(self) -> None:
+        self.assertEqual(len(self.index["categories"]), 12)
+        for category in self.index["categories"]:
+            self.assertTrue(category["name"].strip())
+            self.assertNotEqual(category["name"], f"Proposed Category {category.get('category_index', 0):02d}" if "category_index" in category else "")
+            self.assertEqual(category["count"], 10)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,12 @@
 {
+  "description": "Routes a task to a skill or agent without executing side effects.",
+  "group": "Skills",
   "id": "CAP-022",
   "index": 22,
   "kind": "capabilities",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Skill routing",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

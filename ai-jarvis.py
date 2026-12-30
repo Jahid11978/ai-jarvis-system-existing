@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sqlite3
 import sys
 import threading
 import urllib.request
@@ -581,6 +582,84 @@ def file_reader(fleet, audit_path=None, path="", allowlist=None, max_bytes=FILE_
     }
 
 
+def _project_database(raw: str) -> Path | None:
+    try:
+        candidate = Path(raw)
+        if not candidate.is_absolute():
+            candidate = ROOT / candidate
+        resolved = candidate.resolve(strict=False)
+        resolved.relative_to(ROOT)
+    except (OSError, ValueError):
+        return None
+    if resolved.suffix.lower() not in {".db", ".sqlite", ".sqlite3"}:
+        return None
+    if not resolved.is_file():
+        return None
+    return resolved
+
+
+def db_query(fleet, audit_path=None, database="", sql="", limit=100, **kwargs):
+    """Run one read-only SELECT/WITH query against a project SQLite file."""
+    database = str(database or "").strip()
+    query = str(sql or "").strip()
+    if not database:
+        return {"ok": False, "kind": "db_query", "error": "database is required"}
+    if not query:
+        return {"ok": False, "kind": "db_query", "error": "sql is required"}
+    path = _project_database(database)
+    if path is None:
+        return {"ok": False, "kind": "db_query", "error": "database must be a project .db/.sqlite/.sqlite3 file"}
+    if ";" in query:
+        return {"ok": False, "kind": "db_query", "error": "one statement per query"}
+    first = query.lstrip().split(None, 1)[0].lower() if query.lstrip() else ""
+    if first not in {"select", "with"}:
+        return {"ok": False, "kind": "db_query", "error": "only SELECT/WITH queries are allowed"}
+    try:
+        limit = max(1, min(500, int(limit)))
+    except (TypeError, ValueError):
+        return {"ok": False, "kind": "db_query", "error": "limit must be an integer"}
+
+    connection = None
+    try:
+        connection = sqlite3.connect(str(path))
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA query_only = ON")
+        cursor = connection.execute(query)
+        rows = cursor.fetchmany(limit + 1)
+        columns = [item[0] for item in cursor.description] if cursor.description else []
+        truncated = len(rows) > limit
+        rows = rows[:limit]
+        return {
+            "ok": True,
+            "kind": "db_query",
+            "database": path.relative_to(ROOT).as_posix(),
+            "columns": columns,
+            "rows": [dict(row) for row in rows],
+            "row_count": len(rows),
+            "truncated": truncated,
+        }
+    except sqlite3.Error as exc:
+        return {"ok": False, "kind": "db_query", "error": f"query failed: {exc}"}
+    finally:
+        if connection is not None:
+            connection.close()
+
+
+def mcp_status(fleet, audit_path=None, method="", **kwargs):
+    """List the read-only MCP surface; no network or write calls."""
+    methods = list(fleet.get("mcp", {}).get("tools", []))
+    if method:
+        needle = str(method).strip().lower()
+        methods = [item for item in methods if needle in str(item).lower()]
+    return {
+        "ok": True,
+        "kind": "mcp_status",
+        "read_only": True,
+        "count": len(methods),
+        "methods": methods,
+    }
+
+
 def audit_verify(fleet, audit_path=None, **kwargs):
     """Verify the audit hash chain."""
     path = Path(audit_path) if audit_path else audit.DEFAULT_AUDIT
@@ -601,6 +680,8 @@ EXECUTORS = {
     "registry_search": registry_search,
     "activity_log": activity_log,
     "file_reader": file_reader,
+    "db_query": db_query,
+    "mcp_status": mcp_status,
     "audit_verify": audit_verify,
     "plan_preview": plan_preview,
 }
@@ -619,6 +700,8 @@ READ_ONLY_EXECUTORS = frozenset(
         "registry_search",
         "activity_log",
         "file_reader",
+        "db_query",
+        "mcp_status",
         "audit_verify",
         "plan_preview",
     }

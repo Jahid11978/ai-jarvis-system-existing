@@ -1,9 +1,12 @@
 {
+  "description": "Machine-readable tool, plan, and audit data.",
+  "group": "UI",
   "id": "PRT-020",
   "index": 20,
   "kind": "protocols",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "JSON payload",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

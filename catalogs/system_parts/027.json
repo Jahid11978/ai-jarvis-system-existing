@@ -1,9 +1,12 @@
 {
+  "description": "Skill list by category and owner.",
+  "group": "UI",
   "id": "SYS-027",
   "index": 27,
   "kind": "system_parts",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Skill view",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

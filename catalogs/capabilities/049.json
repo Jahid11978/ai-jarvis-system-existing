@@ -1,9 +1,12 @@
 {
+  "description": "Design context and approval-gated variant generation.",
+  "group": "Integrations",
   "id": "CAP-049",
   "index": 49,
   "kind": "capabilities",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Canva",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

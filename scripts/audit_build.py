@@ -22,6 +22,7 @@ import build_skills_tools  # noqa: E402
 import build_catalogs  # noqa: E402
 import build_collections  # noqa: E402
 import build_proposed  # noqa: E402
+import build_integrations  # noqa: E402
 
 FLEET = ROOT / "registry" / "fleet.json"
 PROPOSED = ROOT / "registry" / "proposed.json"
@@ -86,7 +87,7 @@ def main(argv: list[str]) -> int:
     )
     report(
         "catalog slots",
-        f"{catalog_total}/{catalog_total} source-required slots, 0 named",
+        f"{catalog_total}/{catalog_total} cataloged, 0 live",
         not catalog_errors,
     )
     for error in catalog_errors[:10]:
@@ -105,10 +106,24 @@ def main(argv: list[str]) -> int:
     proposed_source = load(PROPOSED)
     report(
         "proposed catalog",
-        f"{proposed_source.get('total_proposed_skills', 0)}/{proposed_source.get('total_proposed_skills', 0)} scaffolded, 0 named",
+        f"{proposed_source.get('total_proposed_skills', 0)}/{proposed_source.get('total_proposed_skills', 0)} proposed, 0 live",
         not proposed_errors,
     )
     for error in proposed_errors[:10]:
+        print(f"    - {error}")
+
+    integration_errors = build_integrations.check(fleet)
+    integration_index = json.loads((ROOT / "integrations" / "index.json").read_text(encoding="utf-8"))
+    integration_counts = integration_index.get("counts", {})
+    report(
+        "integration gates",
+        f"{integration_counts.get('gated', 0)} gated "
+        f"({integration_counts.get('needs_credentials', 0)} credentials, "
+        f"{integration_counts.get('needs_approval', 0)} approval, "
+        f"{integration_counts.get('blocked_no_executor', 0)} blocked)",
+        not integration_errors,
+    )
+    for error in integration_errors[:10]:
         print(f"    - {error}")
 
     try:

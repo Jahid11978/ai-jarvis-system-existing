@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 12",
+  "category": "Maintenance",
   "category_index": 12,
+  "description": "Keep setup, policy, and gap docs current.",
   "id": "JAHID11978-117",
   "index": 117,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Update documentation",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

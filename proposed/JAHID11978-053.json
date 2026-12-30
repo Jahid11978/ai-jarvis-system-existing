@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 06",
+  "category": "Integration onboarding",
   "category_index": 6,
+  "description": "Keep secrets out of the repo and use references.",
   "id": "JAHID11978-053",
   "index": 53,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Store credential reference",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

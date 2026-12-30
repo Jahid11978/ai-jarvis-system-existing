@@ -4,7 +4,7 @@
     "Call a read-only tool",
     "Send a malformed request"
   ],
-  "execution": "mcp (read-only)",
+  "execution": "mcp_status",
   "id": "TL-25",
   "inputs": [
     "JSON-RPC request",
@@ -25,5 +25,5 @@
   "read_only": true,
   "status": "ready",
   "validation": "Read-only tools; malformed requests fail closed; no writes.",
-  "wired": false
+  "wired": true
 }

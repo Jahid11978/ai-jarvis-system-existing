@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 03",
+  "category": "Skill curation",
   "category_index": 3,
+  "description": "Compare skill ids, names, categories, and outputs.",
   "id": "JAHID11978-021",
   "index": 21,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Discover duplicate skills",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

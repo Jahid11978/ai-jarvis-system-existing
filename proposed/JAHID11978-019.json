@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 02",
+  "category": "Agent lifecycle",
   "category_index": 2,
+  "description": "Mark an agent inactive while preserving its audit history.",
   "id": "JAHID11978-019",
   "index": 19,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Demote a live agent",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

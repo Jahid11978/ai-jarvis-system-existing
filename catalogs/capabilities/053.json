@@ -1,9 +1,12 @@
 {
+  "description": "Runtime and plan state kept separate from the registry.",
+  "group": "Data",
   "id": "CAP-053",
   "index": 53,
   "kind": "capabilities",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "State",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

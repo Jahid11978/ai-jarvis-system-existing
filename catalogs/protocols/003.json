@@ -1,9 +1,12 @@
 {
+  "description": "Signed event delivery with retry and idempotency.",
+  "group": "Communication",
   "id": "PRT-003",
   "index": 3,
   "kind": "protocols",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Webhook",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

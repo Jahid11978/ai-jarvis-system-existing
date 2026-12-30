@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 04",
+  "category": "Tool wiring",
   "category_index": 4,
+  "description": "Mark a tool blocked/unwired without deleting its spec.",
   "id": "JAHID11978-038",
   "index": 38,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Disable a risky tool",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

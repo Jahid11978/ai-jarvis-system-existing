@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 08",
+  "category": "PC operations",
   "category_index": 8,
+  "description": "Report capacity/usage facts without changes.",
   "id": "JAHID11978-073",
   "index": 73,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Check disk and memory",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

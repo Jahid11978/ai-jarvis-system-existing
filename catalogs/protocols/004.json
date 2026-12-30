@@ -1,9 +1,12 @@
 {
+  "description": "Streaming one-way updates from server to client.",
+  "group": "Communication",
   "id": "PRT-004",
   "index": 4,
   "kind": "protocols",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Server-Sent Events",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

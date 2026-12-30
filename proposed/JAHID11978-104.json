@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 11",
+  "category": "UX/accessibility",
   "category_index": 11,
+  "description": "Check accessible names/roles for controls.",
   "id": "JAHID11978-104",
   "index": 104,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Test screen reader labels",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

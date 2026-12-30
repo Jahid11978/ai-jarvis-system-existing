@@ -1,9 +1,12 @@
 {
+  "description": "Repository, branch, and Actions data with read-only defaults.",
+  "group": "Integrations",
   "id": "CAP-041",
   "index": 41,
   "kind": "capabilities",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "GitHub",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

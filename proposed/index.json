@@ -2,85 +2,85 @@
   "categories": [
     {
       "count": 10,
-      "first": "JAHID11978-001",
-      "last": "JAHID11978-010",
-      "name": "Proposed Category 01"
-    },
-    {
-      "count": 10,
       "first": "JAHID11978-011",
       "last": "JAHID11978-020",
-      "name": "Proposed Category 02"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-021",
-      "last": "JAHID11978-030",
-      "name": "Proposed Category 03"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-031",
-      "last": "JAHID11978-040",
-      "name": "Proposed Category 04"
+      "name": "Agent lifecycle"
     },
     {
       "count": 10,
       "first": "JAHID11978-041",
       "last": "JAHID11978-050",
-      "name": "Proposed Category 05"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-051",
-      "last": "JAHID11978-060",
-      "name": "Proposed Category 06"
+      "name": "Catalog source"
     },
     {
       "count": 10,
       "first": "JAHID11978-061",
       "last": "JAHID11978-070",
-      "name": "Proposed Category 07"
+      "name": "Deployment"
     },
     {
       "count": 10,
-      "first": "JAHID11978-071",
-      "last": "JAHID11978-080",
-      "name": "Proposed Category 08"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-081",
-      "last": "JAHID11978-090",
-      "name": "Proposed Category 09"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-091",
-      "last": "JAHID11978-100",
-      "name": "Proposed Category 10"
-    },
-    {
-      "count": 10,
-      "first": "JAHID11978-101",
-      "last": "JAHID11978-110",
-      "name": "Proposed Category 11"
+      "first": "JAHID11978-051",
+      "last": "JAHID11978-060",
+      "name": "Integration onboarding"
     },
     {
       "count": 10,
       "first": "JAHID11978-111",
       "last": "JAHID11978-120",
-      "name": "Proposed Category 12"
+      "name": "Maintenance"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-071",
+      "last": "JAHID11978-080",
+      "name": "PC operations"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-001",
+      "last": "JAHID11978-010",
+      "name": "Registry triage"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-091",
+      "last": "JAHID11978-100",
+      "name": "Reporting"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-081",
+      "last": "JAHID11978-090",
+      "name": "Security review"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-021",
+      "last": "JAHID11978-030",
+      "name": "Skill curation"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-031",
+      "last": "JAHID11978-040",
+      "name": "Tool wiring"
+    },
+    {
+      "count": 10,
+      "first": "JAHID11978-101",
+      "last": "JAHID11978-110",
+      "name": "UX/accessibility"
     }
   ],
   "counts": {
     "categories": 12,
     "live": 0,
-    "named": 0,
+    "named": 120,
     "per_category": 10,
     "scaffolded": 120,
     "total": 120
   },
-  "note": "Slots are deterministic placeholders, not invented catalog entries.",
-  "source": "registry/proposed.json"
+  "note": "Proposed entries come from proposed/source.json; none are live.",
+  "source": "registry/proposed.json + proposed/source.json"
 }

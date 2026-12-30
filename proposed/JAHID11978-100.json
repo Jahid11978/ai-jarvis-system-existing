@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 10",
+  "category": "Reporting",
   "category_index": 10,
+  "description": "Share a concise, evidence-backed summary.",
   "id": "JAHID11978-100",
   "index": 100,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Publish a status summary",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }

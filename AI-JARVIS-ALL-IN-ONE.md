@@ -37,9 +37,10 @@ the single-file core was verified; `ai-jarvis.py` is the canonical core.
 - **Registry:** `registry/fleet.json` — 20 agents (20 live / 0 planned; Muse 01–13
   activated 2026-12-26), 27 skills,
   28 tools. `registry/aom-source.json` is the 55-record source (27 + 28);
-  55/55 skill/tool specs are generated (0/0 undefined), 5 tools are
-  wired/read-only, and 23 are unwired. `registry/proposed.json` holds 120 proposed
-  skills across 12 categories, explicitly not live.
+  55/55 skill/tool specs are generated (0/0 undefined), 8 tools are
+  wired/read-only, and 20 are unwired. `registry/proposed.json` holds 120 proposed
+  entries across 12 categories, explicitly not live; `catalogs/source.json` and
+  `proposed/source.json` are the source manifests.
 - **Core:** `ai-jarvis.py` — planner, fail-closed engine, read-only executors,
   hash-changed audit, CLI, and loopback API.
 - **JARVIS ULTIMATE dashboard:** `jarvis/` — standalone React/Vite 12-agent demo
@@ -147,8 +148,8 @@ credentials/links.
   updated, deployment pre-flight check, backup, standalone JARVIS ULTIMATE
   dashboard added (12-agent mock UI; build passes).
 - Current: `index.html` is the unified control dashboard (20 agents 20 live /
-  0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog slots scaffolded
-  0 named, 120/120 proposed slots scaffolded (0 named); 79 tests; MCP 17/17;
+  0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog entries cataloged
+  0 live, 120/120 proposed entries cataloged (0 live); 87 tests; MCP 17/17;
   single-file core executes read-only; JARVIS
   dashboard builds; no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
@@ -159,13 +160,14 @@ Local build prerequisites: Python 3.12+, Node 20.19+ / npm 9+, and git. Run
 `npm run verify` for the full gate, and `npm run jarvis:build` for the dashboard.
 
 Remaining build gaps: 55/55 skill/tool specs are generated (0/0 undefined) but
-23/28 tools are unwired; 198/198 catalog slots are scaffolded (0 named, 0 live);
-0/20 agents are planned (all 20 live); 120 proposed skills are not live.
+20/28 tools are unwired; 198/198 catalog entries are cataloged (0 live);
+0/20 agents are planned (all 20 live); 120 proposed entries are not live.
 See `BUILD_GAPS.md` for the table. The local build is not blocked by these; they
 need source data or owner approval.
 
 - Deployment/approval/rollback: owner YES + target/environment/rollback.
-- GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
-- Supabase: project/ref or reconnect.
-- Vercel: project link / ownership confirmation.
+- GitHub: auth works for this remote; rename/privacy/transfer/repoint still need explicit owner intent.
+- Supabase: OAuth connected; project ref is still required for read-only SQL.
+- Vercel: connected account and projects found; two production deployments are ERROR, so build/project alignment is needed before redeploy.
+- Integration gates: 20 unwired tools are documented as 12 credential, 7 approval, and 1 blocked-no-executor gates.
 - No credentials are guessed; no deploy/push/rename/transfer has been performed.

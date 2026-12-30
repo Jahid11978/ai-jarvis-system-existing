@@ -1,9 +1,12 @@
 {
+  "description": "Append-only event record with a hash chain.",
+  "group": "Runtime/Observability",
   "id": "PRT-048",
   "index": 48,
   "kind": "protocols",
   "live": false,
-  "name": null,
-  "note": "Catalog slot only; no source data; not counted as live.",
-  "status": "source-required"
+  "name": "Audit log",
+  "note": "Catalog entry from the approved source; not live.",
+  "source": "catalogs/source.json",
+  "status": "cataloged"
 }

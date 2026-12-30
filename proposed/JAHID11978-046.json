@@ -1,10 +1,18 @@
 {
-  "category": "Proposed Category 05",
+  "category": "Catalog source",
   "category_index": 5,
+  "description": "Check descriptions, groups, and source provenance.",
   "id": "JAHID11978-046",
   "index": 46,
   "live": false,
-  "name": null,
-  "note": "Proposed catalog slot; source name/details not itemized; not counted live.",
+  "name": "Review catalog entries",
+  "note": "Proposed catalog entry from the source; not live.",
+  "promotion_requires": [
+    "owner review",
+    "source validation",
+    "tests",
+    "approval for any side effect"
+  ],
+  "source": "proposed/source.json",
   "status": "proposed — not live"
 }
