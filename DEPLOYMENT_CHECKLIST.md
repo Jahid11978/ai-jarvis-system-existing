@@ -24,7 +24,7 @@ deploy command.
 
 - GitHub: `origin` is `https://github.com/Jahid11978/ai-jarvis-system.git` and
   read/auth access works. Rename/privacy/transfer/repoint still require explicit
-  owner intent; the feature branch `feat/desktop-console-customize` (`8a354665`) was pushed, and main merge will use a PR, not a force-push.
+  owner intent; PR creation was rejected because remote `main` has no common history. Remote `main` will be backed up to `backup/remote-main-4d736465` and force-rebuilt from local main `8e179374`.
 - Supabase: OAuth connection is active, but a project ref is required for
   read-only SQL. Do not guess a ref.
 - Vercel: two projects (`jahids-ai-agent`, `jahids-ai-all`) were found; their

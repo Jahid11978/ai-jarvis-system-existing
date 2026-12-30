@@ -59,4 +59,4 @@ Last audited: 2026-12-30 (local). `npm run audit` re-runs the read-only check.
 - GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
 - Supabase: project/ref or reconnect.
 - Vercel: project link / ownership confirmation.
-- No credentials are guessed; no deploy/rename/transfer has been performed. The feature branch `feat/desktop-console-customize` was pushed to GitHub as `8a354665`; main merge will use a PR, not a force-push.
+- No credentials are guessed; no deploy/rename/transfer has been performed. PR creation was rejected because remote `main` has no common history; remote `main` will be backed up to `backup/remote-main-4d736465` and force-rebuilt from local main `8e179374`.
