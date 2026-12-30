@@ -901,7 +901,9 @@
       "owner": null,
       "status": "ready",
       "fields_undefined": [],
-      "spec": "tools/TL-11.json"
+      "spec": "tools/TL-11.json",
+      "read_only": true,
+      "executor": "file_reader"
     },
     {
       "id": "TL-12",

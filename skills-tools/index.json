@@ -3,8 +3,8 @@
     "skills": 27,
     "specs": 55,
     "tools": 28,
-    "unwired_tools": 23,
-    "wired_tools": 5
+    "unwired_tools": 22,
+    "wired_tools": 6
   },
   "skills": [
     "skills/SK-01.json",
@@ -70,6 +70,7 @@
     "TL-04",
     "TL-05",
     "TL-06",
+    "TL-11",
     "TL-24",
     "TL-26"
   ]

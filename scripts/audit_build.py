@@ -139,7 +139,7 @@ def main(argv: list[str]) -> int:
     spec_errors = build_skills_tools.check(fleet)
     report(
         "skills/tools specs",
-        f"{len(skills) + len(tools)}/55 specs generated, 5 wired tools",
+        f"{len(skills) + len(tools)}/55 specs generated, {len(wired)} wired tools",
         not spec_errors,
     )
     for error in spec_errors:

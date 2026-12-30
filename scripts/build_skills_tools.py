@@ -30,11 +30,12 @@ READ_ONLY_PERMISSIONS = frozenset(
 )
 APPROVAL_ONLY = frozenset({"approval_required"})
 
-# The five tool executors that are actually wired and read-only in the core.
+# The six tool executors that are actually wired and read-only in the core.
 WIRED_TOOLS = {
     "TL-04": "activity_log",
     "TL-05": "registry_search",
     "TL-06": "registry_search",
+    "TL-11": "file_reader",
     "TL-24": "backend.status",
     "TL-26": "plan_preview",
 }
@@ -400,7 +401,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         ["text", "metadata", "errors"],
         "Read-only/allowlist; no secrets; no write.",
         ["Read an allowlisted file", "Reject a secret path"],
-        wired=False, read_only=True, execution="not wired", permissions=["read_registry", "read_audit"],
+        wired=True, read_only=True, execution="file_reader", permissions=["read_registry", "read_audit"],
     ),
     "TL-12": _tool_spec(
         "Run read-only SQL queries.",
@@ -664,7 +665,7 @@ def main(argv: list[str]) -> int:
             for error in errors:
                 print(f"  - {error}")
             return 1
-        print(f"SKILLS/TOOLS BUILD: PASS ({len(fleet['skills']) + len(fleet['tools'])} specs, 5 wired tools)")
+        print(f"SKILLS/TOOLS BUILD: PASS ({len(fleet['skills']) + len(fleet['tools'])} specs, 6 wired tools)")
         return 0
 
     files = build(fleet)

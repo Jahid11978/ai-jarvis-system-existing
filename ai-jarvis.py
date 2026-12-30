@@ -506,6 +506,81 @@ def activity_log(fleet, audit_path=None, limit=20, **kwargs):
     }
 
 
+FILE_MAX_BYTES = 262144
+FILE_ALLOWED_SUFFIXES = frozenset({
+    ".json", ".md", ".txt", ".py", ".ts", ".tsx", ".html", ".css",
+    ".yml", ".yaml", ".csv", ".ini", ".cfg",
+})
+FILE_DENIED_PARTS = frozenset({
+    ".git", "node_modules", "dist", "build", "__pycache__", ".venv", "venv",
+})
+SECRET_MARKERS = (
+    ".env", "id_rsa", "id_ed25519", "credentials", "secret", "password", "token",
+)
+
+
+def file_reader(fleet, audit_path=None, path="", allowlist=None, max_bytes=FILE_MAX_BYTES, **kwargs):
+    """Read an allowlisted text file inside the project; read-only and bounded."""
+    raw = str(path or kwargs.get("file") or "").strip()
+    if not raw:
+        return {"ok": False, "kind": "file_reader", "error": "path is required"}
+    try:
+        candidate = Path(raw)
+        if not candidate.is_absolute():
+            candidate = ROOT / candidate
+        resolved = candidate.resolve(strict=False)
+    except (OSError, ValueError) as exc:
+        return {"ok": False, "kind": "file_reader", "error": f"invalid path: {exc}"}
+
+    try:
+        resolved.relative_to(ROOT)
+    except ValueError:
+        return {"ok": False, "kind": "file_reader", "error": "path is outside the project"}
+
+    if allowlist is not None:
+        if not isinstance(allowlist, list) or not allowlist:
+            return {"ok": False, "kind": "file_reader", "error": "allowlist must be a non-empty array"}
+        roots = []
+        for item in allowlist:
+            try:
+                root = Path(str(item))
+                if not root.is_absolute():
+                    root = ROOT / root
+                roots.append(root.resolve(strict=False))
+            except (OSError, ValueError):
+                return {"ok": False, "kind": "file_reader", "error": "invalid allowlist entry"}
+        if not any(resolved == root or root in resolved.parents for root in roots):
+            return {"ok": False, "kind": "file_reader", "error": "path is outside the allowlist"}
+
+    name = resolved.name.lower()
+    if name.startswith(".env") or any(marker in name for marker in SECRET_MARKERS):
+        return {"ok": False, "kind": "file_reader", "error": "refusing secret-looking file"}
+    if resolved.suffix.lower() not in FILE_ALLOWED_SUFFIXES:
+        return {"ok": False, "kind": "file_reader", "error": "file type not allowed"}
+    if any(part in FILE_DENIED_PARTS for part in resolved.relative_to(ROOT).parts):
+        return {"ok": False, "kind": "file_reader", "error": "directory not allowed"}
+    if not resolved.is_file():
+        return {"ok": False, "kind": "file_reader", "error": "not a file"}
+
+    try:
+        data = resolved.read_bytes()
+    except OSError as exc:
+        return {"ok": False, "kind": "file_reader", "error": f"read failed: {exc}"}
+    if b"\x00" in data[:1024]:
+        return {"ok": False, "kind": "file_reader", "error": "binary file not allowed"}
+
+    truncated = len(data) > max_bytes
+    data = data[:max_bytes]
+    return {
+        "ok": True,
+        "kind": "file_reader",
+        "path": resolved.relative_to(ROOT).as_posix(),
+        "bytes_read": len(data),
+        "truncated": truncated,
+        "text": data.decode("utf-8", errors="replace"),
+    }
+
+
 def audit_verify(fleet, audit_path=None, **kwargs):
     """Verify the audit hash chain."""
     path = Path(audit_path) if audit_path else audit.DEFAULT_AUDIT
@@ -525,6 +600,7 @@ EXECUTORS = {
     "backend.status": backend_status,
     "registry_search": registry_search,
     "activity_log": activity_log,
+    "file_reader": file_reader,
     "audit_verify": audit_verify,
     "plan_preview": plan_preview,
 }
@@ -542,6 +618,7 @@ READ_ONLY_EXECUTORS = frozenset(
         "backend.status",
         "registry_search",
         "activity_log",
+        "file_reader",
         "audit_verify",
         "plan_preview",
     }

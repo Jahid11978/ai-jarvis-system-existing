@@ -4,7 +4,7 @@
     "Read an allowlisted file",
     "Reject a secret path"
   ],
-  "execution": "not wired",
+  "execution": "file_reader",
   "id": "TL-11",
   "inputs": [
     "path",
@@ -25,5 +25,5 @@
   "read_only": true,
   "status": "ready",
   "validation": "Read-only/allowlist; no secrets; no write.",
-  "wired": false
+  "wired": true
 }

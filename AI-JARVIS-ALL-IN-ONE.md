@@ -148,7 +148,7 @@ credentials/links.
   dashboard added (12-agent mock UI; build passes).
 - Current: `index.html` is the unified control dashboard (20 agents 20 live /
   0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog slots scaffolded
-  0 named, 120/120 proposed slots scaffolded (0 named); 74 tests; MCP 17/17;
+  0 named, 120/120 proposed slots scaffolded (0 named); 79 tests; MCP 17/17;
   single-file core executes read-only; JARVIS
   dashboard builds; no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
