@@ -15,9 +15,9 @@ deploy command.
 
 ## Current local state
 
-- 20/20 agents live, 27 skills, 28 tools; 13/28 tools wired/read-only; 15 gated integrations.
+- 20/20 agents live, 27 skills, 28 tools; 14/28 tools wired/read-only; 14 gated integrations.
 - 198/198 catalog entries cataloged, 0 live; 120/120 proposals cataloged, 0 live.
-- 96 tests passing; MCP smoke 17/17; release policy passes.
+- 97 tests passing; MCP smoke 17/17; release policy passes.
 - Build artifacts generated; no deploy command is bundled.
 
 ## External status observed 2026-12-30

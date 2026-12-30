@@ -22,16 +22,16 @@ class IntegrationGateTests(unittest.TestCase):
 
     def test_counts_and_gate(self) -> None:
         counts = self.index["counts"]
-        self.assertEqual(counts["total"], 15)
-        self.assertEqual(counts["gated"], 15)
+        self.assertEqual(counts["total"], 14)
+        self.assertEqual(counts["gated"], 14)
         self.assertEqual(counts["wired"], 0)
-        self.assertEqual(counts["needs_credentials"] + counts["needs_approval"] + counts["blocked_no_executor"], 15)
+        self.assertEqual(counts["needs_credentials"] + counts["needs_approval"] + counts["blocked_no_executor"], 14)
         self.assertEqual(build_integrations.check(self.fleet), [])
 
     def test_entries_match_unwired_tools(self) -> None:
         wired = {tool["id"] for tool in self.fleet["tools"] if tool.get("executor") or tool.get("read_only")}
         gated = {entry["id"] for entry in self.source["entries"]}
-        self.assertEqual(len(gated), 15)
+        self.assertEqual(len(gated), 14)
         self.assertEqual(gated & wired, set())
         self.assertEqual(gated, {tool["id"] for tool in self.fleet["tools"] if tool["id"] not in wired})
 

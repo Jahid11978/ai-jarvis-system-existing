@@ -41,6 +41,7 @@ WIRED_TOOLS = {
     "TL-25": "mcp_status",
     "TL-26": "plan_preview",
     "TL-03": "agent_inspect",
+    "TL-01": "command_preview",
     "TL-07": "github_read",
     "TL-08": "analytics_read",
     "TL-22": "report_preview",
@@ -320,12 +321,13 @@ SKILL_SPECS: dict[str, dict[str, Any]] = {
 
 TOOL_SPECS: dict[str, dict[str, Any]] = {
     "TL-01": _tool_spec(
-        "Expose a local command/plan-preview surface.",
+        "Preview a local command/plan without executing it.",
         ["command", "registry"],
-        ["output", "status", "errors"],
-        "No write/send; unknown commands fail closed; no hidden actions.",
-        ["Run a read-only command", "Request an unknown command"],
-        wired=False, read_only=False, execution="not wired", permissions=["approval_required"],
+        ["risk", "requires_yes", "blocked", "preview"],
+        "Read-only preview; no execution; consequential/unknown commands require YES or fail closed.",
+        ["Preview a read-only command", "Request a consequential command"],
+        wired=True, read_only=True, execution="command_preview",
+        permissions=["read_registry", "read_audit", "read_backend"],
     ),
     "TL-02": _tool_spec(
         "Capture/convert voice input to text.",

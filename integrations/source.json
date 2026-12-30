@@ -2,21 +2,11 @@
   "source": "jahid11978-pc-system tool specs",
   "updated": "2026-12-30",
   "counts": {
-    "total": 15,
-    "wired": 5,
-    "gated": 15
+    "total": 14,
+    "wired": 6,
+    "gated": 14
   },
   "entries": [
-    {
-      "id": "TL-01",
-      "name": "Command console",
-      "status": "blocked_no_executor",
-      "approval": "owner",
-      "credentials": [],
-      "scopes": [],
-      "executor": null,
-      "note": "Local command surface; no executor registered and no execute action is bundled."
-    },
     {
       "id": "TL-02",
       "name": "Voice input",
@@ -198,5 +188,5 @@
       "note": "Inspect/trigger CI/CD; deploys/triggers require owner approval."
     }
   ],
-  "note": "Read-only gate for the 15 unwired tools; no external call is made until credentials/approval and an executor exist. TL-03, TL-07, TL-08, TL-22 and TL-27 are wired read-only executors."
+  "note": "Read-only gate for the 14 unwired tools; no external call is made until credentials/approval and an executor exist. TL-01, TL-03, TL-07, TL-08, TL-22 and TL-27 are wired read-only executors."
 }

@@ -762,6 +762,55 @@ def agent_inspect(fleet, audit_path=None, agent_id="", **kwargs):
     }
 
 
+READ_ONLY_COMMAND_RE = re.compile(
+    r"^\s*(status|list|ls|dir|pwd|whoami|show|inspect|read|search|plan|check|audit|counts?|echo|git\s+(status|log|branch|diff|show))\b",
+    re.IGNORECASE,
+)
+CONSEQUENTIAL_COMMAND_RE = re.compile(
+    r"\b(rm|del|delete|remove|stop|kill|restart|deploy|push|commit|create|update|edit|write|send|email|run|execute|install|upgrade|start|enable|disable|shutdown|reboot)\b",
+    re.IGNORECASE,
+)
+
+
+def command_preview(fleet, audit_path=None, command="", **kwargs):
+    """Preview a local command/plan without executing it."""
+    if not command:
+        return {"ok": False, "kind": "command_preview", "error": "command is required"}
+    text = str(command).strip()
+    if not text or len(text) > 1000 or "\x00" in text:
+        return {"ok": False, "kind": "command_preview", "error": "command is empty, too long, or invalid"}
+    base = {
+        "ok": True,
+        "kind": "command_preview",
+        "read_only": True,
+        "executable": False,
+        "command": text,
+    }
+    if CONSEQUENTIAL_COMMAND_RE.search(text):
+        return {
+            **base,
+            "risk": "consequential",
+            "requires_yes": True,
+            "blocked": True,
+            "message": "Consequential command preview only; execution requires owner YES.",
+        }
+    if READ_ONLY_COMMAND_RE.match(text):
+        return {
+            **base,
+            "risk": "read",
+            "requires_yes": False,
+            "blocked": False,
+            "message": "Read-only preview; no execution.",
+        }
+    return {
+        **base,
+        "risk": "unclassified",
+        "requires_yes": True,
+        "blocked": True,
+        "message": "Unclassified command preview; fails closed and requires owner YES.",
+    }
+
+
 def github_read(fleet, audit_path=None, repo="", section="repos", query="", limit=20, **kwargs):
     """Read public GitHub repository data. No write/push and no secret output."""
     repo = str(repo or "").strip()
@@ -1014,6 +1063,7 @@ EXECUTORS = {
     "audit_verify": audit_verify,
     "plan_preview": plan_preview,
     "agent_inspect": agent_inspect,
+    "command_preview": command_preview,
     "github_read": github_read,
     "analytics_read": analytics_read,
     "report_preview": report_preview,
@@ -1039,6 +1089,7 @@ READ_ONLY_EXECUTORS = frozenset(
         "audit_verify",
         "plan_preview",
         "agent_inspect",
+        "command_preview",
         "github_read",
         "analytics_read",
         "report_preview",

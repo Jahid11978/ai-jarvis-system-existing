@@ -1,10 +1,10 @@
 {
   "category": "Core",
   "examples": [
-    "Run a read-only command",
-    "Request an unknown command"
+    "Preview a read-only command",
+    "Request a consequential command"
   ],
-  "execution": "not wired",
+  "execution": "command_preview",
   "id": "TL-01",
   "inputs": [
     "command",
@@ -12,17 +12,20 @@
   ],
   "name": "Command console",
   "outputs": [
-    "output",
-    "status",
-    "errors"
+    "risk",
+    "requires_yes",
+    "blocked",
+    "preview"
   ],
   "owner": null,
   "permissions": [
-    "approval_required"
+    "read_registry",
+    "read_audit",
+    "read_backend"
   ],
-  "purpose": "Expose a local command/plan-preview surface.",
-  "read_only": false,
+  "purpose": "Preview a local command/plan without executing it.",
+  "read_only": true,
   "status": "ready",
-  "validation": "No write/send; unknown commands fail closed; no hidden actions.",
-  "wired": false
+  "validation": "Read-only preview; no execution; consequential/unknown commands require YES or fail closed.",
+  "wired": true
 }

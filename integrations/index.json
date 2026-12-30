@@ -1,11 +1,11 @@
 {
   "counts": {
-    "blocked_no_executor": 1,
-    "gated": 15,
+    "blocked_no_executor": 0,
+    "gated": 14,
     "needs_approval": 4,
     "needs_both": 10,
     "needs_credentials": 10,
-    "total": 15,
+    "total": 14,
     "wired": 0
   },
   "note": "Read-only gate for unwired tools; no external call is made until credentials/approval and an executor exist.",

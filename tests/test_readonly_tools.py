@@ -40,6 +40,7 @@ class ReadonlyToolTests(unittest.TestCase):
 
     def test_new_tools_are_wired_read_only(self) -> None:
         expected = {
+            "TL-01": "command_preview",
             "TL-03": "agent_inspect",
             "TL-07": "github_read",
             "TL-08": "analytics_read",
@@ -68,6 +69,28 @@ class ReadonlyToolTests(unittest.TestCase):
         missing = self.core.agent_inspect(self.fleet, agent_id="does-not-exist")
         self.assertFalse(missing["ok"])
         self.assertIn("not found", missing["error"])
+
+    def test_command_preview_is_read_only_and_fail_closed(self) -> None:
+        read = self.core.command_preview(self.fleet, command="check registry")
+        self.assertTrue(read["ok"], read)
+        self.assertEqual(read["risk"], "read")
+        self.assertFalse(read["requires_yes"])
+        self.assertFalse(read["executable"])
+
+        consequential = self.core.command_preview(self.fleet, command="rm -rf /tmp/demo")
+        self.assertTrue(consequential["ok"])
+        self.assertEqual(consequential["risk"], "consequential")
+        self.assertTrue(consequential["requires_yes"])
+        self.assertTrue(consequential["blocked"])
+
+        unknown = self.core.command_preview(self.fleet, command="frobnicate --now")
+        self.assertEqual(unknown["risk"], "unclassified")
+        self.assertTrue(unknown["requires_yes"])
+        self.assertTrue(unknown["blocked"])
+
+        empty = self.core.command_preview(self.fleet, command="   ")
+        self.assertFalse(empty["ok"])
+        self.assertIn("command is empty", empty["error"])
 
     def test_analytics_reads_csv_and_returns_chart_data(self) -> None:
         self.analytics_path.write_text(

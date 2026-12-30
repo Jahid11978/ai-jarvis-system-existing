@@ -147,7 +147,7 @@ TEMPLATE = """<!doctype html>
     <div class="hero-status">
       <span class="pill good"><strong>20/20</strong> agents live</span>
       <span class="pill"><strong>27</strong> skills · 7/7/7/6</span>
-      <span class="pill"><strong>13/28</strong> tools wired</span>
+      <span class="pill"><strong>14/28</strong> tools wired</span>
       <span class="pill"><strong>198</strong> cataloged</span>
     </div>
   </header>

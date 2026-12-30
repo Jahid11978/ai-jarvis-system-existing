@@ -24,7 +24,7 @@ class SkillsToolsSpecTests(unittest.TestCase):
         self.assertEqual(len(self.skills), 27)
         self.assertEqual(len(self.tools), 28)
         self.assertEqual(len(self.skills) + len(self.tools), 55)
-        self.assertEqual(len(build_skills_tools.WIRED_TOOLS), 13)
+        self.assertEqual(len(build_skills_tools.WIRED_TOOLS), 14)
 
     def test_every_record_has_a_complete_spec(self) -> None:
         for collection in ("skills", "tools"):
@@ -44,7 +44,8 @@ class SkillsToolsSpecTests(unittest.TestCase):
 
     def test_wired_tools_are_read_only_and_correct(self) -> None:
         wired = [item for item in self.tools if item["id"] in build_skills_tools.WIRED_TOOLS]
-        self.assertEqual(len(wired), 13)
+        self.assertEqual(len(wired), 14)
+        self.assertIn("TL-01", {item["id"] for item in wired})
         self.assertIn("TL-03", {item["id"] for item in wired})
         self.assertIn("TL-07", {item["id"] for item in wired})
         self.assertIn("TL-08", {item["id"] for item in wired})
@@ -76,8 +77,8 @@ class SkillsToolsSpecTests(unittest.TestCase):
         self.assertEqual(index["counts"]["skills"], 27)
         self.assertEqual(index["counts"]["tools"], 28)
         self.assertEqual(index["counts"]["specs"], 55)
-        self.assertEqual(index["counts"]["wired_tools"], 13)
-        self.assertEqual(index["counts"]["unwired_tools"], 15)
+        self.assertEqual(index["counts"]["wired_tools"], 14)
+        self.assertEqual(index["counts"]["unwired_tools"], 14)
         self.assertEqual(len(index["skills"]), 27)
         self.assertEqual(len(index["tools"]), 28)
 

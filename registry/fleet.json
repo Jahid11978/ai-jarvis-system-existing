@@ -804,6 +804,8 @@
       "category": "Core",
       "owner": null,
       "status": "ready",
+      "executor": "command_preview",
+      "read_only": true,
       "fields_undefined": [],
       "spec": "tools/TL-01.json"
     },

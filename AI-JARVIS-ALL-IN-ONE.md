@@ -149,7 +149,7 @@ credentials/links.
   dashboard added (12-agent mock UI; build passes).
 - Current: `index.html` is the unified control dashboard (20 agents 20 live /
   0 planned, 27 skills 7/7/7/6, 28 tools, 198/198 catalog entries cataloged
-  0 live, 120/120 proposed entries cataloged (0 live); 96 tests; MCP 17/17;
+  0 live, 120/120 proposed entries cataloged (0 live); 97 tests; MCP 17/17;
   single-file core executes read-only; JARVIS
   dashboard builds; no deploy. Remaining build gaps are in `BUILD_GAPS.md`.
 
@@ -169,7 +169,7 @@ need source data or owner approval.
 - GitHub: auth works for this remote; rename/privacy/transfer/repoint still need explicit owner intent.
 - Supabase: OAuth connected; project ref is still required for read-only SQL.
 - Vercel: connected account and projects found; two production deployments are ERROR, so build/project alignment is needed before redeploy.
-- Integration gates: 15 unwired tools are documented as 10 credential, 4 approval, and 1 blocked-no-executor gates.
+- Integration gates: 14 unwired tools are documented as 10 credential, 4 approval, and 0 blocked-no-executor gates.
 - No credentials are guessed; no deploy/rename/transfer has been performed. Remote `main` was backed up to `backup/remote-main-4d736465` and force-rebuilt from `928c2679`; this commit records the rebuild.
 
 ---
