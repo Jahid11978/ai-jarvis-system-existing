@@ -170,4 +170,4 @@ need source data or owner approval.
 - Supabase: OAuth connected; project ref is still required for read-only SQL.
 - Vercel: connected account and projects found; two production deployments are ERROR, so build/project alignment is needed before redeploy.
 - Integration gates: 20 unwired tools are documented as 12 credential, 7 approval, and 1 blocked-no-executor gates.
-- No credentials are guessed; no deploy/push/rename/transfer has been performed.
+- No credentials are guessed; no deploy/rename/transfer has been performed. The feature branch `feat/desktop-console-customize` was pushed to GitHub as `8a354665`; main merge is pending owner review.

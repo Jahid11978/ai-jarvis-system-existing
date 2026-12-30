@@ -57,4 +57,4 @@ Last audited: 2026-12-30 (local). `npm run audit` re-runs the read-only check.
 - GitHub rename/privacy/transfer/repoint/push: GitHub auth/token.
 - Supabase: project/ref or reconnect.
 - Vercel: project link / ownership confirmation.
-- No credentials are guessed; no deploy/push/rename/transfer has been performed.
+- No credentials are guessed; no deploy/rename/transfer has been performed. The feature branch `feat/desktop-console-customize` was pushed to GitHub as `8a354665`; main merge is pending owner review.
